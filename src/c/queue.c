@@ -5,17 +5,17 @@ void initqueue(Queue *q){
     q->front= -1;
 }
 //inisialisasi queue
-boolean isEmpty( Queue *q){
+boolean isEmptyQueue( Queue *q){
     return q->front == q->back -1;
 }
 // mengembalikan 1 jika queue kosong
-boolean isFull(Queue *q){
+boolean isFullQueue(Queue *q){
     return q->back == MAX_SIZE ;
 }
 // mengembalikan 1 jika queue penuh
 
 void enqueue(Queue* q, int value){
-    if (isFull(q))
+    if (isFullQueue(q))
     {
         printf("Queue Penuh lakukan inisialasi ulang queue (Penambahan data akan di overwrite pada data sebelumnya)\n");
         return;
@@ -25,16 +25,17 @@ void enqueue(Queue* q, int value){
 }
 // memasukkan sebuah elemen dari posisi paling belakang
 void dequeue(Queue* q){
-    if (isEmpty(q))
+    if (isEmptyQueue(q))
     {
         printf("Queue Kosong\n");
         return;
     }
+    printf("Mengeluarkan %d dari posisi %d\n", q->arr[q->front+1], q->front+1);
     q->front++;
 }
 // mengeluarkan sebuah elemen dari posisi paling depan
 int peekqueue(Queue* q){
-    if (isEmpty(q))
+    if (isEmptyQueue(q))
     {
         printf("Queue Kosong\n");
         return -1;
@@ -42,3 +43,16 @@ int peekqueue(Queue* q){
     return q->arr[q->front+1];
 }
 // mengembalikan elemen pada posisi paling depan queue
+void printQueue(Queue q){
+    for (int i = q.front +1 ; i < q.back; i++)
+    {
+        printf("%d",q.arr[i]);
+        if (i != q.back -1)
+        {
+            printf(", ");
+        }else{
+            printf("\n");
+        }
+    }
+    
+}
