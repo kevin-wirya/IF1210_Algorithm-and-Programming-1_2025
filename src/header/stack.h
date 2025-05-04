@@ -1,7 +1,7 @@
 #ifndef STACK_H
 #define STACK_H
 #include <stdio.h>
-#include <boolean.h>
+#include "boolean.h"
 #define MAX_SIZE 100
 
 typedef struct {
@@ -22,35 +22,47 @@ boolean isFullStack(Stack *stack){
 }
 // Mengembalikan 1 (true) apabila stack penuh
 void push(Stack *stack, int val){
-    if (isFull(stack))
+    if (isFullStack(stack))
     {
         printf("Stack penuh\n");
         return;
     }
     stack->arr[++stack->top] = val;
-    printf("Penambahan elemen pada stack berhasil\n");
 }
 //Menambahkan val di posisi paling atas stack
 int pop (Stack *stack){
-    if (isEmpty(stack))
+    if (isEmptyStack(stack))
     {
         printf("Stack Kosong\n");
         return -1;
     }
     int pop = stack->arr[stack->top];
-    stack->top--;
     printf("Mengeluarkan %d dari stack pada posisi ke %d\n", pop, stack->top);
+    stack->top--;
     return pop;
 }
 // Menghapus (pop) nilai paling atas dan mengembalikannya
 int peekstack(Stack *stack){
-    if (isEmpty(stack))
+    if (isEmptyStack(stack))
     {
         printf("Stack Kosong\n");
         return -1;
     }
     
     return stack->arr[stack->top];
+}
+void printStack(Stack s){
+    for (int i = s.top; i > -1; i--)
+    {
+        printf("%d",s.arr[i]);
+        if (i != 0)
+        {
+            printf(", ");
+        }else{
+            printf("\n");
+        }
+    }
+    
 }
 // Mengembalikan nilai paling atas pada stack
 #endif
