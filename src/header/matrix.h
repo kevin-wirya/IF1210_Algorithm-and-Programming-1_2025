@@ -29,7 +29,7 @@ float *GetElement(Matrix *M, int row, int col);
 // Mengembalikan pointer ke elemen matriks yang berada pada baris dan kolom tertentu, mengembalikan NULL jika tidak valid
 
 /* ========== MUTATOR ========== */
-bool SetElement(Matrix *M, int row, int col, float value);
+boolean SetElement(Matrix *M, int row, int col, float value);
 /* I.S. M terdefinisi */
 /* F.S. Jika row dan col valid, elemen M pada baris row dan kolom col bernilai value, mengembalikan true */
 /*      Jika row atau col tidak valid, mengembalikan false */
