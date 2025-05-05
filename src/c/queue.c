@@ -1,4 +1,4 @@
-#include "header/queue.h"
+#include "common.h"
 
 void initqueue(Queue *q){
     q->back = 0;
