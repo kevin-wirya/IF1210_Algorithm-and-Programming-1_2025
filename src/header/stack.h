@@ -1,8 +1,6 @@
 #ifndef STACK_H
 #define STACK_H
 
-#include <stdio.h>
-#include "boolean.h"
 #define MAX_SIZE 100
 
 typedef struct {

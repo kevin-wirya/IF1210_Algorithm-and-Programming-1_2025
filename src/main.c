@@ -1,18 +1,25 @@
-// Include any necessary headers
-#include <stdio.h>
 #include "common.h"
 
+#define MAX_ACTION_LENGTH 50
+
 int main() {
-    // Your code goes here
-    printf("Hello, World!\n");
-    tes();
+    User users[MAX_USERS];
+    int userCount;
 
-    Matrix M1;
-    printf("Input Matrix 1 (rows cols then elements):\n");
-    ReadMatrix(&M1);
+    loadUsers("file/user.csv", users, &userCount);
+    
+    char action[MAX_ACTION_LENGTH];
 
-    printf("Matrix 1:\n");
-    PrintMatrix(M1);
+    while(TRUE){
+        printf(">>> ");
+        scanf("%s", action);
+
+        if(strcmp(action, "LOGIN") == 0){
+            login(users, userCount);
+        } else {
+            break;
+        }
+    }
 
     return 0;
 }

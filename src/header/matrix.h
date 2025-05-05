@@ -2,8 +2,7 @@
 /* Deskripsi : Definisi ADT Matrix untuk representasi matriks dengan elemen float */
 #ifndef MATRIX_H
 #define MATRIX_H
-#include <stdio.h>
-#include "boolean.h"
+
 #define MAX_ROWS 100
 #define MAX_COLS 100
 
