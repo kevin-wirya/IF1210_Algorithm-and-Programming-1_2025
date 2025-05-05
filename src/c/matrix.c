@@ -1,5 +1,4 @@
-#include "header/matrix.h"
-#include "header/boolean.h"
+#include "common.h"
 
 void CreateMatrix(int rows, int cols, Matrix *M){
     for(int i = 0; i < rows; i++){

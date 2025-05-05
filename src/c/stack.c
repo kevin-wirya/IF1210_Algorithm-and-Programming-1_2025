@@ -1,4 +1,4 @@
-#include "header/stack.h"
+#include "common.h"
 
 void initstack(Stack *stack){
     stack->top = -1;
