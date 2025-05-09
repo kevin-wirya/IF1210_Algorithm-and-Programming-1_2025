@@ -25,12 +25,11 @@ void lihatDenah(Denah *peta){
     printf("\n");
     for (int i = 0; i < row; i++)
     {
-        printf("  ");
         for (int j = 0; j < col; j++)
         {
             if (j == 0)
             {
-                printf("+-----+");
+                printf("  +-----+");
             }else
             {
                 printf("-----+");
@@ -51,12 +50,30 @@ void lihatDenah(Denah *peta){
                 printf("\n");
             }
         }
-        
+        if (i == row -1)
+        {
+            for (int j = 0; j < col; j++)
+        {
+            if (j == 0 )
+            {
+                printf("  +-----+");
+            }else
+            {
+                printf("-----+");
+            }
+            if (j == col-1)
+            {
+                printf("\n");
+            }
+            
+            
+        }
+        }
     }
     
 }
 
-void lihatRuangan(Denah *peta, char* tofind){
+void lihatRuangan(Denah *peta, char* tofind, ListDin users){
     int row = 0, col = 0;
     int len = strlen(tofind);
     for (int i = 0; i < len; i++)
@@ -68,29 +85,38 @@ void lihatRuangan(Denah *peta, char* tofind){
             break;
         }else
         {
-            row += ((int)tofind[i]) - 64;
+            row += ((int)tofind[i]) - 65;
         }
     }
-    int status = peta->status_ruangan[row][col][0];
-    int id_dokter = peta->status_ruangan[row][col][1];
-    int banyakpasien = peta->status_ruangan[row][col][2];
+    if (row > peta->rows || col > peta->cols)
+    {
+        printf("Ruangan berada di luar ukuran denah\n");
+        char action[50];
+        printf("Masukkan lagi kode ruangan yang ingin dilihat\n");
+        scanf("%s", action);
+        lihatRuangan(peta,action,users);
+    }
+    
+    int idDokter = peta->status_ruangan[row][col][1];
+    int banyakPasien = peta->status_ruangan[row][col][2];
     printf("--- Detail Ruangan %s ---\n",tofind);
     printf("Kapasitas   : %d\n",peta->kapasitas);
-    if (id_dokter == 0)
+    if (idDokter == 0)
     {
-        printf("Dokter      : -");
+        printf("Dokter      : -\n");
     }else{
-        printf("Dokter      : %d\n",id_dokter);
+        printf("Dokter      : %s\n",users.buffer[idDokter+1].username);
     }
     printf("Pasien di dalam ruangan:\n");
-    if (banyakpasien ==0)
+    if (banyakPasien ==0)
     {
         printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
     }else
     {
-        for (int i = 3; i < banyakpasien+3 ;i++)
+        for (int i = 3; i < banyakPasien+3 ;i++)
         {
-            printf("  %d. %d",i-2,peta->status_ruangan[row][col][i]);
+            int idPasien = peta->status_ruangan[row][col][i];
+            printf("  %d. %s",i-2,users.buffer[idPasien+1].username);
         }
         
     }

@@ -5,6 +5,10 @@
 
 int main() {
     User* currentUser = NULL;
+
+    Denah denahRumahSakit;
+    createDenah(&denahRumahSakit);
+
     int userCount = 0;
     int capacity = INITIAL_CAPACITY;
 
@@ -17,7 +21,6 @@ int main() {
     loadUsers("file/user.csv", &users, &userCount, &capacity, &usernameSet);
 
     char actions[MAX_ACTION_LENGTH];
-
     while (1) {
         printf(">>> ");
         scanf("%s", actions);
@@ -33,8 +36,24 @@ int main() {
             printUsers(&users, userCount);
         } else if (strcmp(actions, "LOGOUT") == 0){
             logout(&currentUser);
-        } else {
-            printf("Command tidak tersedia. Coba lagi");
+        }else if (strcmp(actions, "TAMBAH_DOKTER") == 0)
+        {
+            if (currentUser == NULL)
+            {
+                printf("Login terlebih dahulu\n");
+            }else{
+                tambahDokter(&users, &userCount, &capacity, &usernameSet,currentUser);
+            }
+        }else if (strcmp(actions, "LIHAT_DENAH") == 0)
+        {
+            lihatDenah(&denahRumahSakit);
+        }else if (strcmp(actions, "LIHAT_RUANGAN") == 0)
+        {
+            printf("Masukkan Kode Ruangan yang ingin dilihat\n");
+            scanf("%s", actions);
+            lihatRuangan(&denahRumahSakit,actions,users);
+        }else {
+            printf("Command tidak tersedia. Coba lagi\n");
         }
     }
 

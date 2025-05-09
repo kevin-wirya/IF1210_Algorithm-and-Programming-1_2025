@@ -13,7 +13,7 @@ void createDenah(Denah *peta);
 
 void lihatDenah(Denah *peta);
 
-void lihatRuangan(Denah *peta, char* tofind);
+void lihatRuangan(Denah *peta, char* tofind, ListDin users);
 
 void ubahDenah(int row, int col, Denah *peta);
 
