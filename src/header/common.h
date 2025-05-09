@@ -16,5 +16,7 @@
 #include "login.h"
 #include "register.h"
 #include "logout.h"
+#include "denah.h"
+#include "tambahdokter.h"
 
 #endif
