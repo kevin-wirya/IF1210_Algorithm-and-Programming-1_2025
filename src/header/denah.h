@@ -11,9 +11,9 @@ typedef struct {
 
 void createDenah(Denah *peta);
 
-void lihatDenah(Denah peta);
+void lihatDenah(Denah *peta);
 
-void lihatRuangan(Denah peta, char* Ruang);
+void lihatRuangan(Denah *peta, char* tofind);
 
 void ubahDenah(int row, int col, Denah *peta);
 
