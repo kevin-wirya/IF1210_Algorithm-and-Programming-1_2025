@@ -35,7 +35,10 @@ int main() {
             logout(&currentUser);
         } else if (strcmp(actions, "HELP") == 0){
             help(&currentUser);
-        } else {
+        } else if (strcmp(actions, "LUPA_PASSWORD") == 0){
+            LupaPassword(users, userCount);
+        } 
+        else {
             printf("Command tidak tersedia. Coba lagi");
         }
     }
