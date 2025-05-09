@@ -25,7 +25,7 @@ int main() {
             if(currentUser == NULL){
                 login(&users, &currentUser);  // Oper pointer
             } else {
-                printf("Anda sedang login saat ini. Logout terlebih dahulu!\n");
+                printf("Anda sedang login saat ini %s. Logout terlebih dahulu!\n", currentUser->username);
             }
         } else if (strcmp(actions, "REGISTER") == 0) {
             registerPasien(&users, &userCount, &capacity, &usernameSet);  // Juga oper pointer
@@ -33,6 +33,8 @@ int main() {
             printUsers(&users, userCount);
         } else if (strcmp(actions, "LOGOUT") == 0){
             logout(&currentUser);
+        } else if (strcmp(actions, "HELP") == 0){
+            help(&currentUser);
         } else {
             printf("Command tidak tersedia. Coba lagi");
         }
