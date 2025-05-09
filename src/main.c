@@ -1,25 +1,34 @@
 #include "common.h"
 
-#define MAX_ACTION_LENGTH 50
-
+#define MAX_ACTION_LENGTH 150
 int main() {
-    User users[MAX_USERS];
-    int userCount;
+    ListDin* users = malloc(sizeof(ListDin));  // Allocate memory for ListDin
+    int userCount = 0;
+    int capacity = 0;
 
-    loadUsers("file/user.csv", users, &userCount);
+    Set usernameSet;
+    createSet(&usernameSet);
+
+    loadUsers("file/user.csv", &users, &userCount, &capacity, &usernameSet);
+
+    char actions[MAX_ACTION_LENGTH];
     
-    char action[MAX_ACTION_LENGTH];
-
-    while(TRUE){
+    while (1){
         printf(">>> ");
-        scanf("%s", action);
-
-        if(strcmp(action, "LOGIN") == 0){
-            login(users, userCount);
+        scanf("%s", actions);
+        if(strcmp(actions, "LOGIN") == 0){
+            login(users);
+        } else if (strcmp(actions, "REGISTER") == 0){
+            registerPasien(&users, &userCount, &capacity, &usernameSet);
+        } else if(strcmp(actions, "PRINT") == 0){
+            printUsers(users, userCount);
         } else {
             break;
         }
     }
+    // Freeing memory after use
+    free(users->buffer);  // Free the buffer first
+    free(users);  // Then free the ListDin pointer
 
     return 0;
 }

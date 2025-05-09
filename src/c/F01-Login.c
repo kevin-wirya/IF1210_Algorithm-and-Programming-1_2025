@@ -1,23 +1,26 @@
 #include "common.h"
 
-int login(User users[], int userCount) {
+/* Login pengguna */
+int login(ListDin* users) {
     char username[MAX_USERNAME_LENGTH];
     char password[MAX_PASSWORD_LENGTH];
 
-    printf("Masukkan username: ");
+    printf("Username: ");
     scanf("%s", username);
-    printf("Masukkan password: ");
+    printf("Password: ");
     scanf("%s", password);
 
-    for (int i = 0; i < userCount; i++) {
-        if (strcmp(users[i].username, username) == 0) {
-            if (strcmp(users[i].password, password) == 0) {
-                if (strcmp(users[i].role, "manager") == 0) {
-                    printf("Selamat pagi Manager %s!\n", users[i].username);
-                } else if (strcmp(users[i].role, "dokter") == 0) {
-                    printf("Selamat pagi Dokter %s!\n", users[i].username);
-                } else if (strcmp(users[i].role, "pasien") == 0) {
-                    printf("Selamat pagi %s! Ada keluhan apa ?\n", users[i].username);
+    for (int i = 0; i < users->nEff; i++) {
+        User u = users->buffer[i];
+        // Cek username, password, dan role dari user
+        if (strcmp(u.username, username) == 0) {
+            if (strcmp(u.password, password) == 0) {
+                if (strcmp(u.role, "manager") == 0) {
+                    printf("Selamat pagi Manager %s!\n", u.username); // Pesan yang ditampilkan jika user adalah manager
+                } else if (strcmp(u.role, "dokter") == 0) {
+                    printf("Selamat pagi Dokter %s!\n", u.username); // Pesan yang ditampilkan jika user adalah dokter
+                } else if (strcmp(u.role, "pasien") == 0) { 
+                    printf("Selamat pagi %s! Ada keluhan apa?\n", u.username); // Pesan yang ditampilkan jika user adalah pasien
                 }
                 return 1;
             } else {
@@ -26,7 +29,8 @@ int login(User users[], int userCount) {
             }
         }
     }
-
+    // Pesan yang ditampilkan saat user tidak dikenali
     printf("Tidak ada Manager, Dokter, atau pun Pasien yang bernama %s!\n", username);
     return 0;
 }
+
