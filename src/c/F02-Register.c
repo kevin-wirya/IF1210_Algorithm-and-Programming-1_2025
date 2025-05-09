@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* Registrasi pasien */
-void registerPasien(ListDin** users, int* userCount, int* capacity, Set* usernameSet) {
+void registerPasien(ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
     char username[MAX_USERNAME_LENGTH];
     char password[MAX_PASSWORD_LENGTH];
 
@@ -20,7 +20,7 @@ void registerPasien(ListDin** users, int* userCount, int* capacity, Set* usernam
     // Cek dan expand kapasitas jika perlu
     if (*userCount >= *capacity) {
         *capacity *= 2; // Capacity diperbesar 2 kali lipat
-        (*users)->buffer = realloc((*users)->buffer, (*capacity) * sizeof(User));
+        users->buffer = realloc(users->buffer, (*capacity) * sizeof(User));
     }
 
     // Tambahkan username ke dalam Set
@@ -47,9 +47,9 @@ void registerPasien(ListDin** users, int* userCount, int* capacity, Set* usernam
     newUser.kadar_kolesterol_ldl = 0;
     newUser.trombosit = 0;
 
-    (*users)->buffer[*userCount] = newUser;
+    users->buffer[*userCount] = newUser;
     (*userCount)++;
-    (*users)->nEff = *userCount;
+    users->nEff = *userCount;
 
     printf("Pasien %s berhasil ditambahkan!\n", username);
 }
