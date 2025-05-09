@@ -1,6 +1,4 @@
-#include <stdio.h>
-#include <string.h>
-#include "logout.h"
+#include "common.h"
 
 void logout(User* currentUser) {
     // Cek apakah sedang login
