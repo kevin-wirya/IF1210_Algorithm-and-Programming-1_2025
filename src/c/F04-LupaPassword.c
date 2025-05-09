@@ -30,7 +30,7 @@ void RunLengthEncoding(char username[], char **hasil){
     (*hasil)[lastidx] = '\0';
 }
 
-int LupaPassword(User users[], int userCount) {
+int LupaPassword(ListDin users, int userCount) {
     char username[MAX_USERNAME_LENGTH];
     char kodeUnik[MAX_USERNAME_LENGTH];
     char passwordBaru[MAX_PASSWORD_LENGTH];
@@ -40,29 +40,32 @@ int LupaPassword(User users[], int userCount) {
 
     printf("Masukkan kode unik: ");
     scanf("%s", kodeUnik);
-    char *hasilRLE;
-    RunLengthEncoding(username, &hasilRLE);
 
+    
     int found = 0;
     for (int i = 0; i < userCount; i++) {
-        if (strcmp(users[i].username, username) == 0) { /*Jika username terdaftar*/
+        if (strcmp((users.buffer[i]).username, username) == 0) { /*Jika username terdaftar*/
             found = 1;
+            char *hasilRLE;
+            RunLengthEncoding(username, &hasilRLE);
             if (strcmp(hasilRLE, kodeUnik) == 0) { /*Jika kode unik benar*/
-                if (strcmp(users[i].role, "manager") == 0) {
-                    printf("Halo Manager %s, silahkan daftar ulang password Anda!\n", users[i].username);
-                } else if (strcmp(users[i].role, "dokter") == 0) {
-                    printf("Halo Dokter %s, silahkan daftar ulang password Anda!\n", users[i].username);
-                } else if (strcmp(users[i].role, "pasien") == 0) {
-                    printf("Halo %s, silahkan daftar ulang password Anda!\n", users[i].username);
+                if (strcmp((users.buffer[i]).role, "manager") == 0) {
+                    printf("Halo Manager %s, silahkan daftar ulang password Anda!\n", (users.buffer[i]).username);
+                } else if (strcmp((users.buffer[i]).role, "dokter") == 0) {
+                    printf("Halo Dokter %s, silahkan daftar ulang password Anda!\n", (users.buffer[i]).username);
+                } else if (strcmp((users.buffer[i]).role, "pasien") == 0) {
+                    printf("Halo %s, silahkan daftar ulang password Anda!\n", (users.buffer[i]).username);
                 }
                 printf("Password baru: ");
                 scanf(" %s", passwordBaru);
-                strcpy(users[i].password, passwordBaru);
+                strcpy((users.buffer[i]).password, passwordBaru);
                 printf("\n****Password berhasil diganti****\n"); /*Ganti password belum dipastikan berhasil mengubah password*/
+                free(hasilRLE);
                 break;
 
             } else { /*kode unik salah*/
                 printf("Kode unik salah!\n");
+                free(hasilRLE);
                 return 0;
             }
         } else{
@@ -73,6 +76,5 @@ int LupaPassword(User users[], int userCount) {
         printf("Username tidak terdaftar\n");
         printf("Tidak ada Manager, Dokter, atau pun Pasien yang bernama %s!\n", username);
     }
-    free(hasilRLE);
     return 0;
 }
