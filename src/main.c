@@ -1,10 +1,15 @@
 #include "common.h"
 
-#define MAX_ACTION_LENGTH 150
+#define MAX_ACTION_LENGTH 50
+#define INITIAL_CAPACITY 10
+
 int main() {
-    ListDin* users = malloc(sizeof(ListDin));  // Allocate memory for ListDin
+    User* currentUser = NULL;
     int userCount = 0;
-    int capacity = 0;
+    int capacity = INITIAL_CAPACITY;
+
+    ListDin users;
+    createListDin(&users, INITIAL_CAPACITY); 
 
     Set usernameSet;
     createSet(&usernameSet);
@@ -12,23 +17,28 @@ int main() {
     loadUsers("file/user.csv", &users, &userCount, &capacity, &usernameSet);
 
     char actions[MAX_ACTION_LENGTH];
-    
-    while (1){
+
+    while (1) {
         printf(">>> ");
         scanf("%s", actions);
-        if(strcmp(actions, "LOGIN") == 0){
-            login(users);
-        } else if (strcmp(actions, "REGISTER") == 0){
-            registerPasien(&users, &userCount, &capacity, &usernameSet);
-        } else if(strcmp(actions, "PRINT") == 0){
-            printUsers(users, userCount);
+        if (strcmp(actions, "LOGIN") == 0){
+            if(currentUser == NULL){
+                login(&users, &currentUser);  // Oper pointer
+            } else {
+                printf("Anda sedang login saat ini. Logout terlebih dahulu!\n");
+            }
+        } else if (strcmp(actions, "REGISTER") == 0) {
+            registerPasien(&users, &userCount, &capacity, &usernameSet);  // Juga oper pointer
+        } else if (strcmp(actions, "PRINT") == 0) {
+            printUsers(&users, userCount);
+        } else if (strcmp(actions, "LOGOUT") == 0){
+            logout(&currentUser);
         } else {
-            break;
+            printf("Command tidak tersedia. Coba lagi");
         }
     }
-    // Freeing memory after use
-    free(users->buffer);  // Free the buffer first
-    free(users);  // Then free the ListDin pointer
+
+    free(users.buffer);
 
     return 0;
 }

@@ -18,7 +18,7 @@ void parseline(char* line, char fields[][MAX_FIELD_LENGTH], int maxFields) {
 }
 
 /* Memuat data pengguna dari file dan mengalokasikannya*/
-void loadUsers(const char* filename, ListDin** users, int* userCount, int* capacity, Set* usernameSet) {
+void loadUsers(const char* filename, ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
     FILE* file = fopen(filename, "r");
 
     // Pesan kesalahan yang ditampilkan jika file tidak ada
@@ -29,7 +29,7 @@ void loadUsers(const char* filename, ListDin** users, int* userCount, int* capac
 
     *userCount = 0;
     *capacity = INITIAL_CAPACITY;
-    (*users)->buffer = malloc(sizeof(User) * (*capacity)); // Alokasi buffer untuk ListDin users
+    users->buffer = malloc(sizeof(User) * (*capacity)); // Alokasi buffer untuk ListDin users
 
     char line[MAX_LINE_LENGTH];
    
@@ -37,7 +37,7 @@ void loadUsers(const char* filename, ListDin** users, int* userCount, int* capac
          // Cek dan expand kapasitas jika perlu
         if (*userCount >= *capacity) {
             *capacity *= 2; // Capacity diperbesar 2 kali lipat
-            (*users)->buffer = realloc((*users)->buffer, sizeof(User) * (*capacity));
+            users->buffer = realloc(users->buffer, sizeof(User) * (*capacity));
         }
 
         char fields[20][MAX_FIELD_LENGTH];
@@ -61,13 +61,13 @@ void loadUsers(const char* filename, ListDin** users, int* userCount, int* capac
         user.kadar_kolesterol_ldl = atoi(fields[14]);
         user.trombosit = atoi(fields[15]);
 
-        (*users)->buffer[*userCount] = user;
+        users->buffer[*userCount] = user;
         addToSet(usernameSet, user.username);
         (*userCount)++;
     }
 
     fclose(file);
-    (*users)->nEff = *userCount;
+    users->nEff = *userCount;
 }
 
 /* Melakukan print terhadap List Dinamik saat ini sesuai banyak user*/

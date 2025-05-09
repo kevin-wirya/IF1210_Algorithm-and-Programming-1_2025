@@ -15,6 +15,6 @@
 
 #include "login.h"
 #include "register.h"
-//#include "logout.h"
+#include "logout.h"
 
 #endif

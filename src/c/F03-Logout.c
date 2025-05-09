@@ -1,17 +1,12 @@
 #include "common.h"
 
-void logout(User* currentUser) {
-    // Cek apakah sedang login
-    if (currentUser->username[0] != '\0') {
-        printf("Sampai jumpa!\n");
-
-        // Reset semua informasi user yang sedang login
-        strcpy(currentUser->username, "");
-        strcpy(currentUser->password, "");
-        strcpy(currentUser->role, "");
-    } else {
-        // Gagal logout karena belum login
+/* Log out user */
+void logout(User** currentUser) {
+    if (*currentUser == NULL) {
         printf("Logout gagal!\n");
-        printf("Anda belum login, silahkan login terlebih dahulu sebelum melakukan logout\n");
+        printf("Anda belum login, silahkan login terlebih dahulu sebelum melakukan logout.\n");
+    } else {
+        printf("Sampai jumpa, %s!\n", (*currentUser)->username);
+        *currentUser = NULL;
     }
 }

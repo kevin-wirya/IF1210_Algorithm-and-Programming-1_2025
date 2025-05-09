@@ -4,6 +4,6 @@
 #include "common.h"
 
 /* Login pengguna */
-int login(ListDin* users);
+void login(ListDin* users, User** currentUser);
 
 #endif
