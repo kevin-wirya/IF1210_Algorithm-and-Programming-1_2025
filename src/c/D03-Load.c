@@ -54,13 +54,24 @@ int loadFolder(int argc,
     Set* usernameSet, /*Parameter untuk load user*/
     ListStatObat* obatList ) {
 
-    char folder[512];
-    if (argc>1){
+    char folder[200];
+    char folder_path[200];
+
+    if (argc > 1){
         strcpy(folder, argv[1]);
-    }
-    else{
+    } else {
         printf("Tidak ada nama folder yang diberikan!\n");
         printf("Usage: ./main <<nama folder>>\n");
+        return EXIT_FAILURE;
+    }
+
+    strcpy(folder, argv[1]);
+    strcpy(folder_path, "file/");
+    strcat(folder_path, folder);
+
+    struct stat st;
+    if (stat(folder_path, &st) != 0 || !S_ISDIR(st.st_mode)) {
+        fprintf(stderr, "Folder \"%s\" tidak ditemukan.\n", folder);
         return EXIT_FAILURE;
     }
 

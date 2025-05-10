@@ -11,14 +11,14 @@
 void saveDataToCSV(ListDin* users, ListStatObat* list_obat, const char* folderName) {
     // Menggunakan folderName yang dimasukkan oleh pengguna
     char path[200];
-    sprintf(path, "data/%s", folderName);
+    sprintf(path, "file/%s", folderName);
 
     printf("\nSaving all data...\n\n");
 
     // Memastikan folder data ada
     struct stat st_data = {0};
-    if (stat("data", &st_data) == -1) {
-        mkdir("data", 0700);  // Membuat folder "data" jika tidak ada
+    if (stat("file", &st_data) == -1) {
+        mkdir("file", 0700);  // Membuat folder "data" jika tidak ada
         printf("Membuat folder data...\n");
     }
 
