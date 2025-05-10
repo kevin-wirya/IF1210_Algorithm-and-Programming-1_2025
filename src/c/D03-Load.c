@@ -57,13 +57,14 @@ int loadFolder(int argc,
     char folder[512];
     if (argc>1){
         strcpy(folder, argv[1]);
-        printf("Welcome back to Rumah Sakit Nimons\n");
     }
     else{
         printf("Tidak ada nama folder yang diberikan!\n");
         printf("Usage: ./main <<nama folder>>\n");
+        return EXIT_FAILURE;
     }
 
+    printf("Loading...\n");
     char namafile[512];
     strcpy(namafile, "user.csv");
     if (loadFile(folder, namafile, "user", users, user_count, capacity, usernameSet, obatList) < 0) {
@@ -71,31 +72,29 @@ int loadFolder(int argc,
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
     }
-    else     printf("Building hospital...\n");
 
     strcpy(namafile, "obat.csv");
     if (loadFile(folder, namafile, "obat", users, user_count, capacity, usernameSet, obatList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
-    }
-    else     printf("Preparing medications...\n");
-    
-    strcpy(namafile, "penyakit.csv");
-    if (loadFile(folder, namafile, "penyakit", users, user_count, capacity, usernameSet, obatList) < 0) {
-        fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
-        printf("Usage: ./main <<nama folder>>\n");
-        return EXIT_FAILURE;
-    }
-    else     printf("Saving lives...\n");
+    }    
+    // strcpy(namafile, "penyakit.csv");
+    // if (loadFile(folder, namafile, "penyakit", users, user_count, capacity, usernameSet, obatList) < 0) {
+    //     fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
+    //     printf("Usage: ./main <<nama folder>>\n");
+    //     return EXIT_FAILURE;
+    // }
+    // else     printf("Saving lives...\n");
 
-    strcpy(namafile, "obat_penyakit.csv");
-    if (loadFile(folder, namafile, "obat_penyakit", users, user_count, capacity, usernameSet, obatList) < 0) {
-        fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
-        printf("Usage: ./main <<nama folder>>\n");
-        return EXIT_FAILURE;
-    }
-    else     printf("Finding sponsors...\n");
+    // strcpy(namafile, "obat_penyakit.csv");
+    // if (loadFile(folder, namafile, "obat_penyakit", users, user_count, capacity, usernameSet, obatList) < 0) {
+    //     fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
+    //     printf("Usage: ./main <<nama folder>>\n");
+    //     return EXIT_FAILURE;
+    // }
+    // else     printf("Finding sponsors...\n");
 
+    printf("Selamat datang kembali di rumah sakit Nimons !\n");
     return EXIT_SUCCESS;
 }
