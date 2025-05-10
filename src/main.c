@@ -3,7 +3,26 @@
 #define MAX_ACTION_LENGTH 50
 #define INITIAL_CAPACITY 10
 
-int main() {
+int main(int argc, char *argv[]) {
+    //load folder sesuai di argumen ketika run file
+    char path[512];
+    char folder[512];
+    strcpy(path, "file/");
+    if (argc>1){
+        strcpy(folder, argv[1]);
+    }
+    else{
+        strcpy(folder, "default_files");
+    }
+    strcat(path, folder);
+
+    printf("path: %s\n", path);
+
+
+    if (load_folder(path) == EXIT_FAILURE){
+        return 0;
+    }
+
     User* current_user = NULL;
     int user_count = 0;
     int capacity = INITIAL_CAPACITY;
@@ -25,7 +44,8 @@ int main() {
     Denah denah_rumah_sakit;
     createDenah(&denah_rumah_sakit);
 
-    
+    loadUsers("file/user.csv", &users, &user_count, &capacity, &username_set);
+
     char actions[MAX_ACTION_LENGTH];
 
     while (1) {

@@ -27,7 +27,9 @@
 #include "help.h" // F05
 #include "denah.h" // F06
 #include "tambah-dokter.h" // F10
+#include "load.h" //D03
 #include "save.h" //D04
+
 
 
 #endif
