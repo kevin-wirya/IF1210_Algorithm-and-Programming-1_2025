@@ -4,48 +4,33 @@
 #define INITIAL_CAPACITY 10
 
 int main(int argc, char *argv[]) {
-    //load folder sesuai di argumen ketika run file
-    char path[512];
-    char folder[512];
-    strcpy(path, "file/");
-    if (argc>1){
-        strcpy(folder, argv[1]);
-    }
-    else{
-        strcpy(folder, "default_files");
-    }
-    strcat(path, folder);
-
-    printf("path: %s\n", path);
-
-
-    if (load_folder(path) == EXIT_FAILURE){
-        return 0;
-    }
-
+    ListDin users;
+    
     User* current_user = NULL;
     int user_count = 0;
     int capacity = INITIAL_CAPACITY;
 
     // Pembuatan list dinamik users
-    ListDin users;
     createListDin(&users, INITIAL_CAPACITY); 
 
     // Pembuatan list statik obat
     ListStatObat list_obat;
-    loadObat("file/obat.csv", &list_obat);
 
     // Pembuatan set untuk username
     Set username_set;
     createSet(&username_set);
-    loadUsers("file/user.csv", &users, &user_count, &capacity, &username_set);
 
     // Pembuatan denah
     Denah denah_rumah_sakit;
     createDenah(&denah_rumah_sakit);
 
-    loadUsers("file/user.csv", &users, &user_count, &capacity, &username_set);
+    // // Load folder
+    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat) == EXIT_FAILURE){
+        return 0;
+    }
 
+    
+    
     char actions[MAX_ACTION_LENGTH];
 
     while (1) {
