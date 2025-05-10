@@ -1,22 +1,28 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Library */
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 
+/* ADT */
 #include "boolean.h"
-#include "matrix.h"
-#include "queue.h"
-#include "stack.h"
-#include "set.h"
 #include "listdin.h"
+#include "matrix.h"
+#include "set.h"
+#include "stack.h"
+#include "queue.h"
 #include "user.h"
 
-#include "login.h"
-#include "register.h"
-#include "logout.h"
-#include "denah.h"
-#include "tambahdokter.h"
+/* Fitur */
+#include "login.h" // F01
+#include "register.h" // F02
+#include "logout.h" // F03
+#include "lupa-password.h" // F04
+#include "help.h" // F05
+#include "denah.h" // F06
+#include "tambah-dokter.h" // F10
+
 
 #endif

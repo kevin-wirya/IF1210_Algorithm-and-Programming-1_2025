@@ -8,23 +8,25 @@ typedef struct {
     int top;        
 } Stack;  
 
+// inisialisasi stack
 void initstack(Stack *stack);
 
+// mengembalikan 1 apabila stack kosong
 boolean isEmptyStack(Stack *stack);
 
-// mengembalikan 1 apabila stack kosong
+// Mengembalikan 1 (true) apabila stack penuh
 boolean isFullStack(Stack *stack);
 
-// Mengembalikan 1 (true) apabila stack penuh
+// Menambahkan val di posisi paling atas stack
 void push(Stack *stack, int val);
 
-//Menambahkan val di posisi paling atas stack
+// Menghapus (pop) nilai paling atas dan mengembalikannya
 int pop (Stack *stack);
 
-// Menghapus (pop) nilai paling atas dan mengembalikannya
-int peekstack(Stack *stack);
-
 // Mengembalikan nilai paling atas pada stack
+int peekStack(Stack *stack);
+
+// Melakukan print pada stack
 void printStack(Stack s);
 
 #endif

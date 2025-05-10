@@ -1,6 +1,6 @@
 #include "common.h"
 
-void RunLengthEncoding(char username[], char **hasil){
+void runLengthEncoding(char username[], char **hasil){
     int len = strlen(username);
     *hasil = malloc(len*2 + 1);
     char temp = username[0]; /*karakter yang terakhir muncul, diinisialisasi sebagai karakter pertama username*/
@@ -30,7 +30,7 @@ void RunLengthEncoding(char username[], char **hasil){
     (*hasil)[lastidx] = '\0';
 }
 
-int LupaPassword(ListDin users, int userCount) {
+int lupaPassword(ListDin users, int userCount) {
     char username[MAX_USERNAME_LENGTH];
     char kodeUnik[MAX_USERNAME_LENGTH];
     char passwordBaru[MAX_PASSWORD_LENGTH];
@@ -47,7 +47,7 @@ int LupaPassword(ListDin users, int userCount) {
         if (strcmp((users.buffer[i]).username, username) == 0) { /*Jika username terdaftar*/
             found = 1;
             char *hasilRLE;
-            RunLengthEncoding(username, &hasilRLE);
+            runLengthEncoding(username, &hasilRLE);
             if (strcmp(hasilRLE, kodeUnik) == 0) { /*Jika kode unik benar*/
                 if (strcmp((users.buffer[i]).role, "manager") == 0) {
                     printf("Halo Manager %s, silahkan daftar ulang password Anda!\n", (users.buffer[i]).username);
