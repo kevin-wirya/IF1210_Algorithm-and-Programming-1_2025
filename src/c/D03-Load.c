@@ -57,16 +57,15 @@ int loadFolder(int argc,
     char folder[512];
     if (argc>1){
         strcpy(folder, argv[1]);
+        printf("Welcome back to Rumah Sakit Nimons\n");
     }
     else{
-        strcpy(folder, "default_files");
+        printf("Tidak ada nama folder yang diberikan!\n");
+        printf("Usage: ./main <<nama folder>>\n");
     }
-
-    printf("Loading %s...\n", folder);
 
     char namafile[512];
     strcpy(namafile, "user.csv");
-    printf("namafile: %s\n", namafile);
     if (loadFile(folder, namafile, "user", users, user_count, capacity, usernameSet, obatList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");

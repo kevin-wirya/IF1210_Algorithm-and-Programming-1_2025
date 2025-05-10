@@ -33,7 +33,6 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
 
     // Pesan kesalahan yang ditampilkan jika file tidak ada
     if (!fuser) {
-        printf("Gagal membuka file %s\n", path);
         exit(EXIT_FAILURE);
     }
 
