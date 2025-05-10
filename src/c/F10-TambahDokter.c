@@ -39,8 +39,18 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
     strcpy(newUser.password, password);
     strcpy(newUser.role, "dokter");
 
-
-
+    strcpy(newUser.riwayat_penyakit, "-");
+    newUser.suhu_tubuh = 0.0;
+    newUser.tekanan_darah_sistolik = 0;
+    newUser.tekanan_darah_diastolik = 0;
+    newUser.detak_jantung = 0;
+    newUser.saturasi_oksigen = 0.0;
+    newUser.kadar_gula_darah = 0;
+    newUser.berat_badan = 0.0;
+    newUser.tinggi_badan = 0;
+    newUser.kadar_kolesterol = 0;
+    newUser.kadar_kolesterol_ldl = 0;
+    newUser.trombosit = 0;
 
     users->buffer[*userCount] = newUser;
     (*userCount)++;
