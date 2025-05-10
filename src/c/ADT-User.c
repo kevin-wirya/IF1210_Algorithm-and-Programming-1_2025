@@ -26,12 +26,14 @@ void deallocateListDin(ListDin* l) {
 }
 
 /* Memuat data pengguna dari file dan mengalokasikannya*/
-void loadUsers(const char* filename, ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
-    FILE* file = fopen(filename, "r");
+void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
+
+    FILE* fuser = fopen(path, "r");
+
 
     // Pesan kesalahan yang ditampilkan jika file tidak ada
-    if (!file) {
-        printf("Gagal membuka file %s\n", filename);
+    if (!fuser) {
+        printf("Gagal membuka file %s\n", path);
         exit(EXIT_FAILURE);
     }
 
@@ -41,7 +43,7 @@ void loadUsers(const char* filename, ListDin* users, int* userCount, int* capaci
 
     char line[MAX_LINE_LENGTH];
    
-    while (fgets(line, sizeof(line), file)) {
+    while (fgets(line, sizeof(line), fuser)) {
          // Cek dan expand kapasitas jika perlu
         if (*userCount >= *capacity) {
             *capacity *= 2; // Capacity diperbesar 2 kali lipat
@@ -50,6 +52,7 @@ void loadUsers(const char* filename, ListDin* users, int* userCount, int* capaci
 
         char fields[20][MAX_FIELD_LENGTH];
         parseline(line, fields, 20);
+        
 
         User user;
         user.id = atoi(fields[0]);
@@ -72,9 +75,11 @@ void loadUsers(const char* filename, ListDin* users, int* userCount, int* capaci
         users->buffer[*userCount] = user;
         addToSet(usernameSet, user.username);
         (*userCount)++;
+        
     }
 
-    fclose(file);
+
+    fclose(fuser);
     users->nEff = *userCount;
 }
 
@@ -82,7 +87,7 @@ void loadUsers(const char* filename, ListDin* users, int* userCount, int* capaci
 void printUsers(ListDin* users, int userCount) {
     for (int i = 1; i < userCount; i++) {
         User user = users->buffer[i];
-       printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d;%d\n",
+        printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d;%d\n",
         user.id,
         user.username,
         user.password,

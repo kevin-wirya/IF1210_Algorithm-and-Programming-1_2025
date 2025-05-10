@@ -1,29 +1,32 @@
 #include "common.h"
 
 
-int load_file(const char *folder, char *nama_file, char *pilihan_file) {
+int loadFile(const char *folder, 
+    char *nama_file, 
+    char *pilihan_file, /*Parameter folder secara umum*/
+    ListDin* users, 
+    int *userCount, 
+    int* capacity, 
+    Set* usernameSet, /*Parameter untuk load user*/
+    ListStatObat* obatList) /*Parameter untuk load obat*/
+    /*Perlu tambahkan parameter untuk load penyakit, obat_penyakit, dan kontigu*/
+
+    {
+
     char path[1024];
-    strcpy(path, folder);
+    strcpy(path, "file/");
+    strcat(path, folder);
     strcat(path, "/");
     strcat(path, nama_file);
 
-    if (strcmp(pilihan_file, "user")){
-        FILE *fuser = fopen(path, "r"); //ganti jadi fungsi/prosedur load user
-        if (!fuser) {
-            fprintf(stderr, "Gagal membuka file '%s'\n", path);
-            return -1;
-        }
-        fclose(fuser);
+
+    if (strcmp(pilihan_file, "user") == 0){
+        loadUsers(path, users, userCount, capacity, usernameSet);
     }
-    else if (strcmp(pilihan_file, "obat")){
-        FILE *fobat = fopen(path, "r"); //ganti jadi fungsi/prosedur load obat
-        if (!fobat) {
-            fprintf(stderr, "Gagal membuka file '%s'\n", path);
-            return -1;
-        }
-        fclose(fobat);
+    else if (strcmp(pilihan_file, "obat") == 0){
+        loadObat(path, obatList);
     }
-    else if (strcmp(pilihan_file, "penyakit")){
+    else if (strcmp(pilihan_file, "penyakit") == 0){
         FILE *fpenyakit = fopen(path, "r"); //ganti jadi fungsi/prosedur load penyakit
         if (!fpenyakit) {
             fprintf(stderr, "Gagal membuka file '%s'\n", path);
@@ -31,9 +34,9 @@ int load_file(const char *folder, char *nama_file, char *pilihan_file) {
         }
         fclose(fpenyakit);
     }
-    else if (strcmp(pilihan_file, "obat_penyakit")){
+    else if (strcmp(pilihan_file, "obat_penyakit") == 0){
         FILE *fobat_penyakit = fopen(path, "r"); //ganti jadi fungsi/prosedur load obat_penyakit
-        if (fobat_penyakit) {
+        if (!fobat_penyakit) {
             fprintf(stderr, "Gagal membuka file '%s'\n", path);
             return -1;
         }
@@ -43,14 +46,28 @@ int load_file(const char *folder, char *nama_file, char *pilihan_file) {
     return 0;
 }
 
-int load_folder(char *folder) {
-    // Pilih folder target untuk load lewat argumen, default "file"
+int loadFolder(int argc, 
+    char *argv[], /*Parameter umum*/
+    ListDin *users,
+    int* user_count, 
+    int* capacity, 
+    Set* usernameSet, /*Parameter untuk load user*/
+    ListStatObat* obatList ) {
+
+    char folder[512];
+    if (argc>1){
+        strcpy(folder, argv[1]);
+    }
+    else{
+        strcpy(folder, "default_files");
+    }
 
     printf("Loading %s...\n", folder);
 
     char namafile[512];
     strcpy(namafile, "user.csv");
-    if (load_file(folder, namafile, "user") < 0) {
+    printf("namafile: %s\n", namafile);
+    if (loadFile(folder, namafile, "user", users, user_count, capacity, usernameSet, obatList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
@@ -58,7 +75,7 @@ int load_folder(char *folder) {
     else     printf("Building hospital...\n");
 
     strcpy(namafile, "obat.csv");
-    if (load_file(folder, namafile, "obat") < 0) {
+    if (loadFile(folder, namafile, "obat", users, user_count, capacity, usernameSet, obatList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
@@ -66,7 +83,7 @@ int load_folder(char *folder) {
     else     printf("Preparing medications...\n");
     
     strcpy(namafile, "penyakit.csv");
-    if (load_file(folder, namafile, "penyakit") < 0) {
+    if (loadFile(folder, namafile, "penyakit", users, user_count, capacity, usernameSet, obatList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
@@ -74,7 +91,7 @@ int load_folder(char *folder) {
     else     printf("Saving lives...\n");
 
     strcpy(namafile, "obat_penyakit.csv");
-    if (load_file(folder, namafile, "obat_penyakit") < 0) {
+    if (loadFile(folder, namafile, "obat_penyakit", users, user_count, capacity, usernameSet, obatList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
