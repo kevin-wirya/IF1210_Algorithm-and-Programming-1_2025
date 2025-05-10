@@ -1,16 +1,15 @@
 #include "common.h"
 
-
+/* Load File */
 int loadFile(const char *folder, 
     char *nama_file, 
-    char *pilihan_file, /*Parameter folder secara umum*/
+    char *pilihan_file, 
     ListDin* users, 
     int *userCount, 
     int* capacity, 
-    Set* usernameSet, /*Parameter untuk load user*/
-    ListStatObat* obatList) /*Parameter untuk load obat*/
+    Set* usernameSet, 
+    ListStatObat* obatList) 
     /*Perlu tambahkan parameter untuk load penyakit, obat_penyakit, dan kontigu*/
-
     {
 
     char path[1024];
@@ -46,12 +45,13 @@ int loadFile(const char *folder,
     return 0;
 }
 
+/* Load Folder */
 int loadFolder(int argc, 
-    char *argv[], /*Parameter umum*/
+    char *argv[],
     ListDin *users,
     int* user_count, 
     int* capacity, 
-    Set* usernameSet, /*Parameter untuk load user*/
+    Set* usernameSet,
     ListStatObat* obatList ) {
 
     char folder[200];

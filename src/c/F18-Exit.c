@@ -1,6 +1,6 @@
 #include <common.h>
 
-void exitProgram(ListDin *users, ListStatObat *obatList) {
+void exitProgram(ListDin *users, ListStatObat *list_obat) {
 
     char pilihan[10];
 
@@ -13,7 +13,7 @@ void exitProgram(ListDin *users, ListStatObat *obatList) {
             char folder_name[100];
             printf("Masukkan nama folder: ");
             scanf("%s", folder_name);
-            saveDataToCSV(users, obatList, folder_name);
+            saveDataToCSV(users, list_obat, folder_name);
             break;
         } else if (strcmp(pilihan, "n") == 0 || strcmp(pilihan, "N") == 0) {
             // Tidak melakukan save
