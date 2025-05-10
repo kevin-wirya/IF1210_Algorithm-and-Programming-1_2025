@@ -12,16 +12,20 @@ int main() {
     ListDin users;
     createListDin(&users, INITIAL_CAPACITY); 
 
+    // Pembuatan list statik obat
+    ListStatObat list_obat;
+    loadObat("file/obat.csv", &list_obat);
+
     // Pembuatan set untuk username
     Set username_set;
     createSet(&username_set);
+    loadUsers("file/user.csv", &users, &user_count, &capacity, &username_set);
 
     // Pembuatan denah
     Denah denah_rumah_sakit;
     createDenah(&denah_rumah_sakit);
 
-    loadUsers("file/user.csv", &users, &user_count, &capacity, &username_set);
-
+    
     char actions[MAX_ACTION_LENGTH];
 
     while (1) {
@@ -54,8 +58,15 @@ int main() {
             }else{
                 tambahDokter(&users, &user_count, &capacity, &username_set,current_user);
             }
-        } else if (strcmp(actions, "PRINT") == 0) {
+        } else if (strcmp(actions, "PRINT_USER") == 0) {
             printUsers(&users, user_count);
+        } else if (strcmp(actions, "PRINT_OBAT") == 0) {
+            printObat(&list_obat);
+        } else if (strcmp(actions, "SAVE") == 0){
+            char folderName[100];
+            printf("Masukkan nama folder: ");
+            scanf("%s", folderName);
+            saveDataToCSV(&users, &list_obat, folderName);
         } else {
             printf("Command tidak tersedia. Coba lagi\n");
         }

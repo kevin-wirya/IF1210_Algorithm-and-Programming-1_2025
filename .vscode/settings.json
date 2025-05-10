@@ -1,6 +1,12 @@
 {
     "files.associations": {
         "listdin.h": "c",
-        "queue": "c"
+        "queue": "c",
+        "array": "c",
+        "vector": "c",
+        "xstring": "c",
+        "xutility": "c",
+        "login.h": "c",
+        "user.h": "c"
     }
 }

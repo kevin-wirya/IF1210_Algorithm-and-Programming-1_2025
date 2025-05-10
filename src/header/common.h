@@ -5,15 +5,19 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+
+#include "parsing.h"
 
 /* ADT */
 #include "boolean.h"
-#include "listdin.h"
 #include "matrix.h"
 #include "set.h"
 #include "stack.h"
 #include "queue.h"
 #include "user.h"
+#include "obat.h"
 
 /* Fitur */
 #include "login.h" // F01
@@ -23,6 +27,7 @@
 #include "help.h" // F05
 #include "denah.h" // F06
 #include "tambah-dokter.h" // F10
+#include "save.h" //D04
 
 
 #endif
