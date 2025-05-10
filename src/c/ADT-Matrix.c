@@ -1,6 +1,6 @@
 #include "common.h"
 
-void CreateMatrix(int rows, int cols, Matrix *M){
+void createMatrix(int rows, int cols, Matrix *M){
     for(int i = 0; i < rows; i++){
         for(int j = 0; j < cols; j++){
             M->data[i][j] = 0;
@@ -10,15 +10,15 @@ void CreateMatrix(int rows, int cols, Matrix *M){
     M->cols = cols;
 }
 
-int GetRows(Matrix M){
+int getRows(Matrix M){
     return M.rows;
 }
 
-int GetCols(Matrix M){
+int getCols(Matrix M){
     return M.cols;
 }
 
-float *GetElement(Matrix *M, int row, int col){
+float *getElement(Matrix *M, int row, int col){
     if(row >= 0 && row < M->rows && col < M->cols && col >= 0){
         return &(M->data[row][col]);
     } else {
@@ -26,7 +26,7 @@ float *GetElement(Matrix *M, int row, int col){
     }
 }
 
-boolean SetElement(Matrix *M, int row, int col, float value){
+boolean setElement(Matrix *M, int row, int col, float value){
     if(row >= 0 && row < M->rows && col >= 0 && col < M->cols){
         M->data[row][col] = value;
         return TRUE;
@@ -35,12 +35,12 @@ boolean SetElement(Matrix *M, int row, int col, float value){
     }
 }
 
-void ReadMatrix(Matrix *M){
+void readMatrix(Matrix *M){
     int rows = -1, cols = -1;
     while(rows <= 0 || rows >= MAX_ROWS || cols <= 0 || cols >= MAX_COLS){
         scanf("%d %d", &rows, &cols);
     }
-    CreateMatrix(rows, cols, M);
+    createMatrix(rows, cols, M);
     for(int i = 0; i < rows; i++){
         for(int j = 0; j < cols; j++){
             scanf("%f", &(M->data[i][j]));
@@ -48,7 +48,7 @@ void ReadMatrix(Matrix *M){
     }
 }
 
-void PrintMatrix(Matrix M){
+void printMatrix(Matrix M){
     for(int i = 0; i < M.rows; i++){
         for(int j = 0; j < M.cols; j++){
             if(j != 0){

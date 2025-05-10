@@ -1,6 +1,5 @@
 #include "common.h"
 
-
 void createDenah(Denah *peta){
     peta->kapasitas =3;
     peta->rows =4;

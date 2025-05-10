@@ -34,7 +34,7 @@ void dequeue(Queue* q){
     q->front++;
 }
 // mengeluarkan sebuah elemen dari posisi paling depan
-int peekqueue(Queue* q){
+int peekQueue(Queue* q){
     if (isEmptyQueue(q))
     {
         printf("Queue Kosong\n");

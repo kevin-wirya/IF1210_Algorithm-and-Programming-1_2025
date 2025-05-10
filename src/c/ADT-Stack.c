@@ -33,7 +33,7 @@ int pop (Stack *stack){
     return pop;
 }
 // Menghapus (pop) nilai paling atas dan mengembalikannya
-int peekstack(Stack *stack){
+int peekStack(Stack *stack){
     if (isEmptyStack(stack))
     {
         printf("Stack Kosong\n");

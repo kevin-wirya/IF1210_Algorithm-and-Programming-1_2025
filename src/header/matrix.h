@@ -13,36 +13,33 @@ typedef struct
   int cols;
 } Matrix;
 
-/*========== CONSTRUCTOR ========== */
-void CreateMatrix(int rows, int cols, Matrix *M);
-// Membentuk matriks M dengan ukuran rows x cols dengan nilai 0
+// Membentuk matriks M dengan ukuran rows x cols dengan nilai 0void CreateMatrix(int rows, int cols, Matrix *M);
 
-/*========== SELECTOR ========== */
-int GetRows(Matrix M);
+
 // Mengembalikan banyak baris pada matriks M
+int getRows(Matrix M);
 
-int GetCols(Matrix M);
 // Mengembalikan banyak kolom pada matriks m
+int getCols(Matrix M);
 
-float *GetElement(Matrix *M, int row, int col);
 // Mengembalikan pointer ke elemen matriks yang berada pada baris dan kolom tertentu, mengembalikan NULL jika tidak valid
+float *getElement(Matrix *M, int row, int col);
 
-/* ========== MUTATOR ========== */
-boolean SetElement(Matrix *M, int row, int col, float value);
 /* I.S. M terdefinisi */
 /* F.S. Jika row dan col valid, elemen M pada baris row dan kolom col bernilai value, mengembalikan true */
 /*      Jika row atau col tidak valid, mengembalikan false */
+boolean setElement(Matrix *M, int row, int col, float value);
 
-/* =========== OPERASI BACA/TULIS =========== */
-void ReadMatrix(Matrix *M);
+
 /* I.S. M belum terdefinisi */
 /* F.S. M terdefinisi dan diisi dengan nilai-nilai yang dibaca dari input */
 /*      Meminta input ukuran matrix (rows, cols) hingga valid */
 /*      Meminta input elemen matrix M sebanyak rows * cols */
+void readMatrix(Matrix *M);
 
-void PrintMatrix(Matrix M);
 /* I.S. M terdefinisi */
 /* F.S. Seluruh elemen M tertulis ke layar dalam format matrix dengan format %.2f */
 /* Baris dipisahkan oleh newline, kolom dipisahkan oleh spasi */
+void printMatrix(Matrix M);
 
 #endif

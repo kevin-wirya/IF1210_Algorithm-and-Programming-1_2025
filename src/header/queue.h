@@ -24,7 +24,7 @@ void enqueue(Queue* q, int value);
 void dequeue(Queue* q);
 
 // mengeluarkan sebuah elemen dari posisi paling depan
-int peekqueue(Queue* q);
+int peekQueue(Queue* q);
 
 // mengembalikan elemen pada posisi paling depan queue
 void printQueue(Queue q);

@@ -1,5 +1,6 @@
 {
     "files.associations": {
-        "logout.h": "c"
+        "listdin.h": "c",
+        "queue": "c"
     }
 }
