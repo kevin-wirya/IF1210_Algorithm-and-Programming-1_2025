@@ -14,14 +14,14 @@ Rumah Sakit Nimons
 - D04 - Save (parsial: belum untuk file .csv obat_penyakit dan penyakit)
 
 ## 🔧 Cara Instalasi pada WSL
-1. Clone repositori
+1. Clone repositori␣␣
    git clone https://github.com/Labpro-22/if1210-tubes-2025-k01-c.git
-2. Masuk ke dalam folder src
+2. Masuk ke dalam folder src␣␣
    cd src
-3. Jalankan makefile
+3. Jalankan makefile␣␣
    make
-4. Jalankan main.c
-   ./main <<nama_folder>>
+4. Jalankan main.c␣␣
+   ./main <<nama_folder>>␣␣
    Saat pertama kali dijalankan, <<nama_folder>> adalah "default_files"
 
 ## 📝 Catatan
