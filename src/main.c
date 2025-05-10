@@ -3,14 +3,18 @@
 #define MAX_ACTION_LENGTH 50
 #define INITIAL_CAPACITY 10
 
-int main() {
+int main(int argc, char *argv[]) {
+    ListDin users;
+    
     User* current_user = NULL;
     int user_count = 0;
     int capacity = INITIAL_CAPACITY;
 
     // Pembuatan list dinamik users
-    ListDin users;
     createListDin(&users, INITIAL_CAPACITY); 
+
+    // Pembuatan list statik obat
+    ListStatObat list_obat;
 
     // Pembuatan set untuk username
     Set username_set;
@@ -20,8 +24,13 @@ int main() {
     Denah denah_rumah_sakit;
     createDenah(&denah_rumah_sakit);
 
-    loadUsers("file/user.csv", &users, &user_count, &capacity, &username_set);
+    // // Load folder
+    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat) == EXIT_FAILURE){
+        return 0;
+    }
 
+    
+    
     char actions[MAX_ACTION_LENGTH];
 
     while (1) {
@@ -54,8 +63,15 @@ int main() {
             }else{
                 tambahDokter(&users, &user_count, &capacity, &username_set,current_user);
             }
-        } else if (strcmp(actions, "PRINT") == 0) {
+        } else if (strcmp(actions, "PRINT_USER") == 0) {
             printUsers(&users, user_count);
+        } else if (strcmp(actions, "PRINT_OBAT") == 0) {
+            printObat(&list_obat);
+        } else if (strcmp(actions, "SAVE") == 0){
+            char folderName[100];
+            printf("Masukkan nama folder: ");
+            scanf("%s", folderName);
+            saveDataToCSV(&users, &list_obat, folderName);
         } else {
             printf("Command tidak tersedia. Coba lagi\n");
         }

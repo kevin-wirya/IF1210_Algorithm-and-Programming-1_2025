@@ -2,28 +2,37 @@
 
 #define INITIAL_CAPACITY 10 // Kapasitas awal yang akan dialokasikan ke ListDin
 
-/* Melakukan parsing terhadap .csv agar dapat dioleh menjadi nilai masing-masing field*/
-void parseline(char* line, char fields[][MAX_FIELD_LENGTH], int maxFields) {
-    int fieldIndex = 0, charIndex = 0;
-    for (int i = 0; line[i] != '\0' && fieldIndex < maxFields; i++) {
-        if (line[i] == ',' || line[i] == '\n') {
-            fields[fieldIndex][charIndex] = '\0';
-            fieldIndex++;
-            charIndex = 0;
-        } else {
-            fields[fieldIndex][charIndex++] = line[i];
-        }
-    }
-    fields[fieldIndex][charIndex] = '\0'; // Field terakhir
+/* I.S. l belum terdefinisi */
+/* F.S. l terdefinisi dengan l.nEff = 0 dan l.capacity = 0*/
+void createListDin(ListDin* l, int initialCapacity) {
+    l->buffer = malloc(sizeof(User) * initialCapacity);
+    l->nEff = 0;
+    l->capacity = initialCapacity;
+}
+
+/* I.S. l terdefinisi*/
+/* F.S. l.capacity diperbesar 2 kali lipat dan buffer diperbesar kembali*/
+void expandListDin(ListDin* l) {
+    l->capacity *= 2;
+    l->buffer = realloc(l->buffer, sizeof(User) * l->capacity);
+}
+
+/* I.S> l terdefinisi */
+/* F.S. Membebaskan memori l, l.nEff dan l.capacity menjadi 0*/
+void deallocateListDin(ListDin* l) {
+    free(l->buffer);
+    l->nEff = 0;
+    l->capacity = 0;
 }
 
 /* Memuat data pengguna dari file dan mengalokasikannya*/
-void loadUsers(const char* filename, ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
-    FILE* file = fopen(filename, "r");
+void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
+
+    FILE* fuser = fopen(path, "r");
+
 
     // Pesan kesalahan yang ditampilkan jika file tidak ada
-    if (!file) {
-        printf("Gagal membuka file %s\n", filename);
+    if (!fuser) {
         exit(EXIT_FAILURE);
     }
 
@@ -33,7 +42,7 @@ void loadUsers(const char* filename, ListDin* users, int* userCount, int* capaci
 
     char line[MAX_LINE_LENGTH];
    
-    while (fgets(line, sizeof(line), file)) {
+    while (fgets(line, sizeof(line), fuser)) {
          // Cek dan expand kapasitas jika perlu
         if (*userCount >= *capacity) {
             *capacity *= 2; // Capacity diperbesar 2 kali lipat
@@ -42,6 +51,7 @@ void loadUsers(const char* filename, ListDin* users, int* userCount, int* capaci
 
         char fields[20][MAX_FIELD_LENGTH];
         parseline(line, fields, 20);
+        
 
         User user;
         user.id = atoi(fields[0]);
@@ -64,33 +74,35 @@ void loadUsers(const char* filename, ListDin* users, int* userCount, int* capaci
         users->buffer[*userCount] = user;
         addToSet(usernameSet, user.username);
         (*userCount)++;
+        
     }
 
-    fclose(file);
+
+    fclose(fuser);
     users->nEff = *userCount;
 }
 
 /* Melakukan print terhadap List Dinamik saat ini sesuai banyak user*/
-void printUsers(ListDin* users, int userCount) {
-    for (int i = 1; i < userCount; i++) {
-        User user = users->buffer[i];
-        printf("%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d,%d\n",
-               user.id,
-               user.username,
-               user.password,
-               user.role,
-               user.riwayat_penyakit,
-               user.suhu_tubuh,
-               user.tekanan_darah_sistolik,
-               user.tekanan_darah_diastolik,
-               user.detak_jantung,
-               user.saturasi_oksigen,
-               user.kadar_gula_darah,
-               user.berat_badan,
-               user.tinggi_badan,
-               user.kadar_kolesterol,
-               user.kadar_kolesterol_ldl,
-               user.trombosit);
-    }
-}
+// void printUsers(ListDin* users, int userCount) {
+//     for (int i = 1; i < userCount; i++) {
+//         User user = users->buffer[i];
+//         printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d;%d\n",
+//         user.id,
+//         user.username,
+//         user.password,
+//         user.role,
+//         user.riwayat_penyakit,
+//         user.suhu_tubuh,
+//         user.tekanan_darah_sistolik,
+//         user.tekanan_darah_diastolik,
+//         user.detak_jantung,
+//         user.saturasi_oksigen,
+//         user.kadar_gula_darah,
+//         user.berat_badan,
+//         user.tinggi_badan,
+//         user.kadar_kolesterol,
+//         user.kadar_kolesterol_ldl,
+//         user.trombosit);
+//        }
+// }
 
