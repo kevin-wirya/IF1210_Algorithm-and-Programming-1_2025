@@ -16,7 +16,6 @@ typedef struct {
     int nEff;
 } ListStatObat;
 
-void loadObat(const char* filename, ListStatObat* obatList);
-void printObat(ListStatObat* obatList);
+void loadObat(const char* filename, ListStatObat* list_obat);
 
 #endif
