@@ -53,6 +53,7 @@ void insertMap ( Map *map,const void* key, const void* value){
             fprintf(stderr, "Unknown value type\n");
             exit(EXIT_FAILURE);
     }
+    map->neff++;
 }
 
 void resizeMap(Map *map){
@@ -75,4 +76,31 @@ void mapclear(Map* map) {
     free(map->value);
     map->capacity = 0;
     map->capacity = 0;
+}
+
+int getMapIndex(Map *map,const void* key){
+    switch (map->keytype)
+    {
+    case INT:
+        for (int i = 0; i < map->neff; i++)
+        {
+            if (map->key[i].i == *(const int*)key)
+            {
+                return i;
+            }
+        }
+        break;
+    case STRING:
+        for (int i = 0; i < map->neff; i++)
+        {
+            if (strcmp(map->key[i].c, *(const char**)key) == 0)
+            {
+                return i;
+            }
+        }
+    default:
+        printf("TIPE DATA KEY TIDAK DIDUKUNG\n");
+        return -1;
+        break;
+    }
 }

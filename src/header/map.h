@@ -26,6 +26,9 @@ void insertMap ( Map *map,const void* key, const void* value);
 void resizeMap(Map *map);
 
 void mapClear(Map *map);
+
+int getMapIndex(Map *map,const void* key);
+
     // contoh implementasi
     // Map yep;
     // yep.keytype = STRING;
@@ -34,7 +37,15 @@ void mapClear(Map *map);
     // char* val ="Gacor Kang";
     // char* key = "angka1";
     // insertMap(&yep, &key, &val);
+    // val = "betul kang";
+    // key = "angka2";
+    // insertMap(&yep, &key, &val);
     // printf("%s\n",yep.value[0].c);
+    // val = "yap kang";
+    // key = "angka3";
+    // insertMap(&yep, &key, &val);
+    // char* lookup = "angka3";
+    // printf("%d\n", getMapIndex(&yep, &lookup));
     // output yang seharusnya keluar adalah "Gacor Kang"
     // sudah dites
 #endif 

@@ -18,6 +18,7 @@
 #include "queue.h"
 #include "user.h"
 #include "obat.h"
+#include "map.h"
 
 /* Fitur */
 #include "login.h" // F01

@@ -29,7 +29,7 @@ int main(int argc, char *argv[]) {
 
     char actions[MAX_ACTION_LENGTH];
 
-    while (1) {
+    while (0) {
         printf(">>> ");
         scanf("%s", actions);
         if (strcmp(actions, "LOGIN") == 0){
