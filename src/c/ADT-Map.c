@@ -17,7 +17,7 @@ void insertMap ( Map *map,const void* key, const void* value){
         case STRING:
             map->key[map->neff].c = strdup(*(const char**)key);
             if (!map->key[map->neff].c) {
-                fprintf(stderr, "Key string duplication failed\n");
+                fprintf(stderr, "Duplikasi string key gagal\n");
                 exit(EXIT_FAILURE);
             }
             break;
@@ -28,7 +28,7 @@ void insertMap ( Map *map,const void* key, const void* value){
         case QP: map->key[map->neff].qp = (Queue*)key; break;
         case SP: map->key[map->neff].sp = (Stack*)key; break;
         default:
-            fprintf(stderr, "Unknown key type\n");
+            fprintf(stderr, "Tipe Key tidak dikenal\n");
             exit(EXIT_FAILURE);
     }
 
@@ -38,7 +38,7 @@ void insertMap ( Map *map,const void* key, const void* value){
             map->value[map->neff].c = strdup(*(const char**)value);
             if (!map->value[map->neff].c) {
                 if (map->keytype == STRING) free(map->key[map->neff].c);
-                fprintf(stderr, "Value string duplication failed\n");
+                fprintf(stderr, "Duplikasi string value gagal\n");
                 exit(EXIT_FAILURE);
             }
             break;
@@ -50,7 +50,7 @@ void insertMap ( Map *map,const void* key, const void* value){
         case SP: map->value[map->neff].sp = (Stack*)value; break;
         default:
             if (map->keytype == STRING) free(map->key[map->neff].c);
-            fprintf(stderr, "Unknown value type\n");
+            fprintf(stderr, "Tipe Value Tidak Dikenal\n");
             exit(EXIT_FAILURE);
     }
     map->neff++;
@@ -64,12 +64,12 @@ void resizeMap(Map *map){
 void mapclear(Map* map) {
     if (map->valuetype == STRING) {
         for (int i = 0; i < map->capacity; i++) {
-            free(map->value[i].c); // Free all strings if type is STRING
+            free(map->value[i].c); 
         }
     }
     if (map->keytype == STRING) {
         for (int i = 0; i < map->capacity; i++) {
-            free(map->key[i].c); // Free all strings if type is STRING
+            free(map->key[i].c); 
         }
     }
     free(map->key);
@@ -98,9 +98,11 @@ int getMapIndex(Map *map,const void* key){
                 return i;
             }
         }
+        break;
     default:
         printf("TIPE DATA KEY TIDAK DIDUKUNG\n");
         return -1;
         break;
     }
+    return -1;
 }
