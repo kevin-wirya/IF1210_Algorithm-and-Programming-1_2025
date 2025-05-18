@@ -23,13 +23,13 @@ int main(int argc, char *argv[]) {
     createDenah(&denah_rumah_sakit);
 
     // // Load folder
-    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat) == EXIT_FAILURE){
-        return 0;
-    }
+    // if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat) == EXIT_FAILURE){
+    //     return 0;
+    // }
 
     char actions[MAX_ACTION_LENGTH];
 
-    while (0) {
+    while (1) {
         printf(">>> ");
         scanf("%s", actions);
         if (strcmp(actions, "LOGIN") == 0){
@@ -56,7 +56,28 @@ int main(int argc, char *argv[]) {
             printf("Masukkan Kode Ruangan yang ingin dilihat\n");
             scanf("%s", actions);
             lihatRuangan(&denah_rumah_sakit,actions,users);
-        } else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
+        }else if (strcmp(actions, "UBAH_DENAH") == 0) {
+            printf("Masukkan ukuran baru\n");
+            int row,col;
+            scanf("%d %d",&row,&col);
+            denah_rumah_sakit.status_ruangan[3][3][0] = 1;
+            ubahDenah(row,col, &denah_rumah_sakit);
+        }else if (strcmp(actions, "PINDAH_DOKTER") == 0) {
+            if (current_user == NULL) {
+                printf("Login terlebih dahulu\n");
+            } else {
+                if (strcmp(current_user->role, "manager") != 0)
+                {
+                    printf("PERINTAH INI HANYA UNTUK MANAJER! \n");
+                }else
+                {
+                    printf("Masukkan Kode Ruangan Dari dokter yang ingin dipindahkan");
+                    scanf("%s",actions);
+                    pindahDokter(&denah_rumah_sakit,actions);
+                }
+
+            }
+        }else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
             if (current_user == NULL) {
                 printf("Login terlebih dahulu\n");
             } else {
