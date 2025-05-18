@@ -96,6 +96,19 @@ int main(int argc, char *argv[]) {
                 }
 
             }
+        }else if (strcmp(actions, "LIHAT_SEMUA_ANTRIAN") == 0) {
+            if (current_user == NULL) {
+                printf("Login terlebih dahulu\n");
+            } else {
+                if (strcmp(current_user->role, "manager") != 0)
+                {
+                    printf("PERINTAH INI HANYA UNTUK MANAJER! \n");
+                }else
+                {
+                    lihatSemuaAntrian(&denah_rumah_sakit,users);
+                }
+
+            }
         }else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
             if (current_user == NULL) {
                 printf("Login terlebih dahulu\n");
