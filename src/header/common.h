@@ -19,6 +19,7 @@
 #include "user.h"
 #include "obat.h"
 #include "map.h"
+#include "obat-penyakit.h"
 
 /* Fitur */
 #include "login.h" // F01
@@ -31,6 +32,8 @@
 #include "exit.h"
 #include "load.h" //D03
 #include "save.h" //D04
+
+#include "ascii-art.h"
 
 
 

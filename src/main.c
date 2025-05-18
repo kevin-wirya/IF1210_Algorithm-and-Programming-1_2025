@@ -34,6 +34,7 @@ int main(int argc, char *argv[]) {
 
     char actions[MAX_ACTION_LENGTH];
 
+    printASCIIArt("file/rsnimon.txt");
     while (1) {
         printf(">>> ");
         scanf("%s", actions);
