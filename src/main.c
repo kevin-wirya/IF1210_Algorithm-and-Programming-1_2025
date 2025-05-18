@@ -22,10 +22,15 @@ int main(int argc, char *argv[]) {
     Denah denah_rumah_sakit;
     createDenah(&denah_rumah_sakit);
 
+    // Pembuatan Map Alokasi Dokter ke ruangan  berdasarkan namanya
+    Map alokasi_dokter;
+    alokasi_dokter.keytype = STRING;
+    alokasi_dokter.valuetype = STRING;
+    createMap(&alokasi_dokter,denah_rumah_sakit.curdynamicsize);
     // // Load folder
-    // if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat) == EXIT_FAILURE){
-    //     return 0;
-    // }
+    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat) == EXIT_FAILURE){
+        return 0;
+    }
 
     char actions[MAX_ACTION_LENGTH];
 
@@ -74,6 +79,19 @@ int main(int argc, char *argv[]) {
                     printf("Masukkan Kode Ruangan Dari dokter yang ingin dipindahkan");
                     scanf("%s",actions);
                     pindahDokter(&denah_rumah_sakit,actions);
+                }
+
+            }
+        }else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
+            if (current_user == NULL) {
+                printf("Login terlebih dahulu\n");
+            } else {
+                if (strcmp(current_user->role, "manager") != 0)
+                {
+                    printf("PERINTAH INI HANYA UNTUK MANAJER! \n");
+                }else
+                {
+                    assignDokter(&denah_rumah_sakit, &users, &alokasi_dokter);
                 }
 
             }

@@ -57,3 +57,72 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
     users->nEff = *userCount;
 
 }
+
+
+void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter){
+    char username[50];
+    char ruangan[50];
+    int indexMap;
+    int row = 0, col = 0;
+    printf("Username: \n");
+    scanf("%s",username);
+    int idDokter = findIdByName(users,username);
+    if (!idDokter)
+    {
+        printf("Tidak ada dokter atas name %s.\n",username);
+        return;
+    }
+    if (strcmp((*users).buffer[idDokter].role, "dokter") != 0)
+    {
+        printf("%s Bukanlah seorang dokter.\n",username);
+        return;
+    }
+    
+    printf("Ruangan: \n");
+    scanf("%s",ruangan);
+    ToInteger(&row,&col,ruangan);
+    while(row > peta->rows || col > peta->cols)
+    {
+        printf("Ruangan berada di luar ukuran denah\n");
+        printf("Masukkan lagi kode ruangan\n");
+        scanf("%s", ruangan);
+        ToInteger(&row,&col,ruangan);
+    }
+    char *key =username, *val = ruangan;
+    indexMap = getMapIndex( alokasiDokter, &key);
+
+    if (indexMap != -1)
+    {
+        printf("Dokter %s sudah diassign ke ruangan %s\n",username,alokasiDokter->value[indexMap].c);
+    }
+    
+    if (peta->status_ruangan[row-1][col-1][0] == 1)
+    {
+        int id = peta->status_ruangan[row-1][col-1][1];
+        printf("Dokter %s sudah menempati ruangan %s\n",(*users).buffer[id].username,ruangan);
+        printf("Silahkan cari ruangan lain untuk dokter %s\n", username);
+        printf("Silahkan mulai ulang proses ASSIGN_DOKTER\n");
+        assignDokter(peta,users, alokasiDokter);
+        return;
+    }
+    if(indexMap == -1){
+        peta->status_ruangan[row-1][col-1][0] = 1; // ruangan menjadi aktif
+        peta->status_ruangan[row-1][col-1][1] = idDokter;
+        printf("Dokter %s berhasil diassign ke ruangan %s\n",username,ruangan);
+        insertMap(alokasiDokter,&key,&val);
+        return;
+    }
+}
+
+int findIdByName(ListDin* users, char* tofind){
+    for (int i = 0; i < users->nEff; i++)
+    {
+        if(strcmp((*users).buffer[i].username,tofind) == 0){
+            return (*users).buffer[i].id;
+        }
+    }
+    printf("USER TIDAK DITEMUKAN.\n");
+    return 0;
+}
+
+

@@ -172,7 +172,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
     {
         printf("Dokter      : -\n");
     }else{
-        printf("Dokter      : %s\n",users.buffer[idDokter+1].username);
+        printf("Dokter      : %s\n",users.buffer[idDokter].username);
     }
     printf("Pasien di dalam ruangan:\n");
     if (banyakPasien ==0)
@@ -183,7 +183,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
         for (int i = 3; i < banyakPasien+3 ;i++)
         {
             int idPasien = peta->status_ruangan[row][col][i];
-            printf("  %d. %s",i-2,users.buffer[idPasien+1].username);
+            printf("  %d. %s",i-2,users.buffer[idPasien].username);
         }
         
     }
