@@ -20,6 +20,7 @@
 #include "obat.h"
 #include "map.h"
 #include "obat-penyakit.h"
+#include "penyakit.h"
 
 /* Fitur */
 #include "login.h" // F01

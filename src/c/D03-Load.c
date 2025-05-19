@@ -8,7 +8,8 @@ int loadFile(const char *folder,
     int *userCount, 
     int* capacity, 
     Set* usernameSet, 
-    ListStatObat* obatList) 
+    ListStatObat* obatList,
+    ListStatPenyakit *penyakitList) 
     /*Perlu tambahkan parameter untuk load penyakit, obat_penyakit, dan kontigu*/
     {
 
@@ -26,21 +27,16 @@ int loadFile(const char *folder,
         loadObat(path, obatList);
     }
     else if (strcmp(pilihan_file, "penyakit") == 0){
-        FILE *fpenyakit = fopen(path, "r"); //ganti jadi fungsi/prosedur load penyakit
-        if (!fpenyakit) {
-            fprintf(stderr, "Gagal membuka file '%s'\n", path);
-            return -1;
-        }
-        fclose(fpenyakit);
+        loadPenyakit(path, penyakitList);
     }
-    else if (strcmp(pilihan_file, "obat_penyakit") == 0){
-        FILE *fobat_penyakit = fopen(path, "r"); //ganti jadi fungsi/prosedur load obat_penyakit
-        if (!fobat_penyakit) {
-            fprintf(stderr, "Gagal membuka file '%s'\n", path);
-            return -1;
-        }
-        fclose(fobat_penyakit);
-    }
+    // else if (strcmp(pilihan_file, "obat_penyakit") == 0){
+    //     FILE *fobat_penyakit = fopen(path, "r"); //ganti jadi fungsi/prosedur load obat_penyakit
+    //     if (!fobat_penyakit) {
+    //         fprintf(stderr, "Gagal membuka file '%s'\n", path);
+    //         return -1;
+    //     }
+    //     fclose(fobat_penyakit);
+    // }
 
     return 0;
 }
@@ -52,7 +48,8 @@ int loadFolder(int argc,
     int* user_count, 
     int* capacity, 
     Set* usernameSet,
-    ListStatObat* obatList ) {
+    ListStatObat* obatList,
+    ListStatPenyakit* penyakitList) {
 
     char folder[200];
     char folder_path[200];
@@ -78,25 +75,29 @@ int loadFolder(int argc,
     printf("Loading...\n");
     char namafile[512];
     strcpy(namafile, "user.csv");
-    if (loadFile(folder, namafile, "user", users, user_count, capacity, usernameSet, obatList) < 0) {
+    if (loadFile(folder, namafile, "user", users, user_count, capacity, usernameSet, obatList, penyakitList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
     }
 
+    printf("Finding medications...\n");
     strcpy(namafile, "obat.csv");
-    if (loadFile(folder, namafile, "obat", users, user_count, capacity, usernameSet, obatList) < 0) {
+    if (loadFile(folder, namafile, "obat", users, user_count, capacity, usernameSet, obatList, penyakitList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
     }    
-    // strcpy(namafile, "penyakit.csv");
-    // if (loadFile(folder, namafile, "penyakit", users, user_count, capacity, usernameSet, obatList) < 0) {
-    //     fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
-    //     printf("Usage: ./main <<nama folder>>\n");
-    //     return EXIT_FAILURE;
-    // }
-    // else     printf("Saving lives...\n");
+
+    printf("Studying new diseases...\n");
+    strcpy(namafile, "penyakit.csv");
+    if (loadFile(folder, namafile, "penyakit", users, user_count, capacity, usernameSet, obatList, penyakitList) < 0) {
+        fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
+        printf("Usage: ./main <<nama folder>>\n");
+        return EXIT_FAILURE;
+    }
+    
+    printf("Saving lives...\n");
 
     // strcpy(namafile, "obat_penyakit.csv");
     // if (loadFile(folder, namafile, "obat_penyakit", users, user_count, capacity, usernameSet, obatList) < 0) {
