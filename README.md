@@ -22,7 +22,6 @@ Rumah Sakit Nimons
    make
 4. Jalankan main.c  
    ./main <<nama_folder>>  
-   Saat pertama kali dijalankan, <<nama_folder>> adalah "default_files"
 
 ## 📝 Catatan
 1. Untuk saat ini, fitur Load dan Save masih memproses file pada ./src/file/ 
