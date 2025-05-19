@@ -11,8 +11,9 @@ int main(int argc, char *argv[]) {
     int capacity = INITIAL_CAPACITY;
     createListDin(&users, INITIAL_CAPACITY); 
 
-    // Pembuatan list statik obat
+    // Pembuatan list statik obat dan penyakit
     ListStatObat list_obat;
+    ListStatPenyakit list_penyakit;
 
     // Pembuatan set untuk username
     Set username_set;
@@ -28,7 +29,7 @@ int main(int argc, char *argv[]) {
     alokasi_dokter.valuetype = STRING;
     createMap(&alokasi_dokter,denah_rumah_sakit.curdynamicsize);
     // // Load folder
-    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat) == EXIT_FAILURE){
+    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit) == EXIT_FAILURE){
         return 0;
     }
 
@@ -122,6 +123,8 @@ int main(int argc, char *argv[]) {
             saveDataToCSV(&users, &list_obat, folder_name);
         } else if (strcmp(actions, "EXIT") == 0) {
             exitProgram(&users, &list_obat);
+        }else if (strcmp(actions, "SHOW_PENYAKIT") == 0){
+            printPenyakit(&list_penyakit);
         } else {
             printf("Command tidak tersedia. Coba lagi\n");
         }
