@@ -34,6 +34,8 @@
 #include "load.h" //D03
 #include "save.h" //D04
 #include "lihat-antrian.h" // F09/D02
+#include "diagnosis.h"     // F11
+#include "ngobatin.h"      // F12
 
 #include "ascii-art.h"
 

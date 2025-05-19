@@ -28,6 +28,11 @@ int main(int argc, char *argv[]) {
     alokasi_dokter.keytype = STRING;
     alokasi_dokter.valuetype = STRING;
     createMap(&alokasi_dokter,denah_rumah_sakit.curdynamicsize);
+    // Pembuatan Map Alokasi Pasien ke ruangan  berdasarkan namanya
+    Map alokasi_pasien;
+    alokasi_dokter.keytype = STRING;
+    alokasi_dokter.valuetype = STRING;
+    createMap(&alokasi_pasien,denah_rumah_sakit.curdynamicsize);
     // // Load folder
     if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit) == EXIT_FAILURE){
         return 0;
