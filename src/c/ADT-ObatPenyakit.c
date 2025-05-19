@@ -1,18 +1,23 @@
 #include "common.h"
 
-void loadObatPenyakit(const char* filename, ListStatObatPenyakit* obatPenyakitList) {
-    FILE* f = fopen(filename, "r");
-    if (f == NULL) {
-        printf("Gagal membuka file %s\n", filename);
+void loadObatPenyakit(const char* path, ListStatObatPenyakit* obatPenyakitList) {
+    printf("Load obat penyakit\n");
+    FILE* fobatPenyakit = fopen(path, "r");
+    if (fobatPenyakit == NULL) {
+        printf("Gagal membuka file %s\n", path);
         return;
+    }
+    else{
+        printf("Berhasil\n");
     }
 
     char line[256];
     obatPenyakitList->nEff = 0;
 
-    fgets(line, sizeof(line), f);
+    fgets(line, sizeof(line), fobatPenyakit);
 
-    while (fgets(line, sizeof(line), f) != NULL && obatPenyakitList->nEff < MAX_OBAT_PENYAKIT) {
+    while (fgets(line, sizeof(line), fobatPenyakit) != NULL) {
+        printf("Data terbaca untuk nEFF: %d\n", obatPenyakitList->nEff);
         line[strcspn(line, "\n")] = 0;
 
         char fields[3][MAX_FIELD_LENGTH];
@@ -24,7 +29,7 @@ void loadObatPenyakit(const char* filename, ListStatObatPenyakit* obatPenyakitLi
 
         obatPenyakitList->nEff++;
     }
-    fclose(f);
+    fclose(fobatPenyakit);
 }
 
 void printObatPenyakit(ListStatObatPenyakit* obatPenyakitList) {
@@ -33,8 +38,9 @@ void printObatPenyakit(ListStatObatPenyakit* obatPenyakitList) {
         return;
     }
 
+    ObatPenyakit obat_penyakit;
     for (int i = 0; i < obatPenyakitList->nEff; i++) {
-        ObatPenyakit obat_penyakit = obatPenyakitList->buffer[i];
+        obat_penyakit = obatPenyakitList->buffer[i];
         printf("%d,%d,%d\n", obat_penyakit.obat_id, obat_penyakit.penyakit_id, obat_penyakit.urutan_minum);
     }
 }

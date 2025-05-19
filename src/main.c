@@ -14,6 +14,7 @@ int main(int argc, char *argv[]) {
     // Pembuatan list statik obat dan penyakit
     ListStatObat list_obat;
     ListStatPenyakit list_penyakit;
+    ListStatObatPenyakit list_obat_penyakit;
 
     // Pembuatan set untuk username
     Set username_set;
@@ -29,7 +30,7 @@ int main(int argc, char *argv[]) {
     alokasi_dokter.valuetype = STRING;
     createMap(&alokasi_dokter,denah_rumah_sakit.curdynamicsize);
     // // Load folder
-    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit) == EXIT_FAILURE){
+    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){
         return 0;
     }
 
@@ -73,9 +74,9 @@ int main(int argc, char *argv[]) {
             if (current_user == NULL) {
                 printf("Login terlebih dahulu\n");
             } else {
-                if (strcmp(current_user->role, "manager") != 0)
+                if (strcmp(current_user->role, "manager") != 0 || strcmp(current_user->role, "dokter") != 0)
                 {
-                    printf("PERINTAH INI HANYA UNTUK MANAJER! \n");
+                    printf("PERINTAH INI HANYA UNTUK MANAJER DAN DOKTER! \n");
                 }else
                 {
                     printf("Masukkan Kode Ruangan Dari dokter yang ingin dipindahkan");
@@ -121,11 +122,17 @@ int main(int argc, char *argv[]) {
             printf("Masukkan nama folder: ");
             scanf("%s", folder_name);
             saveDataToCSV(&users, &list_obat, folder_name);
+
         } else if (strcmp(actions, "EXIT") == 0) {
             exitProgram(&users, &list_obat);
-        }else if (strcmp(actions, "SHOW_PENYAKIT") == 0){
+
+        }else if (strcmp(actions, "SHOW_OBATPENYAKIT") == 0){
+            printObatPenyakit(&list_obat_penyakit);
+        } 
+        else if (strcmp(actions, "SHOW_PENYAKIT") == 0){ //MASIH GA KELOAD
             printPenyakit(&list_penyakit);
-        } else {
+        }
+        else {
             printf("Command tidak tersedia. Coba lagi\n");
         }
     }
