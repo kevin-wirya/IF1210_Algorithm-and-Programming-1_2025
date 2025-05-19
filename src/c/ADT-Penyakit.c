@@ -49,7 +49,6 @@ void loadPenyakit(const char* path, ListStatPenyakit* penyakitList){
 };
 
 void printPenyakit(ListStatPenyakit* penyakitList){
-    const char FMT[150] = "%4s|%-50s|%5s|%5s|%4s|%4s|%4s|%4s|%4s|%4s|%6s|%6s|%4s|%4s|%6s|%6s|%4s|%4s|%4s|%4s|%8s|%8s";
     printf("Keterangan:\n");
     printf("\tID: id penyakit\n");
     printf("\tNAME: nama penyakit\n");
@@ -74,10 +73,12 @@ void printPenyakit(ListStatPenyakit* penyakitList){
     printf("\tTROL: trombosit min\n");
     printf("\tTROH: trombosit max\n");
     printf("\n");
-    printf(FMT, "ID", "NAME", "TEML", "TEMH", "SISL", "SISH", "DIAL", "DIAH", "JTGL", "JTGH", "OKSL", "OKSH", "GULL", "GULH", "BBL ", "BBH ", "TBL ", "TBH ", "KOLL", "KOLH", "TROL", "TROH");
-    printf("\n");
+    
+    char FMT[150] = "%4s|%-45s|%5s|%5s|%4s|%4s|%4s|%4s|%4s|%4s|%5s|%6s|%4s|%4s|%5s|%6s|%3s|%3s|%4s|%4s|%6s|%6s\n";
+    printf(FMT, "ID", "NAME", "TEML", "TEMH", "SISL", "SISH", "DIAL", "DIAH", "JTGL", "JTGH", "OKSL", "OKSH", "GULL", "GULH", "BBL", "BBH", "TBL", "TBH", "KOLL", "KOLH", "TROL", "TROH");
+
     Penyakit p;
-    const char DATA_FMT[150] = "%4d|%-50s|%4.2f|%4.2f|%4d|%4d|%4d|%4d|%4d|%4d|%6.2f|%6.2f|%4d|%4d|%6.2f|%6.2f|%4d|%4d|%4d|%4d|%8d|%8d\n";
+    char DATA_FMT[150] = "%4d|%-45s|%4.2f|%4.2f|%4d|%4d|%4d|%4d|%4d|%4d|%5.2f|%6.2f|%4d|%4d|%5.2f|%6.2f|%3d|%3d|%4d|%4d|%6d|%6d\n";
     for (int i = 1; i<penyakitList->nEff; ++i){
         p = penyakitList->buffer[i];
         printf(DATA_FMT, p.id, p.nama_penyakit, p.suhu_tubuh_min, p.suhu_tubuh_max, p.tekanan_darah_sistolik_min, p.tekanan_darah_sistolik_max, p.tekanan_darah_diastolik_min, p.tekanan_darah_diastolik_max, p.detak_jantung_min, p.detak_jantung_max, p.saturasi_oksigen_min, p.saturasi_oksigen_max, p.kadar_gula_darah_min, p.kadar_gula_darah_max, p.berat_badan_min, p.berat_badan_max, p.tinggi_badan_min, p.tinggi_badan_max, p.kadar_kolesterol_min, p.kadar_kolesterol_max, p.trombosit_min, p.trombosit_max);
