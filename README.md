@@ -26,7 +26,10 @@ Rumah Sakit Nimons
 4. Jalankan main.c  
    ```
    ./main <<nama_folder>>  
+<<<<<<< HEAD
    ```
+=======
+>>>>>>> main
 
 ## 📝 Catatan
 1. Untuk saat ini, fitur Load dan Save masih memproses file pada ./src/file/ 

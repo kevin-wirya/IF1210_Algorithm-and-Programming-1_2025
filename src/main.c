@@ -11,10 +11,16 @@ int main(int argc, char *argv[]) {
     int capacity = INITIAL_CAPACITY;
     createListDin(&list_users, INITIAL_CAPACITY); 
 
+<<<<<<< HEAD
     // Pembuatan list statik list_obat, list_penyakit, dan list_obat_penyakit
     ListStatObat list_obat;
     ListStatPenyakit list_penyakit;
     ListStatObatPenyakit list_obat_penyakit;
+=======
+    // Pembuatan list statik obat dan penyakit
+    ListStatObat list_obat;
+    ListStatPenyakit list_penyakit;
+>>>>>>> main
 
     // Pembuatan set username_set
     Set username_set;
@@ -29,16 +35,24 @@ int main(int argc, char *argv[]) {
     alokasi_dokter.keytype = STRING;
     alokasi_dokter.valuetype = STRING;
     createMap(&alokasi_dokter,denah_rumah_sakit.curdynamicsize);
+<<<<<<< HEAD
 
     // Load folder
     if (loadFolder(argc, argv, &list_users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){
+=======
+    // // Load folder
+    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit) == EXIT_FAILURE){
+>>>>>>> main
         return 0;
     }
 
     // Comman yang diberikan user
     char actions[MAX_ACTION_LENGTH];
 
+<<<<<<< HEAD
     system("clear");
+=======
+>>>>>>> main
     printASCIIArt("file/rsnimon.txt");
     while (1) {
         printf(">>> ");
@@ -112,6 +126,7 @@ int main(int argc, char *argv[]) {
         } else if (strcmp(actions, "SAVE") == 0){
             saveDataToCSV(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
         } else if (strcmp(actions, "EXIT") == 0) {
+<<<<<<< HEAD
             exitProgram(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
         } else if (strcmp(actions, "SHOW_OBATPENYAKIT") == 0){
             printObatPenyakit(&list_obat_penyakit);
@@ -125,6 +140,11 @@ int main(int argc, char *argv[]) {
             printPenyakit(&list_penyakit);
         } else if (strcmp(actions, "PRINT_OBAT_PENYAKIT") == 0){
             printObatPenyakit(&list_obat_penyakit);
+=======
+            exitProgram(&users, &list_obat);
+        }else if (strcmp(actions, "SHOW_PENYAKIT") == 0){
+            printPenyakit(&list_penyakit);
+>>>>>>> main
         } else {
             printf("Command tidak tersedia. Coba lagi\n");
         }
