@@ -38,17 +38,13 @@ int main(int argc, char *argv[]) {
     // Comman yang diberikan user
     char actions[MAX_ACTION_LENGTH];
 
-    printASCIIArt("file/rsnimon.txt");
     system("clear");
+    printASCIIArt("file/rsnimon.txt");
     while (1) {
         printf(">>> ");
         scanf("%s", actions);
         if (strcmp(actions, "LOGIN") == 0){
-            if(current_user == NULL){
-                login(&list_users, &current_user); 
-            } else {
-                printf("Anda sedang login saat ini %s. Logout terlebih dahulu, donk!\n", current_user->username);
-            }
+            login(&list_users, &current_user); 
         } else if (strcmp(actions, "REGISTER") == 0) {
             if(current_user == NULL){
                 registerPasien(&list_users, &user_count, &capacity, &username_set);
