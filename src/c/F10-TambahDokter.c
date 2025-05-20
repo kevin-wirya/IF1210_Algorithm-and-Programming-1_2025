@@ -64,7 +64,7 @@ void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter){
     char ruangan[50];
     int indexMap;
     int row = 0, col = 0;
-    printf("Username: \n");
+    printf("Username: ");
     scanf("%s",username);
     int idDokter = findIdByName(users,username);
     if (!idDokter)

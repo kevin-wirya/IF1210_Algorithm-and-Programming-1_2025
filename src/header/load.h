@@ -9,7 +9,9 @@ int loadFile(const char *folder,
     int *userCount, 
     int* capacity, 
     Set* usernameSet, 
-    ListStatObat* obatList); 
+    ListStatObat* obatList,
+    ListStatPenyakit* penyakitList,
+    ListStatObatPenyakit* obatPenyakitList); 
 
 
 /* Load Folder */
@@ -19,5 +21,7 @@ int loadFolder(int argc,
     int* user_count, 
     int* capacity, 
     Set* usernameSet, 
-    ListStatObat* obatList );
+    ListStatObat* obatList,
+    ListStatPenyakit* penyakitList,
+    ListStatObatPenyakit* obatPenyakitList);
 #endif
