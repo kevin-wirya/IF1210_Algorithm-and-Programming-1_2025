@@ -1,7 +1,6 @@
 #include "common.h"
 
 void loadObatPenyakit(const char* path, ListStatObatPenyakit* obatPenyakitList) {
-    printf("Load obat penyakit\n");
     FILE* fobatPenyakit = fopen(path, "r");
     if (fobatPenyakit == NULL) {
         printf("Gagal membuka file %s\n", path);
@@ -17,7 +16,6 @@ void loadObatPenyakit(const char* path, ListStatObatPenyakit* obatPenyakitList) 
     fgets(line, sizeof(line), fobatPenyakit);
 
     while (fgets(line, sizeof(line), fobatPenyakit) != NULL) {
-        printf("Data terbaca untuk nEFF: %d\n", obatPenyakitList->nEff);
         line[strcspn(line, "\n")] = 0;
 
         char fields[3][MAX_FIELD_LENGTH];
@@ -41,7 +39,7 @@ void printObatPenyakit(ListStatObatPenyakit* obatPenyakitList) {
     ObatPenyakit obat_penyakit;
     for (int i = 0; i < obatPenyakitList->nEff; i++) {
         obat_penyakit = obatPenyakitList->buffer[i];
-        printf("%d,%d,%d\n", obat_penyakit.obat_id, obat_penyakit.penyakit_id, obat_penyakit.urutan_minum);
+        printf("%d;%d;%d\n", obat_penyakit.obat_id, obat_penyakit.penyakit_id, obat_penyakit.urutan_minum);
     }
 }
 

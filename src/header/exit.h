@@ -4,6 +4,6 @@
 #include "common.h"
 
 /* Melakukan exit pada program*/
-void exitProgram(ListDin *users, ListStatObat *obatList);
+void exitProgram(ListDin *users, ListStatObat *lsit_obat, ListStatPenyakit *list_penyakit, ListStatObatPenyakit *list_obat_penyakit);
 
 #endif

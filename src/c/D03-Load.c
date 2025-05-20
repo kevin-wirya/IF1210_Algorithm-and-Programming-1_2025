@@ -21,7 +21,7 @@ int loadFile(const char *folder,
 
 
     if (strcmp(pilihan_file, "user") == 0){
-        (loadUsers(path, users, userCount, capacity, usernameSet));
+        loadUsers(path, users, userCount, capacity, usernameSet);
     }
     else if (strcmp(pilihan_file, "obat") == 0){
         loadObat(path, obatList);
@@ -29,8 +29,7 @@ int loadFile(const char *folder,
     else if (strcmp(pilihan_file, "penyakit") == 0){
         loadPenyakit(path, penyakitList);
     }
-    else if (strcmp(pilihan_file, "penyakit") == 0){
-        printf("Load obat penyakit dr d03\n");
+    else if (strcmp(pilihan_file, "obat_penyakit") == 0){
         loadObatPenyakit(path, obatPenyakitList);
     }
 

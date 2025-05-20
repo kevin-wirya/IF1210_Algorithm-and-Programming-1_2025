@@ -18,4 +18,6 @@ typedef struct {
 
 void loadObat(const char* filename, ListStatObat* list_obat);
 
+void printObat(ListStatObat* obatList);
+
 #endif
