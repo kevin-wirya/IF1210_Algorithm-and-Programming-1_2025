@@ -29,15 +29,15 @@ void loadObat(const char* filename, ListStatObat* obatList) {
 }
 
 // Fungsi untuk mencetak daftar obat
-// void printObat(ListStatObat* obatList) {
-//     if (obatList->nEff == 0) {
-//         printf("Tidak ada obat yang tersimpan.\n");
-//         return;
-//     }
+void printObat(ListStatObat* obatList) {
+    if (obatList->nEff == 0) {
+        printf("Tidak ada obat yang tersimpan.\n");
+        return;
+    }
 
-//     for (int i = 0; i < obatList->nEff; i++) {
-//         Obat obat = obatList->buffer[i];
-//         printf("%d,%s\n", obat.obat_id, obat.nama_obat);
-//     }
-// }
+    for (int i = 0; i < obatList->nEff; i++) {
+        Obat obat = obatList->buffer[i];
+        printf("%d;%s\n", obat.obat_id, obat.nama_obat);
+    }
+}
 

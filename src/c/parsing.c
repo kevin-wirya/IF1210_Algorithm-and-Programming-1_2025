@@ -13,4 +13,3 @@ void parseline(char* line, char fields[][MAX_FIELD_LENGTH], int maxFields) {
         }
     }
     fields[fieldIndex][charIndex] = '\0'; // Field terakhir
-}

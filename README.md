@@ -15,13 +15,21 @@ Rumah Sakit Nimons
 
 ## 🔧 Cara Instalasi pada WSL
 1. Clone repositori  
+   ```
    git clone https://github.com/Labpro-22/if1210-tubes-2025-k01-c.git
+   ```
+
 2. Masuk ke dalam folder src  
    cd src
 3. Jalankan makefile  
    make
 4. Jalankan main.c  
+   ```
    ./main <<nama_folder>>  
+<<<<<<< HEAD
+   ```
+=======
+>>>>>>> main
 
 ## 📝 Catatan
 1. Untuk saat ini, fitur Load dan Save masih memproses file pada ./src/file/ 
