@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 #include "common.h"
 
 void loadObatPenyakit(const char* path, ListStatObatPenyakit* obatPenyakitList) {
@@ -86,6 +85,3 @@ void printObatPenyakit(ListStatObatPenyakit* obatPenyakitList) {
         printf("%d,%d,%d\n", obat_penyakit.obat_id, obat_penyakit.penyakit_id, obat_penyakit.urutan_minum);
     }
 }
-
-
->>>>>>> main

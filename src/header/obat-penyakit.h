@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 #ifndef LISTSTAT_OBATPENYAKIT_H
 #define LISTSTAT_OBATPENYAKIT_H
 
@@ -44,4 +43,3 @@ void loadObatPenyakit(const char* filename, ListStatObatPenyakit* obatPenyakitLi
 
 void printObatPenyakit(ListStatObatPenyakit* obatPenyakitList);
 #endif
->>>>>>> main
