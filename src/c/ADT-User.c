@@ -83,26 +83,26 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
 }
 
 /* Melakukan print terhadap List Dinamik saat ini sesuai banyak user*/
-// void printUsers(ListDin* users, int userCount) {
-//     for (int i = 1; i < userCount; i++) {
-//         User user = users->buffer[i];
-//         printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d;%d\n",
-//         user.id,
-//         user.username,
-//         user.password,
-//         user.role,
-//         user.riwayat_penyakit,
-//         user.suhu_tubuh,
-//         user.tekanan_darah_sistolik,
-//         user.tekanan_darah_diastolik,
-//         user.detak_jantung,
-//         user.saturasi_oksigen,
-//         user.kadar_gula_darah,
-//         user.berat_badan,
-//         user.tinggi_badan,
-//         user.kadar_kolesterol,
-//         user.kadar_kolesterol_ldl,
-//         user.trombosit);
-//        }
-// }
+void printUsers(ListDin* users, int userCount) {
+    for (int i = 1; i < userCount; i++) {
+        User user = users->buffer[i];
+        printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d;%d\n",
+        user.id,
+        user.username,
+        user.password,
+        user.role,
+        user.riwayat_penyakit,
+        user.suhu_tubuh,
+        user.tekanan_darah_sistolik,
+        user.tekanan_darah_diastolik,
+        user.detak_jantung,
+        user.saturasi_oksigen,
+        user.kadar_gula_darah,
+        user.berat_badan,
+        user.tinggi_badan,
+        user.kadar_kolesterol,
+        user.kadar_kolesterol_ldl,
+        user.trombosit);
+       }
+}
 

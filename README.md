@@ -10,18 +10,26 @@ Rumah Sakit Nimons
 - F06 - Denah Rumah Sakit
 - F10 - Tambah Dokter
 - F18 - Exit
-- D03 - Load (parsial: belum untuk file .csv obat_penyakit dan penyakit)
-- D04 - Save (parsial: belum untuk file .csv obat_penyakit dan penyakit)
+- D03 - Load
+- D04 - Save
 
 ## 🔧 Cara Instalasi pada WSL
 1. Clone repositori  
+   ```
    git clone https://github.com/Labpro-22/if1210-tubes-2025-k01-c.git
-2. Masuk ke dalam folder src  
-   cd src
-3. Jalankan makefile  
-   make
-4. Jalankan main.c  
-   ./main <<nama_folder>>  
+   ```
 
-## 📝 Catatan
-1. Untuk saat ini, fitur Load dan Save masih memproses file pada ./src/file/ 
+2. Masuk ke dalam folder src  
+   ```
+   cd src
+   ```
+
+3. Jalankan makefile  
+   ```
+   make clean
+   ```
+
+4. Jalankan main.c  
+   ```
+   ./main <<nama_folder>>  
+   ```

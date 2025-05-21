@@ -1,7 +1,12 @@
 #include "common.h"
 
 /* Login pengguna */
-void login(ListDin* users, User** currentUser) {
+void login(ListDin* users, User** current_user) {
+    if(*current_user != NULL){
+        printf("Anda sedang login saat ini %s. Logout terlebih dahulu, donk!\n", (*current_user)->username);
+        return;
+    }
+
     char username[MAX_USERNAME_LENGTH];
     char password[MAX_PASSWORD_LENGTH];
 
@@ -16,13 +21,13 @@ void login(ListDin* users, User** currentUser) {
         if (strcmp(u.username, username) == 0) {
             if (strcmp(u.password, password) == 0) {
                 if (strcmp(u.role, "manager") == 0) {
-                    printf("Selamat pagi Manager %s!\n", u.username); // Pesan yang ditampilkan jika user adalah manager
+                    printf("Selamat pagi Bos %s!\n", u.username); 
                 } else if (strcmp(u.role, "dokter") == 0) {
-                    printf("Selamat pagi Dokter %s!\n", u.username); // Pesan yang ditampilkan jika user adalah dokter
+                    printf("Selamat pagi Dokter %s!\n", u.username);
                 } else if (strcmp(u.role, "pasien") == 0) { 
-                    printf("Selamat pagi %s! Ada keluhan apa?\n", u.username); // Pesan yang ditampilkan jika user adalah pasien
+                    printf("Selamat pagi %s! Ada keluhan apa?\n", u.username); 
                 }
-                *currentUser = &users->buffer[i];
+                *current_user = &users->buffer[i];
                 return;
             } else {
                 printf("Username atau password salah untuk pengguna yang bernama %s!\n", username);

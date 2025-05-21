@@ -4,18 +4,19 @@
 #define INITIAL_CAPACITY 10
 
 int main(int argc, char *argv[]) {
-    // Pembuatan list dinamik users
-    ListDin users;
+    // Pembuatan list dinamik list_users
+    ListDin list_users;
     User* current_user = NULL;
     int user_count = 0;
     int capacity = INITIAL_CAPACITY;
-    createListDin(&users, INITIAL_CAPACITY); 
+    createListDin(&list_users, INITIAL_CAPACITY); 
 
-    // Pembuatan list statik obat dan penyakit
+    // Pembuatan list statik list_obat, list_penyakit, dan list_obat_penyakit
     ListStatObat list_obat;
     ListStatPenyakit list_penyakit;
+    ListStatObatPenyakit list_obat_penyakit;
 
-    // Pembuatan set untuk username
+    // Pembuatan set username_set
     Set username_set;
     createSet(&username_set);
 
@@ -23,7 +24,7 @@ int main(int argc, char *argv[]) {
     Denah denah_rumah_sakit;
     createDenah(&denah_rumah_sakit);
 
-    // Pembuatan Map Alokasi Dokter ke ruangan  berdasarkan namanya
+    // Pembuatan map alokasi dokter ke dalam ruangan berdasarkan namanya
     Map alokasi_dokter;
     alokasi_dokter.keytype = STRING;
     alokasi_dokter.valuetype = STRING;
@@ -34,32 +35,30 @@ int main(int argc, char *argv[]) {
     alokasi_dokter.valuetype = STRING;
     createMap(&alokasi_pasien,denah_rumah_sakit.curdynamicsize);
     // // Load folder
-    if (loadFolder(argc, argv, &users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit) == EXIT_FAILURE){
+    if (loadFolder(argc, argv, &list_users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){
         return 0;
     }
 
+    // Comman yang diberikan user
     char actions[MAX_ACTION_LENGTH];
 
+    system("clear");
     printASCIIArt("file/rsnimon.txt");
     while (1) {
         printf(">>> ");
         scanf("%s", actions);
         if (strcmp(actions, "LOGIN") == 0){
-            if(current_user == NULL){
-                login(&users, &current_user); 
-            } else {
-                printf("Anda sedang login saat ini %s. Logout terlebih dahulu, donk!\n", current_user->username);
-            }
+            login(&list_users, &current_user); 
         } else if (strcmp(actions, "REGISTER") == 0) {
             if(current_user == NULL){
-                registerPasien(&users, &user_count, &capacity, &username_set);
+                registerPasien(&list_users, &user_count, &capacity, &username_set);
             } else {
                 printf("Anda sedang login saat ini %s. Logout terlebih dahulu, donk!\n", current_user->username);
             }
         } else if (strcmp(actions, "LOGOUT") == 0){
             logout(&current_user);
         } else if (strcmp(actions, "LUPA_PASSWORD") == 0) {
-            lupaPassword(users, user_count);
+            lupaPassword(list_users, user_count);
         } else if (strcmp(actions, "HELP") == 0) {
             help(&current_user);
         } else if (strcmp(actions, "LIHAT_DENAH") == 0) {
@@ -79,19 +78,26 @@ int main(int argc, char *argv[]) {
         }else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
             tambahDokter(&users, &user_count, &capacity, &username_set, current_user);
         } else if (strcmp(actions, "SAVE") == 0){
-            char folder_name[100];
-            printf("Masukkan nama folder: ");
-            scanf("%s", folder_name);
-            saveDataToCSV(&users, &list_obat, folder_name);
+            saveDataToCSV(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
         } else if (strcmp(actions, "EXIT") == 0) {
-            exitProgram(&users, &list_obat);
-        }else if (strcmp(actions, "SHOW_PENYAKIT") == 0){
+            exitProgram(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
+        } else if (strcmp(actions, "SHOW_OBATPENYAKIT") == 0){
+            printObatPenyakit(&list_obat_penyakit);
+        } else if (strcmp(actions, "SHOW_PENYAKIT") == 0){ //MASIH GA KELOAD
             printPenyakit(&list_penyakit);
+        } else if (strcmp(actions, "PRINT_USER") == 0){
+            printUsers(&list_users, user_count);
+        } else if (strcmp(actions, "PRINT_OBAT") == 0){
+            printObat(&list_obat);
+        } else if (strcmp(actions, "PRINT_PENYAKIT") == 0){
+            printPenyakit(&list_penyakit);
+        } else if (strcmp(actions, "PRINT_OBAT_PENYAKIT") == 0){
+            printObatPenyakit(&list_obat_penyakit);
         } else {
             printf("Command tidak tersedia. Coba lagi\n");
         }
     }
 
-    free(users.buffer);
+    free(list_users.buffer);
     return 0;
 }
