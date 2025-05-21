@@ -29,8 +29,12 @@ int main(int argc, char *argv[]) {
     alokasi_dokter.keytype = STRING;
     alokasi_dokter.valuetype = STRING;
     createMap(&alokasi_dokter,denah_rumah_sakit.curdynamicsize);
-
-    // Load folder
+    // Pembuatan Map Alokasi Pasien ke ruangan  berdasarkan namanya
+    Map alokasi_pasien;
+    alokasi_dokter.keytype = STRING;
+    alokasi_dokter.valuetype = STRING;
+    createMap(&alokasi_pasien,denah_rumah_sakit.curdynamicsize);
+    // // Load folder
     if (loadFolder(argc, argv, &list_users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){
         return 0;
     }
@@ -62,53 +66,17 @@ int main(int argc, char *argv[]) {
         } else if (strcmp(actions, "LIHAT_RUANGAN") == 0) {
             printf("Masukkan Kode Ruangan yang ingin dilihat\n");
             scanf("%s", actions);
-            lihatRuangan(&denah_rumah_sakit,actions,list_users);
-        } else if (strcmp(actions, "UBAH_DENAH") == 0) {
-            printf("Masukkan ukuran baru\n");
-            int row,col;
-            scanf("%d %d",&row,&col);
-            denah_rumah_sakit.status_ruangan[3][3][0] = 1;
-            ubahDenah(row,col, &denah_rumah_sakit);
-        } else if (strcmp(actions, "PINDAH_DOKTER") == 0) {
-            if (current_user == NULL) {
-                printf("Login terlebih dahulu\n");
-            } else {
-                if (strcmp(current_user->role, "manager") != 0 || strcmp(current_user->role, "dokter") != 0){
-                    printf("Perintah ini hanya untuk Manager, Bos! \n");
-                } else {
-                    printf("Masukkan Kode Ruangan Dari dokter yang ingin dipindahkan");
-                    scanf("%s", actions);
-                    pindahDokter(&denah_rumah_sakit, actions);
-                }
-            }
-        } else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
-            if (current_user == NULL) {
-                printf("Login dulu, Boskuh!\n");
-            } else {
-                if (strcmp(current_user->role, "manager") != 0){
-                    printf("Perintah ini hanya untuk Manger, Bos! \n");
-                } else {
-                    assignDokter(&denah_rumah_sakit, &list_users, &alokasi_dokter);
-                }
-            }
-        } else if (strcmp(actions, "LIHAT_SEMUA_ANTRIAN") == 0) {
-            if (current_user == NULL) {
-                printf("Login dulu, Boskuh!\n");
-            } else {
-                if (strcmp(current_user->role, "manager") != 0)
-                {
-                    printf("Perintah ini hanya untuk Manger, Bos! \n");
-                }else
-                {
-                    lihatSemuaAntrian(&denah_rumah_sakit,list_users);
-                }
-            }
-        } else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
-            if (current_user == NULL) {
-                printf("Login terlebih dahulu, Bos!\n");
-            } else {
-                tambahDokter(&list_users, &user_count, &capacity, &username_set,current_user);
-            }
+            lihatRuangan(&denah_rumah_sakit,actions,users);
+        }else if (strcmp(actions, "UBAH_DENAH") == 0) {
+            ubahDenah(&denah_rumah_sakit, current_user);
+        }else if (strcmp(actions, "PINDAH_DOKTER") == 0) {
+            pindahDokter(&denah_rumah_sakit, current_user);
+        }else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
+            assignDokter(&denah_rumah_sakit, &users, &alokasi_dokter, current_user);
+        }else if (strcmp(actions, "LIHAT_SEMUA_ANTRIAN") == 0) {
+            lihatSemuaAntrian(&denah_rumah_sakit,users, current_user);
+        }else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
+            tambahDokter(&users, &user_count, &capacity, &username_set, current_user);
         } else if (strcmp(actions, "SAVE") == 0){
             saveDataToCSV(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
         } else if (strcmp(actions, "EXIT") == 0) {

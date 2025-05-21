@@ -1,31 +1,17 @@
 #include "common.h"
 
 void createDenah(Denah *peta){
-    int x = 100, y = 100, z = 100;
-    peta->curdynamicsize = 100;
+    int x = 20, y = 20, z = 20;
+    peta->curdynamicsize = 20;
     peta->kapasitas =3;
-    peta->rows =100;
-    peta->cols =100;
+    peta->rows =20;
+    peta->cols =20;
     peta->status_ruangan = (int***)malloc(x * sizeof(int**));
     for (int i = 0; i < x; i++) {
     peta->status_ruangan[i] = (int **)malloc(y * sizeof(int *));
     for (int j = 0; j < y; j++) {
         peta->status_ruangan[i][j] = (int *)malloc(z * sizeof(int));
     }
-    }
-
-    peta->antrian_ruangan = (Queue**)malloc(x * sizeof(Queue*));
-    for (int i = 0; i < x; i++) {
-        peta->antrian_ruangan[i] = (Queue *)malloc(y * sizeof(Queue ));
-    }
-
-    for (int i = 0; i < peta->rows; i++)
-    {
-        for (int j = 0; j < peta->cols; j++)
-        {
-            peta->status_ruangan[i][j][0] = 0;
-            initqueue(&peta->antrian_ruangan[i][j]);
-        }
     }
 }
 
@@ -162,6 +148,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
         printf("Masukkan lagi kode ruangan yang ingin dilihat\n");
         scanf("%s", action);
         lihatRuangan(peta,action,users);
+        return;
     }
     
     int idDokter = peta->status_ruangan[row-1][col-1][1];
@@ -189,12 +176,32 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
     }
 }
 
-void ubahDenah(int row, int col, Denah *peta){
-    for (int i = row; i < peta->rows ; i++)
+void ubahDenah(Denah *peta, User* currentuser){
+    if (currentuser == NULL)
     {
-        for (int j = col; j < peta->cols; j++)
+        printf("Login terlebih dahulu!\n");
+        return;
+    }
+
+    if (strcmp(currentuser->role, "manager") != 0 )
+    {
+        printf("Pengubahan denah hanya bisa dilakukan oleh manager!\n");
+        return;
+    }
+    int row, col;
+    printf("Masukkan ukuran baru\n");
+    scanf("%d %d",&row,&col);
+    if (row < 1 || col <1)
+    {
+        printf("Ukuran tidak bisa lebih kecil dari 1\n");
+        return;
+    }
+    printf("%d %d || %d %d\n",row,col,peta->rows,peta->cols);
+    for (int i = 0; i < peta->rows ; i++)
+    {
+        for (int j = 0; j < peta->cols; j++)
         {
-            if (peta->status_ruangan[i][j][0] == 1 )
+            if (peta->status_ruangan[i][j][0] == 1 &&(j > col-1 || i > row-1))
             {
                 printf("Tidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati. Silakan pindahkan dokter terlebih dahulu.\n",((char)i+65),j+1);
                 return;
@@ -211,19 +218,6 @@ void ubahDenah(int row, int col, Denah *peta){
             peta->status_ruangan[i][j] = (int *)realloc(peta->status_ruangan[i][j] ,size *  sizeof(int));
         }
         }
-
-        peta->antrian_ruangan = (Queue**)realloc(peta->antrian_ruangan,size * sizeof(Queue*));
-        for (int i = 0; i < size; i++) {
-            peta->antrian_ruangan[i] = (Queue *)realloc(peta->antrian_ruangan[i],size * sizeof(Queue ));
-        }
-        for (int i = size/2; i < size; i++)
-    {
-        for (int j = size/2; j < size; j++)
-        {
-            peta->status_ruangan[i][j][0] = 0;
-            initqueue(&peta->antrian_ruangan[i][j]);
-        }
-    }
     }
     peta->rows = row;
     peta->cols = col;
@@ -234,7 +228,21 @@ void ubahKapasitas(Denah *peta, int newCap){
     peta->kapasitas = newCap;
 }
 
-void pindahDokter(Denah *peta, char* tofind){
+void pindahDokter(Denah *peta, User* currentuser){
+    if (currentuser == NULL)
+    {
+        printf("Login terlebih dahulu!\n");
+        return;
+    }
+
+    if (strcmp(currentuser->role, "manager") != 0 )
+    {
+        printf("Pemindahan dokter hanya bisa dilakukan oleh manager!\n");
+        return;
+    }
+    char tofind[50];
+    printf("Masukkan Kode Ruangan Dari dokter yang ingin dipindahkan");
+    scanf("%s",tofind);
     int row = 0, col = 0,row2 =0, col2 = 0;
     char actions[50];
     ToInteger(&row,&col,tofind);

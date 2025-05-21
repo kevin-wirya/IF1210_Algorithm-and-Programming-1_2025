@@ -3,10 +3,15 @@
 void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSet,User* currentuser){
     char username[MAX_USERNAME_LENGTH];
     char password[MAX_PASSWORD_LENGTH];
+    if (currentuser == NULL)
+    {
+        printf("Login terlebih dahulu!\n");
+        return;
+    }
 
     if (strcmp(currentuser->role, "manager") != 0 )
     {
-        printf("Penambahan dokter hanya bisa dilakukan oleh manager\n");
+        printf("Penambahan dokter hanya bisa dilakukan oleh manager!\n");
         return;
     }
     
@@ -59,11 +64,23 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
 }
 
 
-void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter){
+void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter, User* currentuser){
     char username[50];
     char ruangan[50];
     int indexMap;
     int row = 0, col = 0;
+        if (currentuser == NULL)
+    {
+        printf("Login terlebih dahulu!\n");
+        return;
+    }
+
+    if (strcmp(currentuser->role, "manager") != 0 )
+    {
+        printf("Assign dokter hanya bisa dilakukan oleh manager!\n");
+        return;
+    }
+
     printf("Username: ");
     scanf("%s",username);
     int idDokter = findIdByName(users,username);
@@ -102,7 +119,7 @@ void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter){
         printf("Dokter %s sudah menempati ruangan %s\n",(*users).buffer[id].username,ruangan);
         printf("Silahkan cari ruangan lain untuk dokter %s\n", username);
         printf("Silahkan mulai ulang proses ASSIGN_DOKTER\n");
-        assignDokter(peta,users, alokasiDokter);
+        assignDokter(peta,users, alokasiDokter, currentuser);
         return;
     }
     if(indexMap == -1){

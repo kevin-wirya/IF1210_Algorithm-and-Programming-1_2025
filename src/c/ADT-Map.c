@@ -22,7 +22,7 @@ void insertMap ( Map *map,const void* key, const void* value){
             }
             break;
         case USER: map->key[map->neff].u = *(const User*)key; break;
-        case QUEUE: map->key[map->neff].q = *(const Queue*)key; break;
+        // case QUEUE: map->key[map->neff].q = *(const Queue*)key; break;
         case STACK: map->key[map->neff].s = *(const Stack*)key; break;
         case UP: map->key[map->neff].up = (User*)key; break;
         case QP: map->key[map->neff].qp = (Queue*)key; break;
@@ -43,7 +43,7 @@ void insertMap ( Map *map,const void* key, const void* value){
             }
             break;
         case USER: map->value[map->neff].u = *(const User*)value; break;
-        case QUEUE: map->value[map->neff].q = *(const Queue*)value; break;
+        // case QUEUE: map->value[map->neff].q = *(const Queue*)value; break;
         case STACK: map->value[map->neff].s = *(const Stack*)value; break;
         case UP: map->value[map->neff].up = (User*)value; break;
         case QP: map->value[map->neff].qp = (Queue*)value; break;

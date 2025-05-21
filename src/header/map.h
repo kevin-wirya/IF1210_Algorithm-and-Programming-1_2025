@@ -9,7 +9,7 @@ typedef struct {
         int i;
         char* c;
         User u;
-        Queue q;
+        // Queue q;
         Stack s;
         User *up;
         Queue *qp;
