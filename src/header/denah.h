@@ -5,7 +5,7 @@
 
 typedef struct {
     int*** status_ruangan; // [0] status ruangan [1] id_dokter [2] banyak pasien [3++]id_pasien
-    // Queue antrian_ruangan;
+    Queue** antrian_ruangan;
     int kapasitas, rows, cols, curdynamicsize;
 }Denah;
 
@@ -19,7 +19,7 @@ void ubahDenah(Denah *peta, User* currentuser);
 
 void ubahKapasitas(Denah *peta, int newCap);
 
-void pindahDokter(Denah *peta, User* currentuser);
+void pindahDokter(Denah *peta, User* currrentuser);
 
 void ToInteger(int *row, int*col, char* tofind);
 

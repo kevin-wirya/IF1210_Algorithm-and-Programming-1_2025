@@ -13,6 +13,18 @@ void createDenah(Denah *peta){
         peta->status_ruangan[i][j] = (int *)malloc(z * sizeof(int));
     }
     }
+    peta->antrian_ruangan = (Queue**)malloc(x * sizeof(Queue*));
+    for (int i = 0; i < x; i++) {
+        peta->antrian_ruangan[i] = (Queue *)malloc(y * sizeof(Queue ));
+    }
+    for (int i = 0; i < peta->rows; i++)
+    {
+        for (int j = 0; j < peta->cols; j++)
+        {
+            peta->status_ruangan[i][j][0] = 0;
+            initqueue(&peta->antrian_ruangan[i][j]);
+        }
+    }
 }
 
 void lihatDenah(Denah *peta){
@@ -196,7 +208,6 @@ void ubahDenah(Denah *peta, User* currentuser){
         printf("Ukuran tidak bisa lebih kecil dari 1\n");
         return;
     }
-    printf("%d %d || %d %d\n",row,col,peta->rows,peta->cols);
     for (int i = 0; i < peta->rows ; i++)
     {
         for (int j = 0; j < peta->cols; j++)
