@@ -1,6 +1,20 @@
 #include "common.h"
 
-void lihatSemuaAntrian(Denah *peta, ListDin users){
+void lihatSemuaAntrian(Denah *peta, ListDin users, User* currentuser){
+
+    if (currentuser == NULL)
+    {
+        printf("Login terlebih dahulu!\n");
+        return;
+    }
+
+    if (strcmp(currentuser->role, "manager") != 0 )
+    {
+        printf("Aksi hanya bisa dilakukan oleh manager!\n");
+        return;
+    }
+
+
     int row = peta->rows, col = peta->cols;
     for (int i = 0; i < row; i++)
     {
@@ -37,7 +51,7 @@ void toCharacter(int row, int col, char *ruang ){
     }
     huruf = ('A' + rem);
     strncat(ruang, &huruf, 1 );
-    char huruf2[2];
+    char huruf2[14];
     sprintf(huruf2,"%d",col+1);
     strncat(ruang, huruf2, 1 );
 }

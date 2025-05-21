@@ -69,58 +69,15 @@ int main(int argc, char *argv[]) {
             scanf("%s", actions);
             lihatRuangan(&denah_rumah_sakit,actions,users);
         }else if (strcmp(actions, "UBAH_DENAH") == 0) {
-            printf("Masukkan ukuran baru\n");
-            int row,col;
-            scanf("%d %d",&row,&col);
-            denah_rumah_sakit.status_ruangan[3][3][0] = 1;
-            ubahDenah(row,col, &denah_rumah_sakit);
+            ubahDenah(&denah_rumah_sakit, current_user);
         }else if (strcmp(actions, "PINDAH_DOKTER") == 0) {
-            if (current_user == NULL) {
-                printf("Login terlebih dahulu\n");
-            } else {
-                if (strcmp(current_user->role, "manager") != 0)
-                {
-                    printf("PERINTAH INI HANYA UNTUK MANAJER! \n");
-                }else
-                {
-                    printf("Masukkan Kode Ruangan Dari dokter yang ingin dipindahkan");
-                    scanf("%s",actions);
-                    pindahDokter(&denah_rumah_sakit,actions);
-                }
-
-            }
+            pindahDokter(&denah_rumah_sakit, current_user);
         }else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
-            if (current_user == NULL) {
-                printf("Login terlebih dahulu\n");
-            } else {
-                if (strcmp(current_user->role, "manager") != 0)
-                {
-                    printf("PERINTAH INI HANYA UNTUK MANAJER! \n");
-                }else
-                {
-                    assignDokter(&denah_rumah_sakit, &users, &alokasi_dokter);
-                }
-
-            }
+            assignDokter(&denah_rumah_sakit, &users, &alokasi_dokter, current_user);
         }else if (strcmp(actions, "LIHAT_SEMUA_ANTRIAN") == 0) {
-            if (current_user == NULL) {
-                printf("Login terlebih dahulu\n");
-            } else {
-                if (strcmp(current_user->role, "manager") != 0)
-                {
-                    printf("PERINTAH INI HANYA UNTUK MANAJER! \n");
-                }else
-                {
-                    lihatSemuaAntrian(&denah_rumah_sakit,users);
-                }
-
-            }
+            lihatSemuaAntrian(&denah_rumah_sakit,users, current_user);
         }else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
-            if (current_user == NULL) {
-                printf("Login terlebih dahulu\n");
-            } else {
-                tambahDokter(&users, &user_count, &capacity, &username_set,current_user);
-            }
+            tambahDokter(&users, &user_count, &capacity, &username_set, current_user);
         } else if (strcmp(actions, "SAVE") == 0){
             char folder_name[100];
             printf("Masukkan nama folder: ");

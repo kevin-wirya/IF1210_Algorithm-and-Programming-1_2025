@@ -1,3 +1,5 @@
 #include "common.h"
 
-void Diagnosis(Denah *peta, ListDin users, )
+void Diagnosis(Denah *peta, ListDin users){
+    
+}
