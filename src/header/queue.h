@@ -2,11 +2,10 @@
 #define QUEUE_H
 
 #define MAX_SIZE 100
-
+#include "common.h"
 typedef struct {
-    int arr[MAX_SIZE];  
-    int back;
-    int front;        
+    Node* head;
+    Node* tail;    
 } Queue;  
 
 void initqueue(Queue *q);
@@ -20,11 +19,13 @@ boolean isFullQueue(Queue *q);
 // mengembalikan 1 jika queue penuh
 void enqueue(Queue* q, int value);
 
+int lengthQueue( Queue* q);
+
 // memasukkan sebuah elemen dari posisi paling belakang
 void dequeue(Queue* q);
 
 // mengeluarkan sebuah elemen dari posisi paling depan
-int peekQueue(Queue* q);
+int headQueue(Queue* q);
 
 // mengembalikan elemen pada posisi paling depan queue
 void printQueue(Queue q);

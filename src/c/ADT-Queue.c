@@ -1,58 +1,71 @@
 #include "common.h"
 
 void initqueue(Queue *q){
-    q->back = 0;
-    q->front= -1;
+    q->tail = NULL;
+    q->head = NULL;
 }
 //inisialisasi queue
 boolean isEmptyQueue( Queue *q){
-    return q->front == q->back -1;
+    return q->head == NULL;
 }
 // mengembalikan 1 jika queue kosong
-boolean isFullQueue(Queue *q){
-    return q->back == MAX_SIZE ;
+boolean isFullQueue(Queue *q){ // gabisa penuh awowkkwkwk
+    return FALSE;
 }
 // mengembalikan 1 jika queue penuh
 
 void enqueue(Queue* q, int value){
-    if (isFullQueue(q))
+    Node *newnode = CreateNewNode(value);
+    if (isEmptyQueue(q))
     {
-        printf("Queue Penuh lakukan inisialasi ulang queue (Penambahan data akan di overwrite pada data sebelumnya)\n");
-        return;
+        q->head = newnode;
+        q->tail = newnode;
+    }else{
+        q->tail->next = newnode;
+        q->tail = q->tail->next;
     }
-    q->arr[q->back] = value;
-    q->back++;
+    
 }
 // memasukkan sebuah elemen dari posisi paling belakang
+
+
+
+int lengthQueue(Queue *q){
+    return CountAll(q->head);
+}
 void dequeue(Queue* q){
     if (isEmptyQueue(q))
     {
         printf("Queue Kosong\n");
         return;
     }
-    printf("Mengeluarkan %d dari posisi %d\n", q->arr[q->front+1], q->front+1);
-    q->front++;
+    if (q->head == q->tail) // elemen cuman ada 1
+    {
+        free(q->head);
+        q->head = q->tail = NULL;
+    }else
+    {
+        Node *temp = q->head;
+        q->head = q->head->next;
+        free(temp);
+    }
+    
+    
 }
 // mengeluarkan sebuah elemen dari posisi paling depan
-int peekQueue(Queue* q){
+int headQueue(Queue* q){
     if (isEmptyQueue(q))
     {
         printf("Queue Kosong\n");
         return -1;
     }
-    return q->arr[q->front+1];
+    return q->head->value;
 }
 // mengembalikan elemen pada posisi paling depan queue
 void printQueue(Queue q){
-    for (int i = q.front +1 ; i < q.back; i++)
-    {
-        printf("%d",q.arr[i]);
-        if (i != q.back -1)
-        {
-            printf(", ");
-        }else{
-            printf("\n");
-        }
-    }
-    
+    PrintNode(q.head);
+}
+
+int findQueuePosition(Queue q, int value){ // mulai dari angka 1, jika tidak ditemukan -1
+    return FindIndex(q.head, value);
 }

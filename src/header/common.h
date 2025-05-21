@@ -14,6 +14,7 @@
 #include "boolean.h"
 #include "matrix.h"
 #include "set.h"
+#include "linked-list.h"
 #include "stack.h"
 #include "queue.h"
 #include "user.h"
