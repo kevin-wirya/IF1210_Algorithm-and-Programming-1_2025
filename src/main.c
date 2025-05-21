@@ -66,17 +66,17 @@ int main(int argc, char *argv[]) {
         } else if (strcmp(actions, "LIHAT_RUANGAN") == 0) {
             printf("Masukkan Kode Ruangan yang ingin dilihat\n");
             scanf("%s", actions);
-            lihatRuangan(&denah_rumah_sakit,actions,users);
+            lihatRuangan(&denah_rumah_sakit,actions,list_users);
         }else if (strcmp(actions, "UBAH_DENAH") == 0) {
             ubahDenah(&denah_rumah_sakit, current_user);
         }else if (strcmp(actions, "PINDAH_DOKTER") == 0) {
             pindahDokter(&denah_rumah_sakit, current_user);
         }else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
-            assignDokter(&denah_rumah_sakit, &users, &alokasi_dokter, current_user);
+            assignDokter(&denah_rumah_sakit, &list_users, &alokasi_dokter, current_user);
         }else if (strcmp(actions, "LIHAT_SEMUA_ANTRIAN") == 0) {
-            lihatSemuaAntrian(&denah_rumah_sakit,users, current_user);
+            lihatSemuaAntrian(&denah_rumah_sakit,list_users, current_user);
         }else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
-            tambahDokter(&users, &user_count, &capacity, &username_set, current_user);
+            tambahDokter(&list_users, &user_count, &capacity, &username_set, current_user);
         } else if (strcmp(actions, "SAVE") == 0){
             saveDataToCSV(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
         } else if (strcmp(actions, "EXIT") == 0) {
