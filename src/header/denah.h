@@ -4,7 +4,7 @@
 #include "common.h"
 
 typedef struct {
-    int*** status_ruangan; // [0] status ruangan [1] id_dokter [2] banyak pasien [3++]id_pasien
+    int*** status_ruangan; //  [0] id_dokter [1] banyak pasien [2++]id_pasien
     Queue** antrian_ruangan;
     int kapasitas, rows, cols, curdynamicsize;
 }Denah;

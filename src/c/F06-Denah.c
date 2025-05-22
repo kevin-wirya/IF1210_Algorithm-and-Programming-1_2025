@@ -163,8 +163,8 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
         return;
     }
     
-    int idDokter = peta->status_ruangan[row-1][col-1][1];
-    int banyakPasien = peta->status_ruangan[row-1][col-1][2];
+    int idDokter = peta->status_ruangan[row-1][col-1][0];
+    int banyakPasien = peta->status_ruangan[row-1][col-1][1];
     printf("--- Detail Ruangan %s ---\n",tofind);
     printf("Kapasitas   : %d\n",peta->kapasitas);
     if (idDokter == 0)
@@ -179,7 +179,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
         printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
     }else
     {
-        for (int i = 3; i < banyakPasien+3 ;i++)
+        for (int i = 2; i < banyakPasien+2 ;i++)
         {
             int idPasien = peta->status_ruangan[row][col][i];
             printf("  %d. %s",i-2,users.buffer[idPasien].username);
@@ -212,7 +212,7 @@ void ubahDenah(Denah *peta, User* currentuser){
     {
         for (int j = 0; j < peta->cols; j++)
         {
-            if (peta->status_ruangan[i][j][0] == 1 &&(j > col-1 || i > row-1))
+            if (peta->status_ruangan[i][j][0] != 0 &&(j > col-1 || i > row-1))
             {
                 printf("Tidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati. Silakan pindahkan dokter terlebih dahulu.\n",((char)i+65),j+1);
                 return;
@@ -252,7 +252,7 @@ void pindahDokter(Denah *peta, User* currentuser){
         return;
     }
     char tofind[50];
-    printf("Masukkan Kode Ruangan Dari dokter yang ingin dipindahkan");
+    printf("Masukkan Kode Ruangan Dari dokter yang ingin dipindahkan\n");
     scanf("%s",tofind);
     int row = 0, col = 0,row2 =0, col2 = 0;
     char actions[50];
@@ -262,17 +262,16 @@ void pindahDokter(Denah *peta, User* currentuser){
         printf("Pemindahan gagal. Ruangan %s Kosong.\n",tofind);
         return;
     }
-    printf("Masukkan Kode Ruangan baru.");
+    printf("Masukkan Kode Ruangan baru.\n");
     scanf("%s",actions);
     ToInteger(&row2,&col2,actions);
-    if (peta->status_ruangan[row-1][col-1][0] == 1)
+    if (peta->status_ruangan[row2-1][col2-1][0] != 0)
     {
-        printf("Pemindahan gagal. Ruangan %s Sudah Ditempati.\n",tofind);
+        printf("Pemindahan gagal. Ruangan %s Sudah Ditempati.\n",actions);
         return;
     }
-    peta->status_ruangan[row2-1][col2-1][0] = 1; // ubah status ruangan menjadi aktif
-    peta->status_ruangan[row-1][col-1][0] = 0; // menjadi tidak aktif
-    peta->status_ruangan[row2-1][col2-1][1] =  peta->status_ruangan[row-1][col-1][1];
+    peta->status_ruangan[row2-1][col2-1][0] =  peta->status_ruangan[row-1][col-1][0];// pindahkan dokter
+    peta->status_ruangan[row-1][col-1][0] = 0; // ruangan menjadi tidak aktif
 }
 
 void ToInteger(int *row, int*col, char* tofind){
