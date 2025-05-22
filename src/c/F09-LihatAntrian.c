@@ -1,6 +1,6 @@
 #include "common.h"
 
-void lihatSemuaAntrian(Denah *peta, ListDin users, User* currentuser){
+void lihatSemuaAntrian(Denah *peta, ListDin *users, User* currentuser){
 
     if (currentuser == NULL)
     {
@@ -20,12 +20,13 @@ void lihatSemuaAntrian(Denah *peta, ListDin users, User* currentuser){
     {
         for (int j = 0; j < col; j++)
         {
-            if (peta->status_ruangan[i][j][0] == 1)
+            if (peta->status_ruangan[i][j][0] != 0)
             {
                 char *ruang = (char*)malloc(sizeof(char) * 51);
                 ruang[0] ='\0';
                 toCharacter(i,j,ruang);
-                lihatRuangan(peta,ruang,users);
+                printf("%s %d %d\n",ruang, i, j);
+                lihatRuangan(peta,ruang,*users);
             }
             
         }
@@ -53,5 +54,6 @@ void toCharacter(int row, int col, char *ruang ){
     strncat(ruang, &huruf, 1 );
     char huruf2[14];
     sprintf(huruf2,"%d",col+1);
-    strncat(ruang, huruf2, 1 );
+    int len = strlen(huruf2);
+    strncat(ruang, huruf2, len );
 }

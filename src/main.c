@@ -74,7 +74,7 @@ int main(int argc, char *argv[]) {
         }else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
             assignDokter(&denah_rumah_sakit, &list_users, &alokasi_dokter, current_user);
         }else if (strcmp(actions, "LIHAT_SEMUA_ANTRIAN") == 0) {
-            lihatSemuaAntrian(&denah_rumah_sakit,list_users, current_user);
+            lihatSemuaAntrian(&denah_rumah_sakit,&list_users, current_user);
         }else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
             tambahDokter(&list_users, &user_count, &capacity, &username_set, current_user);
         } else if (strcmp(actions, "SAVE") == 0){
