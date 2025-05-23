@@ -58,7 +58,7 @@ void lihatUser(ListDin *users, User *current_user) {
                temp[i].id, 
                temp[i].username, 
                temp[i].role, 
-               strcmp(temp[i].role, "Pasien") == 0 ? temp[i].riwayat_penyakit : "-");
+               strcmp(temp[i].role, "pasien") == 0 ? temp[i].riwayat_penyakit : "-");
     }
 
     free(temp);
@@ -80,7 +80,7 @@ void lihatPasien(ListDin *users, User *current_user) {
     int count = 0;
     User* temp = malloc(sizeof(User) * users->nEff);
     for (int i = 0; i < users->nEff; i++) {
-        if (strcmp(users->buffer[i].role, "Pasien") == 0) {
+        if (strcmp(users->buffer[i].role, "pasien") == 0) {
             temp[count++] = users->buffer[i];
         }
     }
@@ -112,7 +112,7 @@ void lihatDokter(ListDin *users, User *current_user) {
     int count = 0;
     User* temp = malloc(sizeof(User) * users->nEff);
     for (int i = 0; i < users->nEff; i++) {
-        if (strcmp(users->buffer[i].role, "Dokter") == 0) {
+        if (strcmp(users->buffer[i].role, "dokter") == 0) {
             temp[count++] = users->buffer[i];
         }
     }
