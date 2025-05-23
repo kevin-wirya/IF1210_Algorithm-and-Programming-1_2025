@@ -2,10 +2,6 @@
 #include <ctype.h>
 #include <string.h>
 
-// ========================
-// Fungsi Pembanding untuk qsort()
-// ========================
-
 // Bandingkan ID secara ascending
 int compareIDAsc(const void* a, const void* b) {
     return ((User*)a)->id - ((User*)b)->id;
@@ -26,14 +22,6 @@ int compareNamaDesc(const void* a, const void* b) {
     return strcasecmp(((User*)b)->username, ((User*)a)->username);
 }
 
-// ========================
-// Fungsi sorting array User
-// ========================
-// Param:
-// - arr = array user
-// - len = panjang array
-// - by = 1 untuk ID, 2 untuk Nama
-// - order = 1 untuk ASC, 2 untuk DESC
 void sortUser(User* arr, int len, int by, int order) {
     if (by == 1) {
         qsort(arr, len, sizeof(User), order == 1 ? compareIDAsc : compareIDDesc);
@@ -42,13 +30,9 @@ void sortUser(User* arr, int len, int by, int order) {
     }
 }
 
-// ========================
-// LIHAT_USER
-// ========================
-// Menampilkan seluruh user: ID, Nama, Role, Penyakit
 void lihatUser(ListDin *users, User *current_user) {
     // Validasi hanya Manager yang bisa akses
-    if (strcmp(current_user->role, "Manager") != 0) {
+    if (strcmp(current_user->role, "manager") != 0) {
         printf("Fitur ini hanya bisa diakses oleh Manager!\n");
         return;
     }
@@ -80,12 +64,8 @@ void lihatUser(ListDin *users, User *current_user) {
     free(temp);
 }
 
-// ========================
-// LIHAT_PASIEN
-// ========================
-// Menampilkan user dengan role Pasien saja
 void lihatPasien(ListDin *users, User *current_user) {
-    if (strcmp(current_user->role, "Manager") != 0) {
+    if (strcmp(current_user->role, "manager") != 0) {
         printf("Fitur ini hanya bisa diakses oleh Manager!\n");
         return;
     }
@@ -116,12 +96,8 @@ void lihatPasien(ListDin *users, User *current_user) {
     free(temp);
 }
 
-// ========================
-// LIHAT_DOKTER
-// ========================
-// Menampilkan user dengan role Dokter saja
 void lihatDokter(ListDin *users, User *current_user) {
-    if (strcmp(current_user->role, "Manager") != 0) {
+    if (strcmp(current_user->role, "manager") != 0) {
         printf("Fitur ini hanya bisa diakses oleh Manager!\n");
         return;
     }
