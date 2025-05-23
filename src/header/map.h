@@ -1,7 +1,7 @@
 #ifndef MAP_H
 #define MAP_H
 #include "common.h"
-typedef enum { INT, STRING, USER,QUEUE,STACK, QP,SP,UP } Type; // P = pointer
+typedef enum { INT, STRING, USER,STACK, QP,SP,UP } Type; // P = pointer
 typedef struct {
     Type keytype;
     Type valuetype;
@@ -9,7 +9,6 @@ typedef struct {
         int i;
         char* c;
         User u;
-        // Queue q;
         Stack s;
         User *up;
         Queue *qp;
@@ -24,8 +23,6 @@ void createMap( Map *map, int initialcapacity);
 void insertMap ( Map *map,const void* key, const void* value);
 
 void resizeMap(Map *map);
-
-void mapClear(Map *map);
 
 int getMapIndex(Map *map,const void* key);
 

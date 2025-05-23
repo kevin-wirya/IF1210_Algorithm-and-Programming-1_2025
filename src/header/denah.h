@@ -6,7 +6,8 @@
 typedef struct {
     int*** status_ruangan; //  [0] id_dokter [1] Banyak pasien [1++]id_pasien
     Queue** antrian_ruangan;
-    int kapasitas, rows, cols, curdynamicsize;
+    int kapasitas, rows, cols;
+    int maxrow,maxcol,maxcap;
 }Denah;
 
 void createDenah(Denah *peta);
@@ -29,5 +30,5 @@ void ToInteger(int *row, int*col, char* tofind);
 
 int cariUserDiQueue(Denah peta, int id);
 
-void resizePeta(Denah *peta);
+void resizePeta(Denah *peta,int x, int y, int z);
 #endif 
