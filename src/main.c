@@ -69,6 +69,8 @@ int main(int argc, char *argv[]){
             lihatRuangan(&denah_rumah_sakit,actions,list_users);
         }else if (strcmp(actions, "UBAH_DENAH") == 0) {
             ubahDenah(&denah_rumah_sakit, current_user);
+        }else if (strcmp(actions, "UBAH_KAPASITAS_DENAH") == 0) {
+            ubahKapasitas(&denah_rumah_sakit, current_user);
         }else if (strcmp(actions, "PINDAH_DOKTER") == 0) {
             pindahDokter(&denah_rumah_sakit, current_user);
         }else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
