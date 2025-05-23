@@ -1,11 +1,12 @@
 #include "common.h"
-
 void createDenah(Denah *peta){
     int x = 20, y = 20, z = 20;
-    peta->curdynamicsize = 20;
     peta->kapasitas =3;
     peta->rows =20;
     peta->cols =20;
+    peta->maxcap = 18;
+    peta->maxcol = 20;
+    peta->maxrow = 20;
     peta->status_ruangan = (int***)malloc(x * sizeof(int**));
     for (int i = 0; i < x; i++) {
     peta->status_ruangan[i] = (int **)malloc(y * sizeof(int *));
@@ -41,48 +42,49 @@ void lihatDenah(Denah *peta){
     int rep2 =0;
     for (int i = 0; i < row; i++)
     {   
-        for (int j = 0; j < col; j++) // LOOP 1
+        for (int j = 1; j <= col; j++) // LOOP 1
         {
-            int amount = 1;
+            int amount = 0, divisor = 10;
             while (TRUE)
             {
-                if (j/(10*amount) > 10)
+                if (j/divisor >= 1)
                 {
                     amount++;
                 }else
                 {
                     break;
                 }
+                divisor *= 10;
             }
-            if (j == 0 )
+            if (j == 1 )
             {
                 for (int k = 0; k < rep2; k++)
                 {
                     printf(" ");
                 }
                 printf("  +-----");
-                for (int k = 0; k < rep2*2; k++)
+                for (int k = 0; k < rep2; k++)
                 {
                     printf("-");
                 }
-                for (int k = 0; k < amount-1; k++)
+                for (int k = 0; k < (amount)*2; k++)
                 {
                     printf("-");
                 }
                 printf("+");
             }else
             {
-                for (int k = 0; k < rep2*2; k++)
+                for (int k = 0; k < rep2; k++)
                 {
                     printf("-");
                 }
-                for (int k = 0; k < amount-1; k++)
+                for (int k = 0; k < (amount)*2; k++)
                 {
                     printf("-");
                 }
                 printf("-----+");
             }
-            if (j == col-1)
+            if (j == col)
             {
                 printf("\n");
             }
@@ -112,6 +114,18 @@ void lihatDenah(Denah *peta){
 
         for (int j = 1; j <= col; j++) // LOOP 2
         {
+            int amount = 0, divisor = 10;
+            while (TRUE)
+            {
+                if (j/divisor >= 1)
+                {
+                    amount++;
+                }else
+                {
+                    break;
+                }
+                divisor *= 10;
+            }
             if (rep2 == 0)
             {
                 printf(" ");
@@ -131,7 +145,10 @@ void lihatDenah(Denah *peta){
                 {
                     printf(" ");
                 }
-
+            for (int k = 0; k < amount; k++)
+                {
+                    printf(" ");
+                }
             printf("|");
             if (j == col)
             {
@@ -141,48 +158,49 @@ void lihatDenah(Denah *peta){
         
         if (i == row -1)
         {
-            for (int j = 0; j < col; j++)
+            for (int j = 1; j <= col; j++)
         {
-            int amount = 1;
+            int amount = 0, divisor = 10;
             while (TRUE)
             {
-                if (j/(10*amount) > 10)
+                if (j/divisor >= 1)
                 {
                     amount++;
                 }else
                 {
                     break;
                 }
+                divisor *= 10;
             }
-            if (j == 0 )
+            if (j == 1 )
             {      
                 for (int k = 0; k < rep2; k++)
                 {
                     printf(" ");
                 }
                 printf("  +-----");
-                for (int k = 0; k < rep2*2; k++)
+                for (int k = 0; k < rep2; k++)
                 {
                     printf("-");
                 }
-                for (int k = 0; k < amount-1; k++)
+                for (int k = 0; k < (amount)*2; k++)
                 {
                     printf("-");
                 }
                 printf("+");
             }else
             {
-                for (int k = 0; k < rep2*2; k++)
+                for (int k = 0; k < rep2; k++)
                 {
                     printf("-");
                 }
-                for (int k = 0; k < amount-1; k++)
+                for (int k = 0; k < (amount)*2; k++)
                 {
                     printf("-");
                 }
                 printf("-----+");
             }
-            if (j == col-1)
+            if (j == col)
             {
                 printf("\n");
             }
@@ -228,7 +246,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
     }
     
     int idDokter = peta->status_ruangan[row-1][col-1][0];
-    int banyakPasien = banyakPasienDiRuangan(*peta, row-1, col-1, peta->curdynamicsize);
+    int banyakPasien = banyakPasienDiRuangan(*peta, row-1, col-1, peta->kapasitas+2);
     printf("--- Detail Ruangan %s ---\n",tofind);
     printf("Kapasitas   : %d\n",peta->kapasitas);
     if (idDokter == 0)
@@ -298,9 +316,20 @@ void ubahDenah(Denah *peta, User* currentuser){
             }
         }
     }
-    if (row > peta->curdynamicsize || col > peta->curdynamicsize)
+    if (row > peta->maxrow|| col > peta->maxcol)
     {
-        resizePeta(peta);
+        int x= peta->maxrow,y = peta->maxcol;
+        if (row > peta->maxrow)
+        {
+            x = row*2;
+            peta->maxrow = x;
+        }
+        if (col > peta->maxcol)
+        {
+            y = col*2;
+            peta->maxcol = y;
+        }
+        resizePeta(peta,x,y,peta->maxcap);
     }
     peta->rows = row;
     peta->cols = col;
@@ -322,9 +351,10 @@ void ubahKapasitas(Denah *peta, User* currentuser){
     int newCap;
     printf("Masukkan Kapasitas denah yang baru\n");
     scanf("%d",&newCap);
-    if (newCap >= peta->curdynamicsize -2)
+    if (newCap >= peta->maxcap)
     {
-        resizePeta(peta);
+        resizePeta(peta,peta->rows,peta->cols,newCap*2 +2);
+        peta->maxcap = newCap*2;
     }
     peta->kapasitas = newCap;
 }
@@ -402,13 +432,49 @@ int cariUserDiQueue(Denah peta, int id){ //-1 jika tidak ada user dengan id di q
     return -1;
 }
 
-void resizePeta(Denah *peta){
-    int size = peta->curdynamicsize * 2; // dynamic size diperbesar 2 kali lipat
-    peta->status_ruangan = (int***)realloc(peta->status_ruangan ,size * sizeof(int**));
-    for (int i = 0; i < size; i++) {
-        peta->status_ruangan[i] = (int **)realloc(peta->status_ruangan[i] ,size * sizeof(int *));
-    for (int j = 0; j < size; j++) {
-        peta->status_ruangan[i][j] = (int *)realloc(peta->status_ruangan[i][j] ,size *  sizeof(int));
+void resizePeta(Denah *peta,int x, int y ,int z){
+    peta->status_ruangan = (int***)realloc(peta->status_ruangan ,x * sizeof(int**));
+    for (int i = 0; i < x; i++) {
+        int **new_row = (int **)realloc(peta->status_ruangan[i], y * sizeof(int *));
+        if (!new_row && y > 0) {
+            perror("Gagal Realloc baris status_ruangan\n");
+            exit(1);
+        }
+        peta->status_ruangan[i] = new_row;
+    for (int j = 0; j < y; j++) {
+        int *new_col = (int *)realloc(peta->status_ruangan[i][j], z * sizeof(int));
+        if (!new_col && z > 0) {
+            perror("Gagal Realloc kolom status_ruangan\n"); 
+            exit(1);
+        }
+        peta->status_ruangan[i][j] = new_col;
     }
+    }
+
+
+    Queue **new_antrian = (Queue **)realloc(peta->antrian_ruangan, x * sizeof(Queue *));
+    if (!new_antrian && x > 0) {
+        perror("Realloc  Antrian Gagal\n");
+        exit(1);
+    }
+    peta->antrian_ruangan = new_antrian;
+    for (int i = 0; i < x; i++) {
+        Queue *new_row = (Queue *)realloc(peta->antrian_ruangan[i], y * sizeof(Queue));
+        if (!new_row) {
+            perror("Realloc  Antrian Gagal\n");
+            exit(1);
+        }
+        peta->antrian_ruangan[i] = new_row;
+    }
+
+    for (int i = peta->rows; i < x; i++)
+    {
+        for (int j = peta->cols; j < y; j++)
+        {
+            peta->status_ruangan[i][j][0]= 0;
+            peta->status_ruangan[i][j][1]= 0;
+            initqueue(&peta->antrian_ruangan[i][j]);
+        }
+        
     }
 }
