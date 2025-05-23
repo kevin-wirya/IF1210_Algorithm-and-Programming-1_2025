@@ -97,6 +97,13 @@ int main(int argc, char *argv[]){
             if (current_user!=NULL){
                 checkup(denah_rumah_sakit, &list_users, current_user);
             }
+          else if (strcmp(actions, "LIHAT_USER") == 0) {
+            lihatUser(&list_users, current_user);
+        } else if (strcmp(actions, "LIHAT_PASIEN") == 0) {
+            lihatPasien(&list_users, current_user);
+        } else if (strcmp(actions, "LIHAT_DOKTER") == 0) {
+            lihatDokter(&list_users, current_user);
+        }
             else{
                 printf("LOGIN dulu\n");
             }
