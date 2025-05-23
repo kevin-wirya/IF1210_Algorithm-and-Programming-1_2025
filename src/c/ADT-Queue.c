@@ -66,6 +66,6 @@ void printQueue(Queue q){
     PrintNode(q.head);
 }
 
-int findQueuePosition(Queue q, int value){ // mulai dari angka 1, jika tidak ditemukan -1
+int findQueuePosition(Queue q, int value){ // mulai dari angka 0, jika tidak ditemukan -1
     return FindIndex(q.head, value);
 }

@@ -25,7 +25,6 @@ void lihatSemuaAntrian(Denah *peta, ListDin *users, User* currentuser){
                 char *ruang = (char*)malloc(sizeof(char) * 51);
                 ruang[0] ='\0';
                 toCharacter(i,j,ruang);
-                printf("%s %d %d\n",ruang, i, j);
                 lihatRuangan(peta,ruang,*users);
             }
             
