@@ -30,4 +30,7 @@ int headQueue(Queue* q);
 // mengembalikan elemen pada posisi paling depan queue
 void printQueue(Queue q);
 
+// mulai dari angka 1, jika tidak ditemukan -1
+int findQueuePosition(Queue q, int value);
+
 #endif

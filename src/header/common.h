@@ -37,6 +37,7 @@
 #include "lihat-antrian.h" // F09/D02
 #include "diagnosis.h"     // F11
 #include "ngobatin.h"      // F12
+#include "daftar-checkup.h"
 
 #include "ascii-art.h"
 

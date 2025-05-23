@@ -3,7 +3,7 @@
 #define MAX_ACTION_LENGTH 50
 #define INITIAL_CAPACITY 10
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]){
     // Pembuatan list dinamik list_users
     ListDin list_users;
     User* current_user = NULL;
@@ -93,6 +93,13 @@ int main(int argc, char *argv[]) {
             printPenyakit(&list_penyakit);
         } else if (strcmp(actions, "PRINT_OBAT_PENYAKIT") == 0){
             printObatPenyakit(&list_obat_penyakit);
+        } else if (strcmp(actions, "DAFTAR_CHECKUP") == 0){
+            if (current_user!=NULL){
+                checkup(denah_rumah_sakit, &list_users, current_user);
+            }
+            else{
+                printf("LOGIN dulu\n");
+            }
         } else {
             printf("Command tidak tersedia. Coba lagi\n");
         }

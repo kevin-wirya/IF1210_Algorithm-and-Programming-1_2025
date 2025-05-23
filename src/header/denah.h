@@ -4,7 +4,7 @@
 #include "common.h"
 
 typedef struct {
-    int*** status_ruangan; //  [0] id_dokter [1] banyak pasien [2++]id_pasien
+    int*** status_ruangan; //  [0] id_dokter [1++]id_pasien
     Queue** antrian_ruangan;
     int kapasitas, rows, cols, curdynamicsize;
 }Denah;
@@ -12,6 +12,10 @@ typedef struct {
 void createDenah(Denah *peta);
 
 void lihatDenah(Denah *peta);
+
+int banyakPasienDiRuangan(Denah peta, int rows, int cols, int z);
+
+void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col);
 
 void lihatRuangan(Denah *peta, char* tofind, ListDin users);
 
@@ -22,5 +26,7 @@ void ubahKapasitas(Denah *peta, int newCap);
 void pindahDokter(Denah *peta, User* currrentuser);
 
 void ToInteger(int *row, int*col, char* tofind);
+
+int cariUserDiQueue(Denah peta, int id);
 
 #endif 

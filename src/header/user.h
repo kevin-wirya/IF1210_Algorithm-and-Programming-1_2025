@@ -49,4 +49,6 @@ void printUsers(ListDin* users, int userCount);
 /* Menyimpan data user ke file eksternal */
 void saveUsersToCSV(ListDin* users, const char* folderName);
 
+char *findNameById(ListDin* users, int id);
+
 #endif

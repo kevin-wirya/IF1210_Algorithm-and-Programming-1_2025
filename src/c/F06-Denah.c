@@ -23,6 +23,9 @@ void createDenah(Denah *peta){
         {
             peta->status_ruangan[i][j][0] = 0;
             initqueue(&peta->antrian_ruangan[i][j]);
+            for (int k = 1; k<z; ++k){ /*Setiap id pasien di suatu ruangan dideklarasi sebagai 0 <k mulai dari 1, karena untuk k= 0 menyatakan id dokter>*/
+                peta->status_ruangan[i][j][k] = 0;
+            }
         }
     }
 }
@@ -150,6 +153,28 @@ void lihatDenah(Denah *peta){
     
 }
 
+void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col){
+    for (int i = 0; i<peta.rows; ++i){
+        for (int j = 0; j<peta.cols; ++j){
+            if (peta.status_ruangan[i][j][0] == id_dokter){
+                *row = i;
+                *col = j;
+                return;
+            }
+        }
+    }
+}
+
+int banyakPasienDiRuangan(Denah peta, int rows, int cols, int z){
+    int count_pasien = 0;
+    for (int k = 1; k<z; ++k){
+        if (peta.status_ruangan[rows][cols][k]!= 0){
+            count_pasien++;
+        }
+    }
+    return count_pasien;
+};
+
 void lihatRuangan(Denah *peta, char* tofind, ListDin users){
     int row = 0, col = 0;
     ToInteger(&row,&col,tofind);
@@ -164,7 +189,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
     }
     
     int idDokter = peta->status_ruangan[row-1][col-1][0];
-    int banyakPasien = peta->status_ruangan[row-1][col-1][1];
+    int banyakPasien = banyakPasienDiRuangan(*peta, row, col, 20);
     printf("--- Detail Ruangan %s ---\n",tofind);
     printf("Kapasitas   : %d\n",peta->kapasitas);
     if (idDokter == 0)
@@ -186,6 +211,14 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
         }
         
     }
+    printf("Pasien di antrian: ");
+    if (isEmptyQueue(&peta->antrian_ruangan[row-1][col-1])){
+        printf("-");
+    }
+    else{
+        printQueue(peta->antrian_ruangan[row-1][col-1]);
+    }
+    printf("\n");
 }
 
 void ubahDenah(Denah *peta, User* currentuser){
@@ -297,4 +330,17 @@ void ToInteger(int *row, int*col, char* tofind){
             }
         }
     }
+}
+
+int cariUserDiQueue(Denah peta, int id){ //-1 jika tidak ada user dengan id di queue, jika ada, kembalikan posisi di queue
+    int temp = -1;
+    for (int i = 0; i<peta.rows; ++i){
+        for (int j = 0; j<peta.cols; ++j){
+            temp = findQueuePosition(peta.antrian_ruangan[i][j], id);
+            if (temp!= -1){
+                return temp;
+            }
+        }
+    }
+    return -1;
 }

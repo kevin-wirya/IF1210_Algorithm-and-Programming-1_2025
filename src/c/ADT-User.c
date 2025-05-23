@@ -106,3 +106,12 @@ void printUsers(ListDin* users, int userCount) {
        }
 }
 
+char *findNameById(ListDin* users, int id){
+    for (int i = 0; i < users->nEff; i++)
+    {
+        if((*users).buffer[i].id == id){
+            return (*users).buffer[i].username;
+        }
+    }
+    return ("NAME_NOT_FOUND\n");
+}
