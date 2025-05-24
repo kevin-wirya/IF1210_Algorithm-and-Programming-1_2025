@@ -1,6 +1,4 @@
 #include "common.h"
-#include <ctype.h>
-#include <string.h>
 
 // Bandingkan ID secara ascending
 int compareIDAsc(const void* a, const void* b) {
@@ -32,16 +30,17 @@ void sortUser(User* arr, int len, int by, int order) {
 
 void lihatUser(ListDin *users, User *current_user) {
     // Validasi hanya Manager yang bisa akses
-    if (strcmp(current_user->role, "manager") != 0) {
-        printf("Fitur ini hanya bisa diakses oleh Manager!\n");
-        return;
+    if (!OnlyManager(current_user)) {
+        return;  
     }
 
     // Input metode pengurutan
     printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
-    int by; scanf("%d", &by);
+    int by; 
+    scanf("%d", &by);
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
-    int order; scanf("%d", &order);
+    int order; 
+    scanf("%d", &order);
 
     // Buat salinan data user dan sort
     User* temp = malloc(sizeof(User) * users->nEff);
@@ -49,11 +48,11 @@ void lihatUser(ListDin *users, User *current_user) {
     sortUser(temp, users->nEff, by, order);
 
     // Cetak header
-    printf("ID | Nama     | Role     | Penyakit\n");
-    printf("-------------------------------------\n");
+    printHeaderUser();
 
     // Cetak user
     for (int i = 0; i < users->nEff; i++) {
+        if (temp[i].id == 0) continue;
         printf("%d  | %-8s | %-8s | %s\n", 
                temp[i].id, 
                temp[i].username, 
@@ -65,9 +64,8 @@ void lihatUser(ListDin *users, User *current_user) {
 }
 
 void lihatPasien(ListDin *users, User *current_user) {
-    if (strcmp(current_user->role, "manager") != 0) {
-        printf("Fitur ini hanya bisa diakses oleh Manager!\n");
-        return;
+    if (!OnlyManager(current_user)) {
+        return;  
     }
 
     // Input pengurutan
@@ -87,8 +85,7 @@ void lihatPasien(ListDin *users, User *current_user) {
 
     // Sort dan tampilkan
     sortUser(temp, count, by, order);
-    printf("ID | Nama     | Penyakit\n");
-    printf("-------------------------\n");
+    printHeaderPasien();
     for (int i = 0; i < count; i++) {
         printf("%d  | %-8s | %s\n", temp[i].id, temp[i].username, temp[i].riwayat_penyakit);
     }
@@ -97,11 +94,9 @@ void lihatPasien(ListDin *users, User *current_user) {
 }
 
 void lihatDokter(ListDin *users, User *current_user) {
-    if (strcmp(current_user->role, "manager") != 0) {
-        printf("Fitur ini hanya bisa diakses oleh Manager!\n");
-        return;
+    if (!OnlyManager(current_user)) {
+        return;  
     }
-
     // Input pengurutan
     printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     int by; scanf("%d", &by);
