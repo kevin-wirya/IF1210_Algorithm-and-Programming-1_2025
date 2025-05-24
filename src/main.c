@@ -105,7 +105,13 @@ int main(int argc, char *argv[]){
             lihatPasien(&list_users, current_user);
         }else if (strcmp(actions, "LIHAT_DOKTER") == 0) {
             lihatDokter(&list_users, current_user);
-        } else {
+        }else if (strcmp(actions, "CARI_USER") == 0) {
+            cariUser(&list_users, current_user);
+        }else if (strcmp(actions, "CARI_PASIEN") == 0) {
+            cariPasien(&list_users, current_user);
+        }else if (strcmp(actions, "CARI_DOKTER") == 0) {
+            cariDokter(&list_users, current_user);
+        }else {
             printf("Command tidak tersedia. Coba lagi\n");
         }
     }
