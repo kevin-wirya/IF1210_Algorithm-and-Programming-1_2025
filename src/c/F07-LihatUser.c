@@ -1,21 +1,16 @@
 #include "common.h"
 
-// Bandingkan ID secara ascending
 int compareIDAsc(const void* a, const void* b) {
     return ((User*)a)->id - ((User*)b)->id;
 }
 
-// Bandingkan ID secara descending
 int compareIDDesc(const void* a, const void* b) {
     return ((User*)b)->id - ((User*)a)->id;
 }
-
-// Bandingkan nama secara leksikografis ASC (case-insensitive)
 int compareNamaAsc(const void* a, const void* b) {
     return strcasecmp(((User*)a)->username, ((User*)b)->username);
 }
 
-// Bandingkan nama secara leksikografis DESC (case-insensitive)
 int compareNamaDesc(const void* a, const void* b) {
     return strcasecmp(((User*)b)->username, ((User*)a)->username);
 }
@@ -42,15 +37,10 @@ void lihatUser(ListDin *users, User *current_user) {
     int order; 
     scanf("%d", &order);
 
-    // Buat salinan data user dan sort
     User* temp = malloc(sizeof(User) * users->nEff);
     memcpy(temp, users->buffer, sizeof(User) * users->nEff);
     sortUser(temp, users->nEff, by, order);
-
-    // Cetak header
     printHeaderUser();
-
-    // Cetak user
     for (int i = 0; i < users->nEff; i++) {
         if (temp[i].id == 0) continue;
         printf("%d  | %-8s | %-8s | %s\n", 
@@ -67,14 +57,11 @@ void lihatPasien(ListDin *users, User *current_user) {
     if (!OnlyManager(current_user)) {
         return;  
     }
-
-    // Input pengurutan
     printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     int by; scanf("%d", &by);
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
     int order; scanf("%d", &order);
 
-    // Ambil semua user dengan role Pasien
     int count = 0;
     User* temp = malloc(sizeof(User) * users->nEff);
     for (int i = 0; i < users->nEff; i++) {
@@ -83,7 +70,6 @@ void lihatPasien(ListDin *users, User *current_user) {
         }
     }
 
-    // Sort dan tampilkan
     sortUser(temp, count, by, order);
     printHeaderPasien();
     for (int i = 0; i < count; i++) {
@@ -97,13 +83,10 @@ void lihatDokter(ListDin *users, User *current_user) {
     if (!OnlyManager(current_user)) {
         return;  
     }
-    // Input pengurutan
     printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     int by; scanf("%d", &by);
     printf("Urutan sort?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
     int order; scanf("%d", &order);
-
-    // Ambil semua user dengan role Dokter
     int count = 0;
     User* temp = malloc(sizeof(User) * users->nEff);
     for (int i = 0; i < users->nEff; i++) {
@@ -111,8 +94,6 @@ void lihatDokter(ListDin *users, User *current_user) {
             temp[count++] = users->buffer[i];
         }
     }
-
-    // Sort dan tampilkan
     sortUser(temp, count, by, order);
     printf("ID | Nama\n");
     printf("-------------\n");
