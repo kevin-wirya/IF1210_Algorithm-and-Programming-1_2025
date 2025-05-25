@@ -99,6 +99,10 @@ int main(int argc, char *argv[]){
             if (current_user!=NULL){
                 checkup(denah_rumah_sakit, &list_users, current_user);
             }
+        } else if (strcmp(actions, "ANTRIAN") == 0){
+            if (current_user!=NULL){
+                antrianPasien(denah_rumah_sakit, *current_user, list_users);
+            }
         }else if (strcmp(actions, "LIHAT_USER") == 0) {
             lihatUser(&list_users, current_user);
         }else if (strcmp(actions, "LIHAT_PASIEN") == 0) {

@@ -9,10 +9,6 @@
 
 // // Definisi node
 
-
-//Pe adu mekanik
-
-
 //KONSTRUKTOR ************************
 
 //Membuat node baru dengan value sebagai parameter

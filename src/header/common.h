@@ -38,7 +38,9 @@
 #include "diagnosis.h"     // F11
 #include "ngobatin.h"      // F12
 #include "daftar-checkup.h"
+#include "antrian-saya.h"
 #include "lihatuser.h" // F07
+#include "cari-user.h"
 #include "ascii-art.h"
 
 

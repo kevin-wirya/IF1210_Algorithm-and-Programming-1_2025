@@ -122,25 +122,6 @@ boolean isRuanganPenuh(Denah peta, int row, int col){
     return (banyakPasienDiRuangan(peta, row, col, 20) == peta.kapasitas);
 }
 
-
-// void printRuanganKosong(Denah peta, ListDin *users, int *count, int **arr_id_dokter){
-//     char nama_dokter[100];
-//     char ruangan[10];
-//     printf("Berikut adalah daftar dokter yang tersedia: \n");
-//     for (int i = 0; i<peta.rows; ++i){
-//         for (int j = 0; j<peta.cols; ++j){
-//             strcpy(ruangan, "");
-//             if (!isRuanganPenuh(peta, i, j) && peta.status_ruangan[i][j][0] != 0){
-//                 strcpy(nama_dokter, findNameById(users, peta.status_ruangan[i][j][0]));
-//                 toCharacter(i, j, ruangan);
-//                 arr_id_dokter[*count] = peta.status_ruangan[i][j][0];
-//                 printf("%d. %s - Spesialisasi Umum - Ruangan %s (Antrian: %d)\n", count, nama_dokter, ruangan, banyakPasienDiRuangan(peta, i, j, 20));
-//                 count++;
-//             }
-//         }
-//     }
-// }
-
 void checkup(Denah peta, ListDin *users, User *current_user){
     if (cariUserDiQueue(peta, current_user->id) != -1){
         printf("Anda sudah terdaftar dalam antrian check-up!\nSilakan selesaikan check-up yang sudah terdaftar terlebih dahulu.\n");

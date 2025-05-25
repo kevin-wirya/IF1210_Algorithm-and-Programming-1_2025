@@ -419,7 +419,7 @@ void ToInteger(int *row, int*col, char* tofind){
     }
 }
 
-int cariUserDiQueue(Denah peta, int id){ //-1 jika tidak ada user dengan id di queue, jika ada, kembalikan posisi di queue
+int cariUserDiQueue(Denah peta, int id){ //-1 jika tidak ada user dengan id di queue, jika ada, kembalikan posisi di queue, base 0
     int temp = -1;
     for (int i = 0; i<peta.rows; ++i){
         for (int j = 0; j<peta.cols; ++j){
