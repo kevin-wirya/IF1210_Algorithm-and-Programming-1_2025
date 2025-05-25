@@ -4,6 +4,7 @@ void minumObat(ListDin *users, ListStatObat* list_obat){
   
   printf(" ====== DAFTAR OBAT ======\n");
 
+	
   printf(">> Pilih obat untuk diminum: \n");
   int pilihan; 
   scanf("%d", &pilihan);
