@@ -22,6 +22,7 @@
 #include "map.h"
 #include "obat-penyakit.h"
 #include "penyakit.h"
+#include "inventory-pasien.h"
 
 /* Fitur */
 #include "login.h" // F01

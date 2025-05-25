@@ -4,17 +4,19 @@
 #include "common.h"
 
 typedef struct {
-    int*** status_ruangan; //  [0] id_dokter [1] Banyak pasien [1++]id_pasien
+    int** status_ruangan; //  [row][col] merupakan id dokter
     Queue** antrian_ruangan;
+    Queue** dalam_ruangan;    
+    Inventory inv;
     int kapasitas, rows, cols;
-    int maxrow,maxcol,maxcap;
+    int maxrow,maxcol;
 }Denah;
 
 void createDenah(Denah *peta);
 
 void lihatDenah(Denah *peta);
 
-int banyakPasienDiRuangan(Denah peta, int rows, int cols, int z);
+int banyakPasienDiRuangan(Denah peta, int rows, int cols);
 
 void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col);
 
