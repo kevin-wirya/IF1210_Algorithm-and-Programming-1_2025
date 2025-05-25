@@ -113,9 +113,9 @@ void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter, User* current
         printf("Dokter %s sudah diassign ke ruangan %s\n",username,alokasiDokter->value[indexMap].c);
     }
     
-    if (peta->status_ruangan[row-1][col-1][0] != 0)
+    if (peta->status_ruangan[row-1][col-1] != 0)
     {
-        int id = peta->status_ruangan[row-1][col-1][0];
+        int id = peta->status_ruangan[row-1][col-1];
         printf("Dokter %s sudah menempati ruangan %s\n",(*users).buffer[id].username,ruangan);
         printf("Silahkan cari ruangan lain untuk dokter %s\n", username);
         printf("Silahkan mulai ulang proses ASSIGN_DOKTER\n");
@@ -123,7 +123,7 @@ void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter, User* current
         return;
     }
     if(indexMap == -1){
-        peta->status_ruangan[row-1][col-1][0] = idDokter;
+        peta->status_ruangan[row-1][col-1] = idDokter;
         printf("Dokter %s berhasil diassign ke ruangan %s\n",username,ruangan);
         insertMap(alokasiDokter,&key,&val);
         return;

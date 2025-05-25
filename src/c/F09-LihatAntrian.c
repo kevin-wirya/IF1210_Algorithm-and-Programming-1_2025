@@ -20,7 +20,7 @@ void lihatSemuaAntrian(Denah *peta, ListDin *users, User* currentuser){
     {
         for (int j = 0; j < col; j++)
         {
-            if (peta->status_ruangan[i][j][0] != 0)
+            if (peta->status_ruangan[i][j] != 0)
             {
                 char *ruang = (char*)malloc(sizeof(char) * 51);
                 ruang[0] ='\0';

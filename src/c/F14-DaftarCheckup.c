@@ -137,10 +137,10 @@ void checkup(Denah peta, ListDin *users, User *current_user){
     for (int i = 0; i<peta.rows; ++i){
         for (int j = 0; j<peta.cols; ++j){
             strcpy(ruangan, "");
-            if (!isRuanganPenuh(peta, i, j) && peta.status_ruangan[i][j][0] != 0){
-                strcpy(nama_dokter, findNameById(users, peta.status_ruangan[i][j][0]));
+            if (!isRuanganPenuh(peta, i, j) && peta.status_ruangan[i][j] != 0){
+                strcpy(nama_dokter, findNameById(users, peta.status_ruangan[i][j]));
                 toCharacter(i, j, ruangan);
-                arr_id_dokter[count] = peta.status_ruangan[i][j][0];
+                arr_id_dokter[count] = peta.status_ruangan[i][j];
                 printf("%d. %s - Spesialisasi Umum - Ruangan %s (Antrian: %d)\n", count+1, nama_dokter, ruangan, lengthQueue(&peta.antrian_ruangan[i][j]));
                 count++;
             }

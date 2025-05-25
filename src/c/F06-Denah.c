@@ -1,35 +1,40 @@
 #include "common.h"
 void createDenah(Denah *peta){
-    int x = 20, y = 20, z = 20;
+    int x = 20, y = 20;
     peta->kapasitas =3;
     peta->rows =20;
     peta->cols =20;
-    peta->maxcap = 18;
     peta->maxcol = 20;
     peta->maxrow = 20;
-    peta->status_ruangan = (int***)malloc(x * sizeof(int**));
+
+
+    peta->status_ruangan = (int**)malloc(x * sizeof(int*));
     for (int i = 0; i < x; i++) {
-    peta->status_ruangan[i] = (int **)malloc(y * sizeof(int *));
-    for (int j = 0; j < y; j++) {
-        peta->status_ruangan[i][j] = (int *)malloc(z * sizeof(int));
+    peta->status_ruangan[i] = (int *)malloc(y * sizeof(int ));
+    
     }
-    }
+
     peta->antrian_ruangan = (Queue**)malloc(x * sizeof(Queue*));
     for (int i = 0; i < x; i++) {
         peta->antrian_ruangan[i] = (Queue *)malloc(y * sizeof(Queue ));
     }
+
+    peta->dalam_ruangan = (Queue**)malloc(x * sizeof(Queue*));
+    for (int i = 0; i < x; i++) {
+        peta->dalam_ruangan[i] = (Queue *)malloc(y * sizeof(Queue ));
+    }
+
     for (int i = 0; i < peta->rows; i++)
     {
         for (int j = 0; j < peta->cols; j++)
         {
-            peta->status_ruangan[i][j][0] = 0;
-            peta->status_ruangan[i][j][1] = 0;
+            peta->status_ruangan[i][j] = 0;
             initqueue(&peta->antrian_ruangan[i][j]);
-            for (int k = 1; k<z; ++k){ /*Setiap id pasien di suatu ruangan dideklarasi sebagai 0 <k mulai dari 1, karena untuk k= 0 menyatakan id dokter>*/
-                peta->status_ruangan[i][j][k] = 0;
-            }
+            initqueue(&peta->dalam_ruangan[i][j]);
         }
     }
+
+    createInventory(&peta->inv);
 }
 
 void lihatDenah(Denah *peta){
@@ -213,7 +218,7 @@ void lihatDenah(Denah *peta){
 void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col){
     for (int i = 0; i<peta.rows; ++i){
         for (int j = 0; j<peta.cols; ++j){
-            if (peta.status_ruangan[i][j][0] == id_dokter){
+            if (peta.status_ruangan[i][j] == id_dokter){
                 *row = i;
                 *col = j;
                 return;
@@ -222,13 +227,15 @@ void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col){
     }
 }
 
-int banyakPasienDiRuangan(Denah peta, int rows, int cols, int z){
+int banyakPasienDiRuangan(Denah peta, int rows, int cols){
+    Node *cur = peta.dalam_ruangan[rows][cols].head;
     int count_pasien = 0;
-    for (int k = 2; k<z; ++k){
-        if (peta.status_ruangan[rows][cols][k]!= 0){
-            count_pasien++;
-        }
+    while (cur != NULL)
+    {
+        count_pasien++;
+        cur = cur->next;
     }
+    
     return count_pasien;
 };
 
@@ -245,8 +252,8 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
         return;
     }
     
-    int idDokter = peta->status_ruangan[row-1][col-1][0];
-    int banyakPasien = banyakPasienDiRuangan(*peta, row-1, col-1, peta->kapasitas+2);
+    int idDokter = peta->status_ruangan[row-1][col-1];
+    int banyakPasien = banyakPasienDiRuangan(*peta, row-1, col-1);
     printf("--- Detail Ruangan %s ---\n",tofind);
     printf("Kapasitas   : %d\n",peta->kapasitas);
     if (idDokter == 0)
@@ -261,10 +268,15 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
         printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
     }else
     {
-        for (int i = 2; i < banyakPasien+2 ;i++)
+        Node *cur = peta->dalam_ruangan[row-1][col-1].head;
+        int counter = 1;   
+        while (cur !=NULL)
         {
-            printf("%d. %s\n",i-1,users.buffer[peta->status_ruangan[row-1][col-1][i]].username);
+            printf("%d. %s\n",counter,users.buffer[cur->value].username);
+            counter++;
+            cur = cur->next;
         }
+        
         
     }
     printf("Pasien di antrian: \n");
@@ -309,7 +321,7 @@ void ubahDenah(Denah *peta, User* currentuser){
     {
         for (int j = 0; j < peta->cols; j++)
         {
-            if (peta->status_ruangan[i][j][0] != 0 &&(j > col-1 || i > row-1))
+            if (peta->status_ruangan[i][j] != 0 &&(j > col-1 || i > row-1))
             {
                 printf("Tidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati. Silakan pindahkan dokter terlebih dahulu.\n",((char)i+65),j+1);
                 return;
@@ -329,7 +341,7 @@ void ubahDenah(Denah *peta, User* currentuser){
             y = col*2;
             peta->maxcol = y;
         }
-        resizePeta(peta,x,y,peta->maxcap);
+        resizePeta(peta,x,y,1);
     }
     peta->rows = row;
     peta->cols = col;
@@ -351,11 +363,6 @@ void ubahKapasitas(Denah *peta, User* currentuser){
     int newCap;
     printf("Masukkan Kapasitas denah yang baru\n");
     scanf("%d",&newCap);
-    if (newCap >= peta->maxcap)
-    {
-        resizePeta(peta,peta->rows,peta->cols,newCap*2 +2);
-        peta->maxcap = newCap*2;
-    }
     peta->kapasitas = newCap;
 }
 
@@ -377,7 +384,7 @@ void pindahDokter(Denah *peta, User* currentuser){
     int row = 0, col = 0,row2 =0, col2 = 0;
     char actions[50];
     ToInteger(&row,&col,tofind);
-    if (peta->status_ruangan[row-1][col-1][0] == 0)
+    if (peta->status_ruangan[row-1][col-1] == 0)
     {
         printf("Pemindahan gagal. Ruangan %s Kosong.\n",tofind);
         return;
@@ -385,13 +392,13 @@ void pindahDokter(Denah *peta, User* currentuser){
     printf("Masukkan Kode Ruangan baru.\n");
     scanf("%s",actions);
     ToInteger(&row2,&col2,actions);
-    if (peta->status_ruangan[row2-1][col2-1][0] != 0)
+    if (peta->status_ruangan[row2-1][col2-1] != 0)
     {
         printf("Pemindahan gagal. Ruangan %s Sudah Ditempati.\n",actions);
         return;
     }
-    peta->status_ruangan[row2-1][col2-1][0] =  peta->status_ruangan[row-1][col-1][0];// pindahkan dokter
-    peta->status_ruangan[row-1][col-1][0] = 0; // ruangan menjadi tidak aktif
+    peta->status_ruangan[row2-1][col2-1] =  peta->status_ruangan[row-1][col-1];// pindahkan dokter
+    peta->status_ruangan[row-1][col-1] = 0; // ruangan menjadi tidak aktif
 }
 
 void ToInteger(int *row, int*col, char* tofind){
@@ -433,27 +440,19 @@ int cariUserDiQueue(Denah peta, int id){ //-1 jika tidak ada user dengan id di q
 }
 
 void resizePeta(Denah *peta,int x, int y ,int z){
-    peta->status_ruangan = (int***)realloc(peta->status_ruangan ,x * sizeof(int**));
+    peta->status_ruangan = (int**)realloc(peta->status_ruangan ,x * sizeof(int*));
     for (int i = 0; i < x; i++) {
-        int **new_row = (int **)realloc(peta->status_ruangan[i], y * sizeof(int *));
-        if (!new_row && y > 0) {
+        int *new_row = (int *)realloc(peta->status_ruangan[i], y * sizeof(int ));
+        if (!new_row) {
             perror("Gagal Realloc baris status_ruangan\n");
             exit(1);
         }
         peta->status_ruangan[i] = new_row;
-    for (int j = 0; j < y; j++) {
-        int *new_col = (int *)realloc(peta->status_ruangan[i][j], z * sizeof(int));
-        if (!new_col && z > 0) {
-            perror("Gagal Realloc kolom status_ruangan\n"); 
-            exit(1);
-        }
-        peta->status_ruangan[i][j] = new_col;
-    }
     }
 
 
     Queue **new_antrian = (Queue **)realloc(peta->antrian_ruangan, x * sizeof(Queue *));
-    if (!new_antrian && x > 0) {
+    if (!new_antrian) {
         perror("Realloc  Antrian Gagal\n");
         exit(1);
     }
@@ -467,13 +466,28 @@ void resizePeta(Denah *peta,int x, int y ,int z){
         peta->antrian_ruangan[i] = new_row;
     }
 
+    new_antrian = (Queue **)realloc(peta->dalam_ruangan, x * sizeof(Queue *));
+    if (!new_antrian) {
+        perror("Realloc  Antrian dalam ruangan Gagal\n");
+        exit(1);
+    }
+    peta->dalam_ruangan = new_antrian;
+    for (int i = 0; i < x; i++) {
+        Queue *new_row = (Queue *)realloc(peta->dalam_ruangan[i], y * sizeof(Queue));
+        if (!new_row) {
+            perror("Realloc  Antrian dalam ruangan Gagal\n");
+            exit(1);
+        }
+        peta->dalam_ruangan[i] = new_row;
+    }
+
     for (int i = peta->rows; i < x; i++)
     {
         for (int j = peta->cols; j < y; j++)
         {
-            peta->status_ruangan[i][j][0]= 0;
-            peta->status_ruangan[i][j][1]= 0;
+            peta->status_ruangan[i][j]= 0;
             initqueue(&peta->antrian_ruangan[i][j]);
+            initqueue(&peta->dalam_ruangan[i][j]);
         }
         
     }

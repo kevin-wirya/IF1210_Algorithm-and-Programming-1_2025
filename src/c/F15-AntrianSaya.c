@@ -37,17 +37,19 @@ void antrianPasien(Denah peta, User current_user, ListDin list_user){
     else{
         char ruangan[10] = "";
         toCharacter(row, col, ruangan);
-        int z = 20; //sementara sebelum fitur load konfig beres, merupakan kapasitas ruangan
         boolean found_in_ruangan = FALSE;
-        for (int k = 2; k<z; ++k){
-            if (peta.status_ruangan[row][col][k] == current_user.id){
-                toCharacter(row, col, ruangan);
+        Node *cur = peta.dalam_ruangan[row][col].head;
+        while (cur != NULL)
+        {
+            if (cur->value == current_user.id)
+            {
+                toCharacter(row,col,ruangan);
                 found_in_ruangan = TRUE;
                 break;
             }
         }
         if (!found_in_ruangan){
-            const User *dokter = idDoktertoUser(list_user, peta.status_ruangan[row][col][0]);
+            const User *dokter = idDoktertoUser(list_user, peta.status_ruangan[row][col]);
             printf("Status antrian\n");
             printf("Dokter\t\t: %s\n", dokter->username);
             printf("Ruangan\t\t: %s\n", ruangan);
