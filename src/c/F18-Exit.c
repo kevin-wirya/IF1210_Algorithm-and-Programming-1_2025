@@ -1,4 +1,4 @@
-#include <common.h>
+#include "common.h"
 
 void exitProgram(ListDin *users, ListStatObat *list_obat, ListStatPenyakit *list_penyakit, ListStatObatPenyakit *list_obat_penyakit){
 
