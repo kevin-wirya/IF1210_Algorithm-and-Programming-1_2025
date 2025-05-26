@@ -29,34 +29,24 @@ User* idDoktertoUser(ListDin list_user, int id){
 void antrianPasien(Denah peta, User current_user, ListDin list_user){
     int row = -1;
     int col = -1;
-    int antrian = cariUserDiQueueRS(peta, current_user, &row, &col);
+    int antrian = cariUserDiAntrianRuangan(peta, current_user.id, &row, &col);
     if (antrian == -1){
-        printf("Anda belum terdaftar dalam antrian checkup!\n");
-        printf("Silahkan daftar terlebih dahulu dengan command DAFTAR_CHECKUP!\n");
+        int antrian_ruangan = cariUserDiDalamRuangan(peta, current_user.id, &row, &col);
+        if (antrian_ruangan != -1){
+            printf("Anda sedang dalam ruangan dokter!\n");
+        }
+        else{
+            printf("Anda belum terdaftar dalam antrian checkup!\n");
+            printf("Silahkan daftar terlebih dahulu dengan command DAFTAR_CHECKUP!\n");
+        }
     }
     else{
         char ruangan[10] = "";
         toCharacter(row, col, ruangan);
-        boolean found_in_ruangan = FALSE;
-        Node *cur = peta.dalam_ruangan[row][col].head;
-        while (cur != NULL)
-        {
-            if (cur->value == current_user.id)
-            {
-                toCharacter(row,col,ruangan);
-                found_in_ruangan = TRUE;
-                break;
-            }
-        }
-        if (!found_in_ruangan){
-            const User *dokter = idDoktertoUser(list_user, peta.status_ruangan[row][col]);
-            printf("Status antrian\n");
-            printf("Dokter\t\t: %s\n", dokter->username);
-            printf("Ruangan\t\t: %s\n", ruangan);
-            printf("Posisi antrian\t: %d dari %d\n", antrian, lengthQueue(&peta.antrian_ruangan[row][col]));
-        }
-        else{
-            printf("Anda sedang dalam ruangan dokter!\n");
-        }
+        const User *dokter = idDoktertoUser(list_user, peta.status_ruangan[row][col]);
+        printf("Status antrian\n");
+        printf("Dokter\t\t: %s\n", dokter->username);
+        printf("Ruangan\t\t: %s\n", ruangan);
+        printf("Posisi antrian\t: %d dari %d\n", antrian, lengthQueue(&peta.antrian_ruangan[row][col]));
     }
 }

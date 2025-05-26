@@ -119,11 +119,14 @@ void daftarDataCheckup(ListDin *User, int id){
 }
 
 boolean isRuanganPenuh(Denah peta, int row, int col){
-    return (banyakPasienDiRuangan(peta, row, col, 20) == peta.kapasitas);
+    return (banyakPasienDiRuangan(peta, row, col) == peta.kapasitas);
 }
 
 void checkup(Denah peta, ListDin *users, User *current_user){
-    if (cariUserDiQueue(peta, current_user->id) != -1){
+    int queue_capacity = 3; //Diganti menjadi kapasitas queue nanti, ini hanya variabel sementara
+    int roww = -1;
+    int coll = -1;
+    if (cariUserDiAntrianRuangan(peta, current_user->id, &roww, &coll) != -1 || cariUserDiDalamRuangan(peta, current_user->id, &roww, &coll) != -1){
         printf("Anda sudah terdaftar dalam antrian check-up!\nSilakan selesaikan check-up yang sudah terdaftar terlebih dahulu.\n");
         return;
     }
@@ -134,14 +137,14 @@ void checkup(Denah peta, ListDin *users, User *current_user){
     char ruangan[10];
     printf("======================================================================\n");
     printf("Berikut adalah daftar dokter yang tersedia: \n");
-    for (int i = 0; i<peta.rows; ++i){
+    for (int i = 0; i<peta.rows; ++i){ //Menunjukkan daftar dokter yang tersedia, termasuk yang dalam ruangannya udah penuh
         for (int j = 0; j<peta.cols; ++j){
             strcpy(ruangan, "");
-            if (!isRuanganPenuh(peta, i, j) && peta.status_ruangan[i][j] != 0){
+            if (peta.status_ruangan[i][j] != 0 && (lengthQueue(&peta.antrian_ruangan[i][j]) < queue_capacity)){
                 strcpy(nama_dokter, findNameById(users, peta.status_ruangan[i][j]));
                 toCharacter(i, j, ruangan);
                 arr_id_dokter[count] = peta.status_ruangan[i][j];
-                printf("%d. %s - Spesialisasi Umum - Ruangan %s (Antrian: %d)\n", count+1, nama_dokter, ruangan, lengthQueue(&peta.antrian_ruangan[i][j]));
+                printf("%d. %s - Spesialisasi Umum - Ruangan %s (Dalam Ruangan: %d; Antrian: %d)\n", count+1, nama_dokter, ruangan, lengthQueue(&peta.dalam_ruangan[i][j]), lengthQueue(&peta.antrian_ruangan[i][j]));
                 count++;
             }
         }
@@ -150,14 +153,22 @@ void checkup(Denah peta, ListDin *users, User *current_user){
         printf("Pilih dokter (1-%d): ", (count));
         int n;
         scanf(" %d", &n);
-        int roww, coll;
         strcpy(ruangan, "");
         idDoktertoRuangan(arr_id_dokter[n-1], peta, &roww, &coll);
-        enqueue(&peta.antrian_ruangan[roww][coll], current_user->id);
         toCharacter(roww, coll, ruangan);
-        printf("Pendaftaran checkup berhasil!\n");
-        printf("Anda terdaftar pada antrian dr. %s di ruangan %s.\n", findNameById(users, arr_id_dokter[n-1]), ruangan);
-        printf("Posisi antrian Anda: %d.\n", lengthQueue(&peta.antrian_ruangan[roww][coll]));
+        int banyakpasien = banyakPasienDiRuangan(peta, roww, coll);
+        if (banyakpasien<peta.kapasitas){ //Kalau masih ada tempat kosong di dalam ruangan, langsung masuk ke dalam ruangan
+            enqueue(&peta.dalam_ruangan[roww][coll], current_user->id);
+            printf("Pendaftaran checkup berhasil!\n");
+            printf("Anda berada dalam ruangan %s, dokter Anda adalah dr. %s.\n", ruangan, findNameById(users, arr_id_dokter[n-1]));
+            printf("Posisi Anda dalam ruangan: %d.\n", banyakPasienDiRuangan(peta, roww, coll));
+        }
+        else if (lengthQueue(&peta.antrian_ruangan[roww][coll]) < queue_capacity){ //Kalau dalam ruangan sudah penuh, masuk ke antrian
+            enqueue(&peta.antrian_ruangan[roww][coll], current_user->id);
+            printf("Pendaftaran checkup berhasil!\n");
+            printf("Anda terdaftar pada antrian dr. %s di ruangan %s.\n", findNameById(users, arr_id_dokter[n-1]), ruangan);
+            printf("Posisi antrian Anda: (%d+)%d.\n", banyakPasienDiRuangan(peta, roww, coll), lengthQueue(&peta.antrian_ruangan[roww][coll]));
+        }
     }
     else{
         printf("Ups, tidak ada dokter yang tersedia!\n");

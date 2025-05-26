@@ -1,6 +1,9 @@
 #include "common.h"
 
 void createMap( Map *map, int initialcapacity){ // MAP.TYPE HARUS SELALU SUDAH DI INISIALISASI DENGAN SALAH SATU TIPE DATA YANG ADA 
+    if (initialcapacity <= 0){ // Kapasitas minimal 1 agar tidak terjadi error
+        initialcapacity = 1;
+    }
     map->key = malloc(initialcapacity * sizeof(*map->key)); // SEPERTI "STRING","INT","USER", DLL
     map->value = malloc(initialcapacity * sizeof(*map->value));
     map->neff =0;

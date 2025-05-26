@@ -30,7 +30,9 @@ void pindahDokter(Denah *peta, User* currrentuser);
 
 void ToInteger(int *row, int*col, char* tofind);
 
-int cariUserDiQueue(Denah peta, int id);
+int cariUserDiAntrianRuangan(Denah peta, int id, int *row, int *col);
+
+int cariUserDiDalamRuangan(Denah peta, int id, int *row, int *col);
 
 void resizePeta(Denah *peta,int x, int y, int z);
 #endif 

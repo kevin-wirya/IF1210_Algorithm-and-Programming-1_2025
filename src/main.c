@@ -31,8 +31,8 @@ int main(int argc, char *argv[]){
     createMap(&alokasi_dokter,denah_rumah_sakit.maxrow * denah_rumah_sakit.cols);
     // Pembuatan Map Alokasi Pasien ke ruangan  berdasarkan namanya
     Map alokasi_pasien;
-    alokasi_dokter.keytype = STRING;
-    alokasi_dokter.valuetype = STRING;
+    alokasi_pasien.keytype = STRING;
+    alokasi_pasien.valuetype = STRING;
     createMap(&alokasi_pasien,denah_rumah_sakit.maxrow * denah_rumah_sakit.cols);
     // // Load folder
     if (loadFolder(argc, argv, &list_users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){

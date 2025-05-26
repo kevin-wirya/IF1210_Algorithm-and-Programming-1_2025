@@ -426,12 +426,29 @@ void ToInteger(int *row, int*col, char* tofind){
     }
 }
 
-int cariUserDiQueue(Denah peta, int id){ //-1 jika tidak ada user dengan id di queue, jika ada, kembalikan posisi di queue, base 0
+int cariUserDiAntrianRuangan(Denah peta, int id, int *row, int *col){ //-1 jika tidak ada user dengan id di queue, jika ada, kembalikan posisi di queue, base 0: UNTUK antrian_ruangan
     int temp = -1;
     for (int i = 0; i<peta.rows; ++i){
         for (int j = 0; j<peta.cols; ++j){
             temp = findQueuePosition(peta.antrian_ruangan[i][j], id);
             if (temp!= -1){
+                *row = i;
+                *col = j;
+                return temp;
+            }
+        }
+    }
+    return -1;
+}
+
+int cariUserDiDalamRuangan(Denah peta, int id, int *row, int *col){ //-1 jika tidak ada user dengan id di queue, jika ada, kembalikan posisi di queue, base 0: UNTUK dalam_ruangan
+    int temp = -1;
+    for (int i = 0; i<peta.rows; ++i){
+        for (int j = 0; j<peta.cols; ++j){
+            temp = findQueuePosition(peta.dalam_ruangan[i][j], id);
+            if (temp!= -1){
+                *row = i;
+                *col = j;
                 return temp;
             }
         }
