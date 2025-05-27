@@ -7,6 +7,7 @@ int maxid(ListDin *users){
             lastmax = users->buffer[i].id;
         }
     }
+    printf("%d", lastmax);
     return lastmax;
 }
 
