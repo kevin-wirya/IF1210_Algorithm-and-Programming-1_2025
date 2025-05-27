@@ -39,8 +39,6 @@ void registerPasien(ListDin* users, int* userCount, int* capacity, Set* username
     // Tambahkan informasi dari user baru ke buffer
     User newUser;
     newUser.id = maxid(users) + 1;
-
-    printf("%d\n", newUser.id);
     strcpy(newUser.username, username);
     strcpy(newUser.password, password);
     strcpy(newUser.role, "pasien");
