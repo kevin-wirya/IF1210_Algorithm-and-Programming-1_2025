@@ -42,8 +42,7 @@ int main(int argc, char *argv[]){
     // Comman yang diberikan user
     char actions[MAX_ACTION_LENGTH];
 
-    system("clear");
-    printASCIIArt("file/rsnimon.txt");
+    printQueue(denah_rumah_sakit.antrian_ruangan[0][0]);
     while (1) {
         printf(">>> ");
         scanf("%s", actions);

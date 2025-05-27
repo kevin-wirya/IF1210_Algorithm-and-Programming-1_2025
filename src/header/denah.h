@@ -8,7 +8,9 @@ typedef struct {
     Queue** antrian_ruangan;
     Queue** dalam_ruangan;    
     Inventory inv;
-    int kapasitas, rows, cols;
+    int kapasitas_ruangan;
+    int kapasitas_antrian;
+    int rows, cols;
     int maxrow,maxcol;
 }Denah;
 

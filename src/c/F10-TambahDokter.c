@@ -54,7 +54,6 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
     newUser.berat_badan = 0.0;
     newUser.tinggi_badan = 0;
     newUser.kadar_kolesterol = 0;
-    newUser.kadar_kolesterol_ldl = 0;
     newUser.trombosit = 0;
 
     users->buffer[*userCount] = newUser;

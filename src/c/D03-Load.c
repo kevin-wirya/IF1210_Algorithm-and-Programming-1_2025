@@ -34,9 +34,9 @@ int loadFile(const char *folder,
     else if (strcmp(pilihan_file, "obat_penyakit") == 0){
         loadObatPenyakit(path, obatPenyakitList);
     }
-    else if (strcmp(pilihan_file, "config") == 0){
-        loadConfig(path, denah_rumah_sakit, users);
-    }
+    // else if (strcmp(pilihan_file, "config") == 0){
+    //     loadConfig(path, denah_rumah_sakit, users);
+    // }
 
     return 0;
 }
@@ -77,14 +77,6 @@ int loadFolder(int argc,
     printf("Loading...\n");
     char namafile[512];
 
-    printf("Bangun Rumah Sakit...\n");
-    strcpy(namafile, "config.txt");
-    if (loadFile(folder, namafile, "config", denah_rumah_sakit, users, user_count, capacity, usernameSet, obatList, penyakitList, obatPenyakitList) < 0) {
-        fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
-        printf("Usage: ./main <<nama folder>>\n");
-        return EXIT_FAILURE;
-    }
-
     printf("Cleaning ER...\n");
     strcpy(namafile, "user.csv");
     if (loadFile(folder, namafile, "user", denah_rumah_sakit, users, user_count, capacity, usernameSet, obatList, penyakitList, obatPenyakitList) < 0) {
@@ -116,6 +108,16 @@ int loadFolder(int argc,
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;
     }
+
+    
+    // printf("Bangun Rumah Sakit...\n");
+    // strcpy(namafile, "config.txt");
+    // if (loadFile(folder, namafile, "config", denah_rumah_sakit, users, user_count, capacity, usernameSet, obatList, penyakitList, obatPenyakitList) < 0) {
+    //     fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
+    //     printf("Usage: ./main <<nama folder>>\n");
+    //     return EXIT_FAILURE;
+    // }
+    
     printf("Finding sponsors...\n");
 
     printf("Selamat datang kembali di rumah sakit Nimons !\n");

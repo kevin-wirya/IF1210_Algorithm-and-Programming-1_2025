@@ -64,6 +64,7 @@ int headQueue(Queue* q){
 // mengembalikan elemen pada posisi paling depan queue
 void printQueue(Queue q){
     PrintNode(q.head);
+    printf("\n");
 }
 
 int findQueuePosition(Queue q, int value){ // mulai dari angka 0, jika tidak ditemukan -1

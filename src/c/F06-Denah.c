@@ -1,7 +1,8 @@
 #include "common.h"
 void createDenah(Denah *peta){
     int x = 20, y = 20;
-    peta->kapasitas =3;
+    peta->kapasitas_ruangan =3;
+    peta->kapasitas_antrian = 5;
     peta->rows =20;
     peta->cols =20;
     peta->maxcol = 20;
@@ -255,11 +256,12 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users){
     int idDokter = peta->status_ruangan[row-1][col-1];
     int banyakPasien = banyakPasienDiRuangan(*peta, row-1, col-1);
     printf("--- Detail Ruangan %s ---\n",tofind);
-    printf("Kapasitas   : %d\n",peta->kapasitas);
+    printf("Kapasitas   : %d\n",peta->kapasitas_ruangan);
     if (idDokter == 0)
     {
         printf("Dokter      : -\n");
     }else{
+        printf("TESDLFKHDSJKFH\n");
         printf("Dokter      : %s\n",users.buffer[idDokter].username);
     }
     printf("Pasien di dalam ruangan:\n");
@@ -363,7 +365,7 @@ void ubahKapasitas(Denah *peta, User* currentuser){
     int newCap;
     printf("Masukkan Kapasitas denah yang baru\n");
     scanf("%d",&newCap);
-    peta->kapasitas = newCap;
+    peta->kapasitas_ruangan = newCap;
 }
 
 void pindahDokter(Denah *peta, User* currentuser){
