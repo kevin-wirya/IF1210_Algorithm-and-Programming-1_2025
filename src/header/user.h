@@ -26,6 +26,8 @@ typedef struct {
     int tinggi_badan;
     int kadar_kolesterol;
     int trombosit;
+    Inventory inventory;
+    Stack perut;
 } User;
 
 // Definisi ListDin yang menggunakan tipe User

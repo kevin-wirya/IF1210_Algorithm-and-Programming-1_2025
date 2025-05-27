@@ -35,7 +35,7 @@ int main(int argc, char *argv[]){
     alokasi_pasien.valuetype = STRING;
     createMap(&alokasi_pasien,denah_rumah_sakit.maxrow * denah_rumah_sakit.cols);
     // // Load folder
-    if (loadFolder(argc, argv, &list_users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){
+    if (loadFolder(argc, argv, &denah_rumah_sakit, &list_users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){
         return 0;
     }
 

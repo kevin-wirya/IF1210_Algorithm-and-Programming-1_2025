@@ -17,23 +17,24 @@
 #include "linked-list.h"
 #include "stack.h"
 #include "queue.h"
-#include "user.h"
 #include "obat.h"
+#include "inventory-pasien.h"
+#include "user.h"
 #include "map.h"
 #include "obat-penyakit.h"
 #include "penyakit.h"
-#include "inventory-pasien.h"
 
 /* Fitur */
+#include "denah.h" // F06
+#include "load-config.h"
+#include "load.h" //D03
 #include "login.h" // F01
 #include "register.h" // F02
 #include "logout.h" // F03
 #include "lupa-password.h" // F04
 #include "help.h" // F05
-#include "denah.h" // F06
 #include "tambah-dokter.h" // F10
 #include "exit.h"
-#include "load.h" //D03
 #include "save.h" //D04
 #include "lihat-antrian.h" // F09/D02
 #include "diagnosis.h"     // F11
