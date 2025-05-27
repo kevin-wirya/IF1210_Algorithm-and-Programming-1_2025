@@ -1,5 +1,15 @@
 #include "common.h"
 
+int maxid(ListDin *users){
+    int lastmax = -1;
+    for(int i = 0; i < users->nEff; i++){
+        if(lastmax < users->buffer[i].id){
+            lastmax = users->buffer[i].id;
+        }
+    }
+    return lastmax;
+}
+
 /* Registrasi pasien */
 void registerPasien(ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
     char username[MAX_USERNAME_LENGTH];
@@ -28,7 +38,9 @@ void registerPasien(ListDin* users, int* userCount, int* capacity, Set* username
 
     // Tambahkan informasi dari user baru ke buffer
     User newUser;
-    newUser.id = *userCount;
+    newUser.id = maxid(users) + 1;
+
+    printf("%d\n", newUser.id);
     strcpy(newUser.username, username);
     strcpy(newUser.password, password);
     strcpy(newUser.role, "pasien");
@@ -44,7 +56,6 @@ void registerPasien(ListDin* users, int* userCount, int* capacity, Set* username
     newUser.berat_badan = 0.0;
     newUser.tinggi_badan = 0;
     newUser.kadar_kolesterol = 0;
-    newUser.kadar_kolesterol_ldl = 0;
     newUser.trombosit = 0;
 
     users->buffer[*userCount] = newUser;

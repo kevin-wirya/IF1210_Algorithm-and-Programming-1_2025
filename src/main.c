@@ -83,10 +83,6 @@ int main(int argc, char *argv[]){
             saveDataToCSV(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
         } else if (strcmp(actions, "EXIT") == 0) {
             exitProgram(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
-        } else if (strcmp(actions, "SHOW_OBATPENYAKIT") == 0){
-            printObatPenyakit(&list_obat_penyakit);
-        } else if (strcmp(actions, "SHOW_PENYAKIT") == 0){ //MASIH GA KELOAD
-            printPenyakit(&list_penyakit);
         } else if (strcmp(actions, "PRINT_USER") == 0){
             printUsers(&list_users, user_count);
         } else if (strcmp(actions, "PRINT_OBAT") == 0){

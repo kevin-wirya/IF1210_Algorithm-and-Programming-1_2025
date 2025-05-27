@@ -68,8 +68,7 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
         user.berat_badan = atof(fields[11]);
         user.tinggi_badan = atoi(fields[12]);
         user.kadar_kolesterol = atoi(fields[13]);
-        user.kadar_kolesterol_ldl = atoi(fields[14]);
-        user.trombosit = atoi(fields[15]);
+        user.trombosit = atoi(fields[14]);
 
         users->buffer[*userCount] = user;
         addToSet(usernameSet, user.username);
@@ -86,7 +85,7 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
 void printUsers(ListDin* users, int userCount) {
     for (int i = 1; i < userCount; i++) {
         User user = users->buffer[i];
-        printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d;%d\n",
+        printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d\n",
         user.id,
         user.username,
         user.password,
@@ -101,7 +100,6 @@ void printUsers(ListDin* users, int userCount) {
         user.berat_badan,
         user.tinggi_badan,
         user.kadar_kolesterol,
-        user.kadar_kolesterol_ldl,
         user.trombosit);
        }
 }
