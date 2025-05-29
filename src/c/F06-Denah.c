@@ -1,7 +1,8 @@
 #include "common.h"
 void createDenah(Denah *peta){
     int x = 20, y = 20;
-    peta->kapasitas =3;
+    peta->kapasitas_ruangan =3;
+    peta->kapasitas_antrian = 5;
     peta->rows =20;
     peta->cols =20;
     peta->maxcol = 20;
@@ -227,75 +228,90 @@ void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col){
     }
 }
 
-int banyakPasienDiRuangan(Denah peta, int rows, int cols){
-    Node *cur = peta.dalam_ruangan[rows][cols].head;
-    int count_pasien = 0;
-    while (cur != NULL)
-    {
-        count_pasien++;
+int banyakPasienDiRuangan(Denah d, int row, int col) {
+    int count = 0;
+    Node *cur = d.dalam_ruangan[row][col].head;
+    while (cur != NULL) {
+        count++;
         cur = cur->next;
     }
-    
-    return count_pasien;
-};
+    return count;
+}
 
-void lihatRuangan(Denah *peta, char* tofind, ListDin users){
+User getUserById(ListDin users, int id) {
+    for (int i = 0; i < users.nEff; i++) {
+        if (users.buffer[i].id == id) {
+            return users.buffer[i];
+        }
+    }
+    // Jika tidak ditemukan, buat user kosong agar tidak crash
+    User emptyUser = {0};
+    return emptyUser;
+}
+
+void lihatRuangan(Denah *peta, char* tofind, ListDin users) {
     int row = 0, col = 0;
-    ToInteger(&row,&col,tofind);
-    if (row > peta->rows || col > peta->cols)
-    {
+    ToInteger(&row, &col, tofind);
+
+    if (row > peta->rows || col > peta->cols) {
         printf("Ruangan berada di luar ukuran denah\n");
         char action[50];
         printf("Masukkan lagi kode ruangan yang ingin dilihat\n");
         scanf("%s", action);
-        lihatRuangan(peta,action,users);
+        lihatRuangan(peta, action, users);
         return;
     }
-    
-    int idDokter = peta->status_ruangan[row-1][col-1];
-    int banyakPasien = banyakPasienDiRuangan(*peta, row-1, col-1);
-    printf("--- Detail Ruangan %s ---\n",tofind);
-    printf("Kapasitas   : %d\n",peta->kapasitas);
-    if (idDokter == 0)
-    {
+
+    int idDokter = peta->status_ruangan[row - 1][col - 1];
+
+    printf("--- Detail Ruangan %s ---\n", tofind);
+    printf("Kapasitas   : %d\n", peta->kapasitas_ruangan);
+
+    // Tampilkan dokter
+    if (idDokter == 0) {
         printf("Dokter      : -\n");
-    }else{
-        printf("Dokter      : %s\n",users.buffer[idDokter].username);
+    } else {
+        User dokter = getUserById(users, idDokter);
+        if (dokter.id != 0) { // asumsikan id 0 artinya user tidak ditemukan
+            printf("Dokter      : %s\n", dokter.username);
+        } else {
+            printf("Dokter      : (tidak ditemukan)\n");
+        }
     }
+
+    // Tampilkan pasien di dalam ruangan
     printf("Pasien di dalam ruangan:\n");
-    if (banyakPasien ==0)
-    {
+    Node *cur = peta->dalam_ruangan[row - 1][col - 1].head;
+    int counter = 1;
+    while (cur != NULL) {
+        User u = getUserById(users, cur->value);
+        if (u.id != 0) {
+            printf("%d. %s\n", counter++, u.username);
+        }
+        cur = cur->next;
+    }
+    if (counter == 1) {
         printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
-    }else
-    {
-        Node *cur = peta->dalam_ruangan[row-1][col-1].head;
-        int counter = 1;   
-        while (cur !=NULL)
-        {
-            printf("%d. %s\n",counter,users.buffer[cur->value].username);
-            counter++;
-            cur = cur->next;
+    }
+
+    // Tampilkan pasien di antrian
+    printf("Pasien di antrian:\n");
+    cur = peta->antrian_ruangan[row - 1][col - 1].head;
+    counter = 1;
+    while (cur != NULL) {
+        User u = getUserById(users, cur->value);
+        if (u.id != 0) {
+            printf("%d. %s\n", counter++, u.username);
         }
-        
-        
+        cur = cur->next;
     }
-    printf("Pasien di antrian: \n");
-    if (isEmptyQueue(&peta->antrian_ruangan[row-1][col-1])){
-        printf("-");
+    if (counter == 1) {
+        printf("-\n");
     }
-    else{
-        Node *cur = peta->antrian_ruangan[row-1][col-1].head;
-        int count = 1;
-        while (cur != NULL)
-        {
-            printf("%d. %s\n",count,users.buffer[cur->value].username);
-            cur = cur->next;
-            count++;
-        }
-        
-    }
+
     printf("\n");
 }
+
 
 void ubahDenah(Denah *peta, User* currentuser){
     if (currentuser == NULL)
@@ -363,7 +379,7 @@ void ubahKapasitas(Denah *peta, User* currentuser){
     int newCap;
     printf("Masukkan Kapasitas denah yang baru\n");
     scanf("%d",&newCap);
-    peta->kapasitas = newCap;
+    peta->kapasitas_ruangan = newCap;
 }
 
 void pindahDokter(Denah *peta, User* currentuser){

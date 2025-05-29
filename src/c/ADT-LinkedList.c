@@ -1,15 +1,5 @@
 #include "common.h"
-/* Program linked-list*/
-/* Berisi berbagai fungsi dan prosedur yang dapat digunakan untuk ADT linked-list*/
-
-//Ray Owen Martin
-//13524033
-//2 Mei 2025
-
-
-// // Definisi node
-
-//KONSTRUKTOR ************************
+// ====================== KONSTRUKTOR ========================
 
 //Membuat node baru dengan value sebagai parameter
 Node *CreateNewNode(int value){
@@ -30,7 +20,7 @@ Node *InputNewNode(){
 }
 
 
-//SELEKTOR ************************
+// ====================== SELEKTOR ========================
 
 //Mencari tail dari Node head
 Node *GetTail(Node *head){
@@ -70,10 +60,10 @@ int FindIndex(Node *head, int value){
 }
 
 
-//PENGUBAH atau SETTER ************************
+// ====================== SETTER ========================
 
 
-//VALIDATOR ************************
+// ====================== VALIDATOR ========================
 
 //Mengembalikan true jika bisa dijadikan head, false jika adalah tail
 boolean possibleHead(Node *toBeChecked){
@@ -86,19 +76,19 @@ boolean isTail(Node *toBeChecked){
 }
 
 
-//DESTRUKTOR ************************
+// ====================== DESTRUCTOR ========================
 
 //Menghapus Node toBeDeleted
 //I.S. node toBeDeleted dirujuk oleh nodeBefore.next
 //F.S. nodeBefore.next merujuk pada toBeDeleted.next (skip node toBeDeleted)
 //     node toBeDeleted didekonstruksi
-void DeleteNode (Node *nodeBefore, Node *toBeDeleted){
+void deleteNode (Node *nodeBefore, Node *toBeDeleted){
     nodeBefore->next = toBeDeleted->next;
     free (toBeDeleted);
 }
 
 
-//BACA/TULIS ************************
+// ====================== BACA ATAU TULIS ========================
 
 //Memasukkan Node headAfter di awal (di depan headBefore)
 //I.S. headBefore adalah head
@@ -144,13 +134,13 @@ void PrintNode(Node *head){
 }
 
 
-//OPERATOR RELASIONAL ************************
+// ======================= OPERASI RELASIONAL ========================
 
 
-//OPERASI ARITMATIKA ************************
+// ============================ OPERASI ARTIMATIKA ========================
 
 
-//KONVERSI ************************
+// ====================== KONVERSI ========================
 //Mengkonversi array of integer menjadi array of Node
 Node **ArrIntToArrNodes(int arr[], int len){
     Node **arrNodes = (Node**)malloc(len*(sizeof(*arrNodes)));
@@ -175,7 +165,7 @@ int *ArrNodesToArrInt(Node *arrNodes[], int len){
 }
 
 
-//OPERASI ************************
+// ====================== OPERATOR ========================
 
 //Menghubungkan antar node
 //Alamat dari Node after akan disimpan di before.next

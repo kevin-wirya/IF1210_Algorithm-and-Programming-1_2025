@@ -1,19 +1,18 @@
 #ifndef INVENTORY_PASIEN_H
 #define INVENTORY_PASIEN_H
 #include "common.h"
+#include "user.h"
 
-typedef struct 
-{
-    Queue* arr;
-    int actualCapacity;
-}Inventory;
-
+/* Mmebentuk inventory kosong dengan kapasitas 100 */
 void createInventory(Inventory *arr);
 
+/* Memperluas kapasitas inventory */
 void expandInventory(Inventory *arr, int idPasien);
 
+/* Menghitung banyaknya obat dalam inventory */
 int inventoryLength(Inventory *arr);
 
-void printInventory(Inventory *arr, int idPasien, ListStatObat* list_obat);
+/* Melakukan print pada isi Inventory */
+void printInventory(User u);
 
 #endif

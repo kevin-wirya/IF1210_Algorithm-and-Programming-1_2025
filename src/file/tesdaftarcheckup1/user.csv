@@ -9,4 +9,5 @@ id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tek
 7;zeru;pass77;manager;;0.0;0;0;0;0.0;0;0.0;0;0;0;0
 8;minonette;pass88;pasien;Diabetes Mellitus;38.9;129;89;209;99.0;209;89.0;129;209;109;29999
 9;tobo;pass99;pasien;COVID-19;37.0;121;81;201;91.0;201;81.0;121;200;100;210000
-10;ropik;pass110;pasien;Anemia;35.0;120;80;200;90.0;200;80.0;120;199;99;20000
+10;momon;pass66;dokter;;0.0;0;0;0;0.0;0;0.0;0;0;0;0
+

@@ -27,13 +27,11 @@ void deallocateListDin(ListDin* l) {
 
 /* Memuat data pengguna dari file dan mengalokasikannya*/
 void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
-
     FILE* fuser = fopen(path, "r");
-
 
     // Pesan kesalahan yang ditampilkan jika file tidak ada
     if (!fuser) {
-        exit(EXIT_FAILURE);
+        printf("File %s tidak ditemukan.\n", path);
     }
 
     *userCount = 0;
@@ -45,14 +43,12 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
     while (fgets(line, sizeof(line), fuser)) {
          // Cek dan expand kapasitas jika perlu
         if (*userCount >= *capacity) {
-            *capacity *= 2; // Capacity diperbesar 2 kali lipat
-            users->buffer = realloc(users->buffer, sizeof(User) * (*capacity));
+            expandListDin(users);
         }
 
         char fields[20][MAX_FIELD_LENGTH];
         parseline(line, fields, 20);
         
-
         User user;
         user.id = atoi(fields[0]);
         strcpy(user.username, fields[1]);
@@ -68,15 +64,12 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
         user.berat_badan = atof(fields[11]);
         user.tinggi_badan = atoi(fields[12]);
         user.kadar_kolesterol = atoi(fields[13]);
-        user.kadar_kolesterol_ldl = atoi(fields[14]);
-        user.trombosit = atoi(fields[15]);
+        user.trombosit = atoi(fields[14]);
 
         users->buffer[*userCount] = user;
         addToSet(usernameSet, user.username);
-        (*userCount)++;
-        
+        (*userCount)++; 
     }
-
 
     fclose(fuser);
     users->nEff = *userCount;
@@ -86,7 +79,7 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
 void printUsers(ListDin* users, int userCount) {
     for (int i = 1; i < userCount; i++) {
         User user = users->buffer[i];
-        printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d;%d\n",
+        printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d\n",
         user.id,
         user.username,
         user.password,
@@ -101,17 +94,48 @@ void printUsers(ListDin* users, int userCount) {
         user.berat_badan,
         user.tinggi_badan,
         user.kadar_kolesterol,
-        user.kadar_kolesterol_ldl,
         user.trombosit);
        }
 }
 
-char *findNameById(ListDin* users, int id){
-    for (int i = 0; i < users->nEff; i++)
-    {
-        if((*users).buffer[i].id == id){
-            return (*users).buffer[i].username;
+/* Mencari lokasi User berdasarkan ID pada ListDIn.buffer */
+User *findUserById(ListDin* users, int id) {
+    for (int i = 0; i < users->nEff; i++) {
+        if (users->buffer[i].id == id) {
+            return &users->buffer[i]; 
         }
     }
-    return ("NAME_NOT_FOUND\n");
+    return NULL; 
 }
+
+void printPerutPasien(User u) {
+    printf("Isi perut pasien ID %d (dari atas):\n", u.id);
+
+    if (isEmptyStack(&u.perut)) {
+        printf("  Isi perut kosong.\n");
+        return;
+    }
+
+    // Cek apakah semua isi stack adalah 0
+    boolean kosong = TRUE;
+    for (int i = 0; i <= u.perut.top; i++) {
+        if (u.perut.arr[i] != 0) {
+            kosong = FALSE;
+            break;
+        }
+    }
+
+    if (kosong) {
+        printf("  Isi perut kosong.\n");
+        return;
+    }
+
+    // Cetak isi stack seperti biasa
+    for (int i = u.perut.top; i >= 0; i--) {
+        printf("  %d\n", u.perut.arr[i]);
+    }
+}
+
+
+
+

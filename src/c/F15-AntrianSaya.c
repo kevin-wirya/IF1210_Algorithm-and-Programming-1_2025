@@ -26,12 +26,17 @@ User* idDoktertoUser(ListDin list_user, int id){
     return NULL;
 }
 
-void antrianPasien(Denah peta, User current_user, ListDin list_user){
+void antrianPasien(Denah peta, ListDin list_user, User** current_user) {
+    if (current_user == NULL) {
+        printf("Anda belum login, %s!\n", (*current_user)->username);
+        return;
+    }
+
     int row = -1;
     int col = -1;
-    int antrian = cariUserDiAntrianRuangan(peta, current_user.id, &row, &col);
+    int antrian = cariUserDiAntrianRuangan(peta, (*current_user)->id, &row, &col);
     if (antrian == -1){
-        int antrian_ruangan = cariUserDiDalamRuangan(peta, current_user.id, &row, &col);
+        int antrian_ruangan = cariUserDiDalamRuangan(peta, (*current_user)->id, &row, &col);
         if (antrian_ruangan != -1){
             printf("Anda sedang dalam ruangan dokter!\n");
         }

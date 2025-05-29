@@ -41,15 +41,15 @@ void saveDataToCSV(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* li
     }
 
     fprintf(userFile, "id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tekanan_darah_diastolik;"
-                      "detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;kadar_kolesterol_ldl;"
+                      "detak_jantung;saturasi_oksigen;kadar_gula_darah;berat_badan;tinggi_badan;kadar_kolesterol;"
                       "trombosit\n");
 
     for (int i = 0; i < users->nEff; i++) {
         User u = users->buffer[i];
-        fprintf(userFile, "%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d;%d\n",
+        fprintf(userFile, "%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d\n",
             u.id, u.username, u.password, u.role, u.riwayat_penyakit, u.suhu_tubuh, u.tekanan_darah_sistolik,
             u.tekanan_darah_diastolik, u.detak_jantung, u.saturasi_oksigen, u.kadar_gula_darah,
-            u.berat_badan, u.tinggi_badan, u.kadar_kolesterol, u.kadar_kolesterol_ldl, u.trombosit);
+            u.berat_badan, u.tinggi_badan, u.kadar_kolesterol, u.trombosit);
     }
     fclose(userFile);
 
@@ -121,7 +121,7 @@ void saveDataToCSV(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* li
         fprintf(obatPenyakitFile, "%d;%d;%d\n", op.obat_id, op.penyakit_id, op.urutan_minum);
     }
 
-    fclose(penyakitFile);
+    fclose(obatPenyakitFile);
 
     // End process
     printf("Berhasil menyimpan data di folder %s!\n", path);

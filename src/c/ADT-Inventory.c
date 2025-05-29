@@ -1,15 +1,16 @@
 #include "common.h"
 
+// Mmebentukn Inventory kosong dengan kapasitas 100
 void createInventory(Inventory *inv){
     inv->arr = (Queue*) malloc(100 * sizeof(Queue));
     for (int i = 0; i < 100; i++)
     {
-        initqueue(&inv->arr[0]);
+        initqueue(&inv->arr[i]);  // gunakan indeks i
     }
-    
     inv->actualCapacity = 100;
 }
 
+// Memperluas Inventory
 void expandInventory(Inventory *inv, int idPasien){
     Queue *fake = (Queue*) realloc(inv->arr, (idPasien*2)* sizeof(Queue));
     if (!fake)
@@ -20,6 +21,7 @@ void expandInventory(Inventory *inv, int idPasien){
     inv->actualCapacity = idPasien*2;
 }
 
+// Menghitung banyak elemen pada Inventory
 int inventoryLength(Inventory *inv){
     int counter = 0;
     Node *cur = inv->arr->head;
@@ -31,20 +33,8 @@ int inventoryLength(Inventory *inv){
     return counter;
 }
 
-void printInventory(Inventory *inv, int idPasien, ListStatObat* list_obat){
-    Node *cur = inv->arr->head;
-    int counter = 1;
-    while (cur !=NULL)
-    {
-        printf("%d. %s\n",counter,list_obat->buffer[cur->value].nama_obat);
-        counter++;
-        cur = cur->next;
-    }
-
-
-}
-
-void removeFromInventory(Inventory *inv, int index){ // index mulai dari 0
+// Hilangkan suatu elemen dari Inventory
+void removeFromInventory(Inventory *inv, int index){
     int counter = 0;
     Node *cur = inv->arr->head;
     while (cur != NULL)
@@ -55,12 +45,38 @@ void removeFromInventory(Inventory *inv, int index){ // index mulai dari 0
             {
                 break;
             }
-            DeleteNode(cur,cur->next);
+            deleteNode(cur,cur->next);
             counter++;
             break;
         }
         
         counter++;
     }
-    printf("Index tersebut tidak ada\n"); //failure sign
+    printf("Index tersebut tidak ada\n");
+}
+
+// Melakukan print untuk isi inventory pasien
+void printInventory(User u) {
+    printf("Inventory pasien ID %d:\n", u.id);
+
+    if (u.inventory.arr == NULL || u.inventory.actualCapacity == 0) {
+        printf("  Inventory kosong.\n");
+        return;
+    }
+
+    for (int i = 0; i < u.inventory.actualCapacity; i++) {
+        printf("  Obat ke-%d: ", i + 1);
+
+        Queue q = u.inventory.arr[i];
+        if (q.head == NULL) {
+            printf("Kosong\n");
+        } else {
+            Node* curr = q.head;
+            while (curr != NULL) {
+                printf("%d ", curr->value);
+                curr = curr->next;
+            }
+            printf("\n");
+        }
+    }
 }

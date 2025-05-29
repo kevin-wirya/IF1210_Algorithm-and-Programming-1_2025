@@ -1,0 +1,12 @@
+{
+    "files.associations": {
+        "inventory-pasien.h": "c",
+        "matrix.h": "c",
+        "user.h": "c",
+        "help.h": "c",
+        "penyakit.h": "c",
+        "logout.h": "c",
+        "obat.h": "c",
+        "common.h": "c"
+    }
+}
