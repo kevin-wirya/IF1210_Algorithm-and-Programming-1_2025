@@ -63,11 +63,12 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
 }
 
 
-void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter, User* currentuser){
+void assignDokter(Denah* peta, ListDin* users, User* currentuser){
     char username[50];
     char ruangan[50];
-    int indexMap;
+    char ruangan2[50];
     int row = 0, col = 0;
+    int assigned = -1;
         if (currentuser == NULL)
     {
         printf("Login terlebih dahulu!\n");
@@ -104,12 +105,22 @@ void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter, User* current
         scanf("%s", ruangan);
         ToInteger(&row,&col,ruangan);
     }
-    char *key =username, *val = ruangan;
-    indexMap = getMapIndex( alokasiDokter, &key);
-
-    if (indexMap != -1)
+    for (int i = 0; i<peta->rows; ++i){ //Menunjukkan daftar dokter yang tersedia, termasuk yang dalam ruangannya udah penuh
+        for (int j = 0; j<peta->cols; ++j){
+            if (peta->status_ruangan[i][j] == idDokter){
+                assigned = 1;
+                toCharacter(i,j,ruangan2);
+                break;
+            }
+        }
+        if (assigned == 1)
+        {
+            break;
+        }
+    }
+    if (assigned != -1)
     {
-        printf("Dokter %s sudah diassign ke ruangan %s\n",username,alokasiDokter->value[indexMap].c);
+        printf("Dokter %s sudah diassign ke ruangan %s\n",username,ruangan2);
     }
     
     if (peta->status_ruangan[row-1][col-1] != 0)
@@ -118,13 +129,12 @@ void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter, User* current
         printf("Dokter %s sudah menempati ruangan %s\n",(*users).buffer[id].username,ruangan);
         printf("Silahkan cari ruangan lain untuk dokter %s\n", username);
         printf("Silahkan mulai ulang proses ASSIGN_DOKTER\n");
-        assignDokter(peta,users, alokasiDokter, currentuser);
+        assignDokter(peta,users, currentuser);
         return;
     }
-    if(indexMap == -1){
+    if(assigned == -1){
         peta->status_ruangan[row-1][col-1] = idDokter;
         printf("Dokter %s berhasil diassign ke ruangan %s\n",username,ruangan);
-        insertMap(alokasiDokter,&key,&val);
         return;
     }
 }

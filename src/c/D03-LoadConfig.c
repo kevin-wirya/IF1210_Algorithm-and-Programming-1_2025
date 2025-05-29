@@ -128,7 +128,7 @@ void loadConfig(const char* filename, Denah* denah, ListDin* users) {
                 for (int k = 0; k < u->inventory.actualCapacity; k++) {
                     clearQueue(&u->inventory.arr[k]);
                 }
-                free(u->inventory.arr);
+                free(u->inventory.arr); 
                 u->inventory.arr = NULL;
                 u->inventory.actualCapacity = 0;
             }
