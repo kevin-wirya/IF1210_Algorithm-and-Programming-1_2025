@@ -1,6 +1,6 @@
 #include "../header/common.h"
 
-void minumObat(User *cur_user, ListStatObat lso){
+void minumObat(User *cur_user, ListStatObat list_obat){
 	while (cur_user->inventory.actualCapacity > 0) {
 		printf("========== DAFTAR OBAT ==========\n");
 		printInventory(*cur_user);
@@ -29,8 +29,8 @@ void minumObat(User *cur_user, ListStatObat lso){
 		// Mencari nama obat untuk diprint
 		push(&cur_user->perut, cur_id);
 		for(int i = 0; i < lso.nEff; i++){
-			if(lso.buffer[i].obat_id == cur_id){
-				printf("GULPPP... %s berhasil diminum!!", lso.buffer[i].nama_obat);
+			if(list_obat.buffer[i].obat_id == cur_id){
+				printf("GULPPP... %s berhasil diminum!!", list_obat.buffer[i].nama_obat);
 			}
 		}
 	} 
