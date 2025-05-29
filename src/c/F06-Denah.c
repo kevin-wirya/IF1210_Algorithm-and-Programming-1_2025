@@ -365,7 +365,7 @@ void ubahDenah(Denah *peta, User* currentuser){
             y = col*2;
             peta->maxcol = y;
         }
-        resizePeta(peta,x,y,peta->maxIDpasien);
+        resizePeta(peta,x,y,peta->capacitystatuspasien);
     }
     peta->rows = row;
     peta->cols = col;
