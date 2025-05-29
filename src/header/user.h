@@ -58,6 +58,9 @@ void loadUsers(const char* filename, ListDin* users, int* userCount, int* capaci
 /* Mencari User berdasarkan ID */
 User* findUserById(ListDin* users, int id);
 
+/* Mencari nama User melalui ID */
+char* findNameById(ListDin *users, int id);
+
 /* Melakukan print pada isi obat yang telah dikonsumsi pasien */ 
 void printPerutPasien(User u);
 

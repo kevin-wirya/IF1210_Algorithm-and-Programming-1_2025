@@ -11,6 +11,7 @@ void applyColor(const char *tag) {
     else if (strcmp(tag, "<blue>") == 0) printf("\x1b[34m");
     else if (strcmp(tag, "<white>") == 0) printf("\x1b[97m");
     else if (strcmp(tag, "<reset>") == 0) printf("\x1b[0m");
+    else if (strcmp(tag, "<green>") == 0) printf("\e[0;32m");
 }
 
 void printASCIIArt(const char *filename) {

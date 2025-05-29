@@ -117,6 +117,16 @@ User *findUserById(ListDin* users, int id) {
     return NULL; 
 }
 
+/* Mencari nama berdasarkan ID */
+char* findNameById(ListDin *users, int id) {
+    for (int i = 0; i < users->nEff; i++) {
+        if (users->buffer[i].id == id) {
+            return users->buffer[i].username;
+        }
+    }
+    return NULL;
+}
+
 void printPerutPasien(User u) {
     printf("Isi perut pasien ID %d (dari atas):\n", u.id);
 

@@ -3,14 +3,10 @@
 
 #include "common.h"
 
-boolean validasi(float input, float batas_bawah, float batas_atas);
-
+/* Memasukkan data checkup dari User */
 void daftarDataCheckup(ListDin *User, int id);
 
-boolean isRuanganPenuh(Denah peta, int row, int col);
-
-// void printRuanganKosong(Denah peta, ListDin *users, int *count, int *arr_id_dokter);
-
+/* Melakukan validasi dan alokasi User setelah mengisikan data */
 void checkup(Denah peta, ListDin *users, User *current_user);
 
 #endif
