@@ -96,6 +96,9 @@ int main(int argc, char *argv[]){
         } else if (strcmp(actions, "ANTRIAN") == 0){
             // F15 - Antrian Saya! [Pasien]
             antrianPasien(denah_rumah_sakit, list_users, &current_user);
+        } else if (strcmp(actions, "MINUM_OBAT") == 0){
+            // F16 - Minum Obat [Pasien]
+            minumObat(&list_users, &list_obat);
         } else if (strcmp(actions, "EXIT") == 0) {
             // F16 - Exit [All]
             exitProgram(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
