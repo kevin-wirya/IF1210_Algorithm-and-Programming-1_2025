@@ -29,7 +29,7 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
     }
     if (banyakPasienDiRuangan(*peta,row-1,col-1) == 0)
     {
-        printf("Ruangan kosong, Tidak ada pasien untuk diobati\n");
+        printf("Ruangan kosong. Tidak ada pasien untuk diobati\n");
         return;
     }
     int idPenyakit;
@@ -51,7 +51,7 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
     }
     if (peta->status_pasien[idUsertemp-1] == 0 && strcmp("",users->buffer[idUser].riwayat_penyakit) == 0)
     {
-        printf("Pasien tidak memiliki penyakit dan belum di diagnosis\n");
+        printf("Pasien tidak memiliki penyakit dan belum didiagnosis\n");
         return;
     }
     if (peta->status_pasien[idUsertemp-1] == 2)
