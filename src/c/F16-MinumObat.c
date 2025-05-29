@@ -5,16 +5,19 @@ void minumObat(User *cur_user, ListStatObat lso){
 		printf("========== DAFTAR OBAT ==========\n");
 		printInventory(*cur_user);
 
+		// Mengambil input nomor obat untuk diminum
 		int choice;
 		printf("\n\n>>> Pilih obat untuk diminum: ");
 		scanf("%d", &choice);
 
+		// Looping jika input nomor obat salah
 		while (choice > cur_user->inventory.actualCapacity || choice <= 0){
 			printf("\n\nPilihan nomor tidak tersedia!\n\n");
 			printf("Pilih obat untuk diminum: ");
 			scanf("%d", &choice);
 		}	
 
+		// Mencari dan mengambil id obat dari inventory
 		for (int i = 0; i < choice - 1; i++) {
 			Node temp = *cur_user->inventory.arr->head;
 			dequeue(cur_user->inventory.arr);
@@ -23,6 +26,7 @@ void minumObat(User *cur_user, ListStatObat lso){
 		int cur_id = cur_user->inventory.arr->head->value;
 		dequeue(cur_user->inventory.arr);
 
+		// Mencari nama obat untuk diprint
 		push(&cur_user->perut, cur_id);
 		for(int i = 0; i < lso.nEff; i++){
 			if(lso.buffer[i].obat_id == cur_id){
@@ -30,7 +34,8 @@ void minumObat(User *cur_user, ListStatObat lso){
 			}
 		}
 	} 
-	
+
+	// Jika tidak ada obat yang perlu diminum lagi
 	printf("========== DAFTAR OBAT ==========\n");
 	printf("- Tidak ada -");
 }
