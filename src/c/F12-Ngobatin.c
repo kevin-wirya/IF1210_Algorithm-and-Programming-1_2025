@@ -49,7 +49,7 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
     {
         resizePeta(peta,peta->maxrow,peta->maxcol,peta->capacitystatuspasien*2);
     }
-    if (peta->status_pasien[idUsertemp-1] == 0)
+    if (peta->status_pasien[idUsertemp-1] == 0 && strcmp("",users->buffer[idUser].riwayat_penyakit) == 0)
     {
         printf("Pasien tidak memiliki penyakit dan belum di diagnosis\n");
         return;
@@ -69,7 +69,7 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
         if (strcmp(list_penyakit.buffer[i].nama_penyakit, users->buffer[idUser].riwayat_penyakit ) == 0)
         {
             idPenyakit = i;
-            printf("Pasien memiliki penyakit %s",list_penyakit.buffer[i].nama_penyakit);
+            printf("Pasien memiliki penyakit %s\n",list_penyakit.buffer[i].nama_penyakit);
             printf("Obat yang harus diberikan:\n");
             break;
         }
