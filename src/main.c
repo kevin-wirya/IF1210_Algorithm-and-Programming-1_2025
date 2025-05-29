@@ -152,6 +152,8 @@ int main(int argc, char *argv[]){
         else {
             printf("Command tidak tersedia. Coba lagi\n");
         }
+
+        printf("===================================================================================================================\n");
     }
     // Bebaskan memori untuk ListDin list_users
     free(list_users.buffer);
