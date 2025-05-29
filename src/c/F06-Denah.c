@@ -1,30 +1,35 @@
 #include "common.h"
 void createDenah(Denah *peta){
-    int x = 20, y = 20;
+    peta->capacitystatuspasien = 100;
+    peta->maxIDpasien =-1;
     peta->kapasitas_ruangan =3;
     peta->kapasitas_antrian = 5;
-    peta->rows =20;
+    peta->rows =20; // ukuran array sesuai dengan perintah oleh command program
     peta->cols =20;
-    peta->maxcol = 20;
+    peta->maxcol = 20; // total ukuran array sesuai dengan alokasi memori array pada saat ini
     peta->maxrow = 20;
 
-
-    peta->status_ruangan = (int**)malloc(x * sizeof(int*));
-    for (int i = 0; i < x; i++) {
-    peta->status_ruangan[i] = (int *)malloc(y * sizeof(int ));
+    peta->status_ruangan = (int**)malloc(peta->maxrow * sizeof(int*));
+    for (int i = 0; i < peta->maxrow; i++) {
+    peta->status_ruangan[i] = (int *)malloc(peta->maxcol * sizeof(int ));
+    peta->status_pasien = (int*)malloc(100 * sizeof(int));
+    for (int i = 0; i < 100; i++)
+    {
+        peta->status_pasien[i] = 0;
+    }
+    
     
     }
 
-    peta->antrian_ruangan = (Queue**)malloc(x * sizeof(Queue*));
-    for (int i = 0; i < x; i++) {
-        peta->antrian_ruangan[i] = (Queue *)malloc(y * sizeof(Queue ));
+    peta->antrian_ruangan = (Queue**)malloc(peta->maxrow * sizeof(Queue*));
+    for (int i = 0; i < peta->maxrow; i++) {
+        peta->antrian_ruangan[i] = (Queue *)malloc(peta->maxcol * sizeof(Queue ));
     }
 
-    peta->dalam_ruangan = (Queue**)malloc(x * sizeof(Queue*));
-    for (int i = 0; i < x; i++) {
-        peta->dalam_ruangan[i] = (Queue *)malloc(y * sizeof(Queue ));
+    peta->dalam_ruangan = (Queue**)malloc(peta->maxrow * sizeof(Queue*));
+    for (int i = 0; i < peta->maxrow; i++) {
+        peta->dalam_ruangan[i] = (Queue *)malloc(peta->maxcol * sizeof(Queue ));
     }
-
     for (int i = 0; i < peta->rows; i++)
     {
         for (int j = 0; j < peta->cols; j++)
@@ -34,8 +39,10 @@ void createDenah(Denah *peta){
             initqueue(&peta->dalam_ruangan[i][j]);
         }
     }
-
     createInventory(&peta->inv);
+    printf("jalan3\n");
+
+
 }
 
 void lihatDenah(Denah *peta){
@@ -358,7 +365,7 @@ void ubahDenah(Denah *peta, User* currentuser){
             y = col*2;
             peta->maxcol = y;
         }
-        resizePeta(peta,x,y,1);
+        resizePeta(peta,x,y,peta->maxIDpasien);
     }
     peta->rows = row;
     peta->cols = col;
@@ -514,7 +521,14 @@ void resizePeta(Denah *peta,int x, int y ,int z){
         }
         peta->dalam_ruangan[i] = new_row;
     }
-
+    peta->status_pasien = (int*)realloc(peta->status_pasien,z * sizeof(int));
+    peta->capacitystatuspasien = z;
+    for (int i = peta->maxIDpasien+1; i < peta->capacitystatuspasien; i++)
+    {
+        peta->status_pasien[i] = 0;
+    }
+    
+    
     for (int i = peta->rows; i < x; i++)
     {
         for (int j = peta->cols; j < y; j++)

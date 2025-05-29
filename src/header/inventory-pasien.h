@@ -3,6 +3,8 @@
 #include "common.h"
 #include "user.h"
 
+
+
 /* Mmebentuk inventory kosong dengan kapasitas 100 */
 void createInventory(Inventory *arr);
 

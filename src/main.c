@@ -24,26 +24,13 @@ int main(int argc, char *argv[]){
     Denah denah_rumah_sakit;
     createDenah(&denah_rumah_sakit);
 
-    // Pembuatan Map alokasi dokter ke dalam ruangan berdasarkan namanya
-    Map alokasi_dokter;
-    alokasi_dokter.keytype = STRING;
-    alokasi_dokter.valuetype = STRING;
-    createMap(&alokasi_dokter,denah_rumah_sakit.maxrow * denah_rumah_sakit.cols);
-
-    // Pembuatan Map Alokasi Pasien ke ruangan  berdasarkan namanya
-    Map alokasi_pasien;
-    alokasi_pasien.keytype = STRING;
-    alokasi_pasien.valuetype = STRING;
-    createMap(&alokasi_pasien,denah_rumah_sakit.maxrow * denah_rumah_sakit.cols);
 
     system("clear"); // Clear terminal
     printASCIIArt("file/rsnimon.txt");
-    
     // D03 - Load
     if (loadFolder(argc, argv, &denah_rumah_sakit, &list_users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){
         return 0;
     }
-
     char actions[MAX_ACTION_LENGTH];
     // Input command yang diberikan pengguna program
     while (1) {
@@ -72,6 +59,10 @@ int main(int argc, char *argv[]){
             printf("Masukkan Kode Ruangan yang ingin dilihat\n");
             scanf("%s", actions);
             lihatRuangan(&denah_rumah_sakit, actions, list_users);
+        }else if (strcmp(actions, "DIAGNOSIS") == 0) {
+            Diagnosis(&denah_rumah_sakit,&list_users,&list_penyakit,&current_user);
+        }else if (strcmp(actions, "NGOBATIN") == 0) {
+            Ngobatin(&denah_rumah_sakit,&list_users,list_obat_penyakit,list_penyakit,list_obat,&current_user);
         } else if (strcmp(actions, "LIHAT_USER") == 0) {
             // F07 - Lihat User, Lihat User (ID, Nama, Role, dan Penyakit) [Manajer]
             lihatUser(&list_users, current_user);

@@ -3,6 +3,11 @@
 // Mmebentukn Inventory kosong dengan kapasitas 100
 void createInventory(Inventory *inv){
     inv->arr = (Queue*) malloc(100 * sizeof(Queue));
+    if (inv->arr == NULL)
+    {
+        printf("FAILURE TO ALLOCATE INV\n");
+    }
+    
     for (int i = 0; i < 100; i++)
     {
         initqueue(&inv->arr[i]);  // gunakan indeks i
