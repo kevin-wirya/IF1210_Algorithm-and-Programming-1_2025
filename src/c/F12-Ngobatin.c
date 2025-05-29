@@ -49,12 +49,16 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
     {
         resizePeta(peta,peta->maxrow,peta->maxcol,peta->capacitystatuspasien*2);
     }
-    if (peta->status_pasien[idUsertemp-1] != 1)
+    if (peta->status_pasien[idUsertemp-1] == 0)
     {
         printf("Pasien tidak memiliki penyakit dan belum di diagnosis\n");
         return;
     }
-
+    if (peta->status_pasien[idUsertemp-1] == 2)
+    {
+        printf("Pasien sedang melalui proses pengobatan\n");
+        return;
+    }
     if (idUsertemp > peta->maxIDpasien)
     {
         peta->maxIDpasien = idUser; // untuk membantu proses realokasi memori, agar tidak menghapus data pasien yang sudah ada
@@ -86,5 +90,7 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
             counter++;
         }
     }
+
+    peta->status_pasien[idUsertemp-1] = 2; // status pasien menjadi sedang melalui pengobatan
 }
 
