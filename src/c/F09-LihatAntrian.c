@@ -1,7 +1,6 @@
 #include "common.h"
 
 void lihatSemuaAntrian(Denah *peta, ListDin *users, User* currentuser){
-
     if (currentuser == NULL)
     {
         printf("Login terlebih dahulu!\n");
@@ -13,7 +12,6 @@ void lihatSemuaAntrian(Denah *peta, ListDin *users, User* currentuser){
         printf("Aksi hanya bisa dilakukan oleh manager!\n");
         return;
     }
-
 
     int row = peta->rows, col = peta->cols;
     for (int i = 0; i < row; i++)

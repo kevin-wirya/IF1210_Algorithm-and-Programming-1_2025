@@ -92,7 +92,6 @@ int main(int argc, char *argv[]){
             cariDokter(&list_users, current_user);
         } else if (strcmp(actions, "LIHAT_SEMUA_ANTRIAN") == 0) {
             // F09/D02 - Lihat Antrian [Manajer]
-            lihatDenah(&denah_rumah_sakit);
             lihatSemuaAntrian(&denah_rumah_sakit,&list_users, current_user);
         } else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
             // F10 - Tambah Dokter, Assign Dokter [Manajer]
