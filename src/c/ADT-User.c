@@ -104,12 +104,44 @@ void printUsers(ListDin* users, int userCount) {
        }
 }
 
-char *findNameById(ListDin* users, int id){
-    for (int i = 0; i < users->nEff; i++)
-    {
-        if((*users).buffer[i].id == id){
-            return (*users).buffer[i].username;
+// char *findNameById(ListDin* users, int id){
+//     for (int i = 0; i < users->nEff; i++)
+//     {
+//         if((*users).buffer[i].id == id){
+//             return (*users).buffer[i].username;
+//         }
+//     }
+//     return ("NAME_NOT_FOUND\n");
+// }
+
+void printPerutPasien(User u) {
+    printf("Isi perut pasien ID %d (dari atas):\n", u.id);
+
+    if (isEmptyStack(&u.perut)) {
+        printf("  Isi perut kosong.\n");
+        return;
+    }
+
+    // Cek apakah semua isi stack adalah 0
+    boolean semuaKosong = TRUE;
+    for (int i = 0; i <= u.perut.top; i++) {
+        if (u.perut.arr[i] != 0) {
+            semuaKosong = FALSE;
+            break;
         }
     }
-    return ("NAME_NOT_FOUND\n");
+
+    if (semuaKosong) {
+        printf("  Isi perut kosong.\n");
+        return;
+    }
+
+    // Cetak isi stack seperti biasa
+    for (int i = u.perut.top; i >= 0; i--) {
+        printf("  %d\n", u.perut.arr[i]);
+    }
 }
+
+
+
+

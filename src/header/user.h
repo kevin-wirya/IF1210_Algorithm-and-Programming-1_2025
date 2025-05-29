@@ -2,12 +2,19 @@
 #define USER_H
 
 #include "common.h"
+#include "inventory-pasien.h"
 
 #define MAX_LINE_LENGTH 512
 #define MAX_USERNAME_LENGTH 50
 #define MAX_PASSWORD_LENGTH 50
 #define MAX_ROLE_LENGTH 20
 #define MAX_RIWAYAT_LENGTH 100
+
+typedef struct 
+{
+    Queue* arr;
+    int actualCapacity;
+}Inventory;
 
 // Definisi struktur User
 typedef struct {
@@ -50,6 +57,11 @@ void printUsers(ListDin* users, int userCount);
 /* Menyimpan data user ke file eksternal */
 void saveUsersToCSV(ListDin* users, const char* folderName);
 
-char *findNameById(ListDin* users, int id);
+// char *findNameById(ListDin* users, int id);
+
+void printPerutPasien(User u);
+
+int inventoryLength(Inventory *arr);
+
 
 #endif

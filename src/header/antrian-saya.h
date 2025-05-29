@@ -5,6 +5,6 @@
 
 User* idDoktertoUser(ListDin list_user, int id);
 
-void antrianPasien(Denah peta, User current_user, ListDin list_user);
+void antrianPasien(Denah peta, ListDin list_use, User** current_user);
 
 #endif

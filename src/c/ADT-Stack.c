@@ -28,7 +28,6 @@ int pop (Stack *stack){
         return -1;
     }
     int pop = stack->arr[stack->top];
-    printf("Mengeluarkan %d dari stack pada posisi ke %d\n", pop, stack->top);
     stack->top--;
     return pop;
 }

@@ -1,12 +1,7 @@
 #ifndef INVENTORY_PASIEN_H
 #define INVENTORY_PASIEN_H
 #include "common.h"
-
-typedef struct 
-{
-    Queue* arr;
-    int actualCapacity;
-}Inventory;
+#include "user.h"
 
 void createInventory(Inventory *arr);
 
@@ -14,6 +9,6 @@ void expandInventory(Inventory *arr, int idPasien);
 
 int inventoryLength(Inventory *arr);
 
-void printInventory(Inventory *arr, int idPasien, ListStatObat* list_obat);
+void printInventory(User u);
 
 #endif

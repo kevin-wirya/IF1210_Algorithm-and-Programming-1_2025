@@ -22,6 +22,8 @@ int banyakPasienDiRuangan(Denah peta, int rows, int cols);
 
 void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col);
 
+
+
 void lihatRuangan(Denah *peta, char* tofind, ListDin users);
 
 void ubahDenah(Denah *peta, User* currentuser);

@@ -12,7 +12,13 @@ int maxid(ListDin *users){
 }
 
 /* Registrasi pasien */
-void registerPasien(ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
+void registerPasien(ListDin* users, int* userCount, int* capacity, Set* usernameSet, User** current_user) {
+    if(current_user != NULL){
+        printf("Anda sedang login saat ini %s. Logout terlebih dahulu, donk!\n", (*current_user)->username);
+        return;
+    }
+
+
     char username[MAX_USERNAME_LENGTH];
     char password[MAX_PASSWORD_LENGTH];
 
