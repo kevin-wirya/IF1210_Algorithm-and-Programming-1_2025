@@ -119,6 +119,7 @@ int loadFolder(int argc,
     
     printf("Finding sponsors...\n");
 
-    printf("Selamat datang kembali di rumah sakit Nimons !\n");
+    printf("Selamat datang kembali di rumah sakit Nimons!\n");
+    printf("===================================================================================================================\n");
     return EXIT_SUCCESS;
 }

@@ -46,11 +46,17 @@ void saveDataToCSV(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* li
 
     for (int i = 0; i < users->nEff; i++) {
         User u = users->buffer[i];
-        fprintf(userFile, "%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d\n",
+        if(strcmp(u.role, "pasien") == 0) {
+            fprintf(userFile, "%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d\n",
             u.id, u.username, u.password, u.role, u.riwayat_penyakit, u.suhu_tubuh, u.tekanan_darah_sistolik,
             u.tekanan_darah_diastolik, u.detak_jantung, u.saturasi_oksigen, u.kadar_gula_darah,
             u.berat_badan, u.tinggi_badan, u.kadar_kolesterol, u.trombosit);
+        } else {
+            fprintf(userFile, "%d;%s;%s;%s;;;;;;;;;;;\n",
+            u.id, u.username, u.password, u.role);
+        }
     }
+
     fclose(userFile);
 
     // ==================================================== SAVE OBAT ============================================

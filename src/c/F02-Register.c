@@ -2,7 +2,7 @@
 
 
 /* Max ID dari ListDin yang sudah ada sebelumnya */
-int maxid(ListDin *users){
+static int maxid(ListDin *users){
     int lastmax = -1;
     for(int i = 0; i < users->nEff; i++){
         if(lastmax < users->buffer[i].id){

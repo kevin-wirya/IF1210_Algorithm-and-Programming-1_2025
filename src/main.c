@@ -83,19 +83,16 @@ int main(int argc, char *argv[]){
             cariDokter(&list_users, current_user);
         } else if (strcmp(actions, "LIHAT_SEMUA_ANTRIAN") == 0) {
             // F09/D02 - Lihat Antrian [Manajer]
-            lihatDenah(&denah_rumah_sakit);
             lihatSemuaAntrian(&denah_rumah_sakit,&list_users, current_user);
         } else if (strcmp(actions, "TAMBAH_DOKTER") == 0){
             // F10 - Tambah Dokter, Assign Dokter [Manajer]
             tambahDokter(&list_users, &user_count, &capacity, &username_set, current_user);
         } else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
             // F10 - Tambah Dokter, Assign Dokter [Manajer]
-            assignDokter(&denah_rumah_sakit, &list_users, current_user);
-        // Masih ada bug
-        // } else if (strcmp(actions, "DAFTAR_CHECKUP") == 0){
-        //     if (current_user!=NULL){
-        //         checkup(denah_rumah_sakit, &list_users, current_user);
-        //     }
+            assignDokter(&denah_rumah_sakit, &list_users, &alokasi_dokter, current_user);
+        } else if (strcmp(actions, "DAFTAR_CHECKUP") == 0){
+            // F14 - Daftar Checkup [Pasien]
+            checkup(denah_rumah_sakit, &list_users, current_user);
         } else if (strcmp(actions, "ANTRIAN") == 0){
             // F15 - Antrian Saya! [Pasien]
             antrianPasien(denah_rumah_sakit, list_users, &current_user);
@@ -145,6 +142,8 @@ int main(int argc, char *argv[]){
         else {
             printf("Command tidak tersedia. Coba lagi\n");
         }
+
+        printf("===================================================================================================================\n");
     }
     // Bebaskan memori untuk ListDin list_users
     free(list_users.buffer);

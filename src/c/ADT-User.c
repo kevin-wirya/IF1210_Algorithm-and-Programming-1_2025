@@ -79,23 +79,32 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
 void printUsers(ListDin* users, int userCount) {
     for (int i = 1; i < userCount; i++) {
         User user = users->buffer[i];
-        printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d\n",
-        user.id,
-        user.username,
-        user.password,
-        user.role,
-        user.riwayat_penyakit,
-        user.suhu_tubuh,
-        user.tekanan_darah_sistolik,
-        user.tekanan_darah_diastolik,
-        user.detak_jantung,
-        user.saturasi_oksigen,
-        user.kadar_gula_darah,
-        user.berat_badan,
-        user.tinggi_badan,
-        user.kadar_kolesterol,
-        user.trombosit);
-       }
+        if(strcmp(user.role, "pasien") == 0) {
+            // Print data pasien
+            printf("%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d\n",
+            user.id,
+            user.username,
+            user.password,
+            user.role,
+            user.riwayat_penyakit,
+            user.suhu_tubuh,
+            user.tekanan_darah_sistolik,
+            user.tekanan_darah_diastolik,
+            user.detak_jantung,
+            user.saturasi_oksigen,
+            user.kadar_gula_darah,
+            user.berat_badan,
+            user.tinggi_badan,
+            user.kadar_kolesterol,
+            user.trombosit);
+        } else {
+            printf("%d;%s;%s;%s;;;;;;;;;;;\n",
+            user.id,
+            user.username,
+            user.password,
+            user.role);
+        }
+    }
 }
 
 /* Mencari lokasi User berdasarkan ID pada ListDIn.buffer */
@@ -106,6 +115,16 @@ User *findUserById(ListDin* users, int id) {
         }
     }
     return NULL; 
+}
+
+/* Mencari nama berdasarkan ID */
+char* findNameById(ListDin *users, int id) {
+    for (int i = 0; i < users->nEff; i++) {
+        if (users->buffer[i].id == id) {
+            return users->buffer[i].username;
+        }
+    }
+    return NULL;
 }
 
 void printPerutPasien(User u) {

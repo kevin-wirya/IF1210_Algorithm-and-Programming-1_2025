@@ -221,6 +221,7 @@ void lihatDenah(Denah *peta){
         }
     }
     
+    printf("\n");
 }
 
 void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col){
@@ -271,7 +272,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users) {
 
     int idDokter = peta->status_ruangan[row - 1][col - 1];
 
-    printf("--- Detail Ruangan %s ---\n", tofind);
+    printf("===================== %s ====================\n", tofind);
     printf("Kapasitas   : %d\n", peta->kapasitas_ruangan);
 
     // Tampilkan dokter
@@ -298,7 +299,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users) {
         cur = cur->next;
     }
     if (counter == 1) {
-        printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
+        printf("   Tidak ada pasien di dalam ruangan saat ini.\n");
     }
 
     // Tampilkan pasien di antrian
@@ -313,7 +314,7 @@ void lihatRuangan(Denah *peta, char* tofind, ListDin users) {
         cur = cur->next;
     }
     if (counter == 1) {
-        printf("-\n");
+        printf("   Tidak ada pasien di antrian saat ini.\n");
     }
 
     printf("\n");
