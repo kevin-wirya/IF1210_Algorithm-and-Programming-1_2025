@@ -1,5 +1,16 @@
 #include "common.h"
 
+/* Max ID dari ListDin yang sudah ada sebelumnya */
+static int maxid(ListDin *users){
+    int lastmax = -1;
+    for(int i = 0; i < users->nEff; i++){
+        if(lastmax < users->buffer[i].id){
+            lastmax = users->buffer[i].id;
+        }
+    }
+    return lastmax;
+}
+
 void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSet,User* currentuser){
     char username[MAX_USERNAME_LENGTH];
     char password[MAX_PASSWORD_LENGTH];
@@ -39,7 +50,7 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
 
     // Tambahkan informasi dari user baru ke buffer
     User newUser;
-    newUser.id = *userCount;
+    newUser.id = maxid(users) + 1;
     strcpy(newUser.username, username);
     strcpy(newUser.password, password);
     strcpy(newUser.role, "dokter");
@@ -59,9 +70,7 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
     users->buffer[*userCount] = newUser;
     (*userCount)++;
     users->nEff = *userCount;
-
 }
-
 
 void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter, User* currentuser){
     char username[50];
