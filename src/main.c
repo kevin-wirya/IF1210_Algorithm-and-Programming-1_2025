@@ -99,6 +99,9 @@ int main(int argc, char *argv[]){
         } else if (strcmp(actions, "MINUM_OBAT") == 0){
             // F16 - Minum Obat [Pasien]
             minumObat(&list_users, &list_obat);
+        } else if (strcmp(actions, "PENAWAR") == 0){
+            // F17 - Minum Penawar [Pasien]
+            minumPenawar(&list_users, &list_obat);
         } else if (strcmp(actions, "EXIT") == 0) {
             // F16 - Exit [All]
             exitProgram(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
