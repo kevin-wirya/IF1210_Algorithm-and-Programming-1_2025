@@ -117,15 +117,15 @@ void printPerutPasien(User u) {
     }
 
     // Cek apakah semua isi stack adalah 0
-    boolean semuaKosong = TRUE;
+    boolean kosong = TRUE;
     for (int i = 0; i <= u.perut.top; i++) {
         if (u.perut.arr[i] != 0) {
-            semuaKosong = FALSE;
+            kosong = FALSE;
             break;
         }
     }
 
-    if (semuaKosong) {
+    if (kosong) {
         printf("  Isi perut kosong.\n");
         return;
     }

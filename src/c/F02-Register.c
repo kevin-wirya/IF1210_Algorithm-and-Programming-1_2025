@@ -1,5 +1,7 @@
 #include "common.h"
 
+
+/* Max ID dari ListDin yang sudah ada sebelumnya */
 int maxid(ListDin *users){
     int lastmax = -1;
     for(int i = 0; i < users->nEff; i++){
@@ -7,17 +9,15 @@ int maxid(ListDin *users){
             lastmax = users->buffer[i].id;
         }
     }
-    printf("%d", lastmax);
     return lastmax;
 }
 
 /* Registrasi pasien */
 void registerPasien(ListDin* users, int* userCount, int* capacity, Set* usernameSet, User** current_user) {
-    if(current_user != NULL){
+    if(*current_user != NULL){
         printf("Anda sedang login saat ini %s. Logout terlebih dahulu, donk!\n", (*current_user)->username);
         return;
     }
-
 
     char username[MAX_USERNAME_LENGTH];
     char password[MAX_PASSWORD_LENGTH];
@@ -36,8 +36,7 @@ void registerPasien(ListDin* users, int* userCount, int* capacity, Set* username
 
     // Cek dan expand kapasitas jika perlu
     if (*userCount >= *capacity) {
-        *capacity *= 2; // Capacity diperbesar 2 kali lipat
-        users->buffer = realloc(users->buffer, (*capacity) * sizeof(User));
+        expandListDin(users);
     }
 
     // Tambahkan username ke dalam Set
@@ -62,6 +61,12 @@ void registerPasien(ListDin* users, int* userCount, int* capacity, Set* username
     newUser.tinggi_badan = 0;
     newUser.kadar_kolesterol = 0;
     newUser.trombosit = 0;
+
+    // Inisialisasi inventory kosong
+    createInventory(&newUser.inventory);
+
+    // Inisialisasi stack perut kosong
+    initstack(&newUser.perut);
 
     users->buffer[*userCount] = newUser;
     (*userCount)++;

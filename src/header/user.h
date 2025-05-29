@@ -2,7 +2,6 @@
 #define USER_H
 
 #include "common.h"
-#include "inventory-pasien.h"
 
 #define MAX_LINE_LENGTH 512
 #define MAX_USERNAME_LENGTH 50
@@ -11,11 +10,10 @@
 #define MAX_RIWAYAT_LENGTH 100
 
 // Tipe data bentukan Inventory
-typedef struct 
-{
+typedef struct {
     Queue* arr;
     int actualCapacity;
-}Inventory;
+} Inventory;
 
 // Tipe data bentukan User
 typedef struct {

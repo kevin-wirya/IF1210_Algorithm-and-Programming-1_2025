@@ -5,9 +5,8 @@ void createInventory(Inventory *inv){
     inv->arr = (Queue*) malloc(100 * sizeof(Queue));
     for (int i = 0; i < 100; i++)
     {
-        initqueue(&inv->arr[0]);
+        initqueue(&inv->arr[i]);  // gunakan indeks i
     }
-    
     inv->actualCapacity = 100;
 }
 
