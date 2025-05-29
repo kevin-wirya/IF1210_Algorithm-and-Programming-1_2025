@@ -10,16 +10,13 @@
 
 #include "common.h"
 
-// // Definisi node
+// Definisi Node
 
 
 typedef struct Node{
     int value;
     struct Node *next;
 } Node;
-
-//Pe adu mekanik
-
 
 //KONSTRUKTOR ************************
 
@@ -63,7 +60,7 @@ boolean isTail(Node *toBeChecked);
 //I.S. node toBeDeleted dirujuk oleh nodeBefore.next
 //F.S. nodeBefore.next merujuk pada toBeDeleted.next (skip node toBeDeleted)
 //     node toBeDeleted didekonstruksi
-void DeleteNode (Node *nodeBefore, Node *toBeDeleted);
+void deleteNode (Node *nodeBefore, Node *toBeDeleted);
 
 
 //BACA/TULIS ************************

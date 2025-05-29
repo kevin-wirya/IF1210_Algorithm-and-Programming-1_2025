@@ -25,27 +25,24 @@
 #include "penyakit.h"
 
 /* Fitur */
-#include "denah.h" // F06
+#include "denah.h" 
 #include "load-config.h"
-#include "load.h" //D03
-#include "login.h" // F01
-#include "register.h" // F02
-#include "logout.h" // F03
-#include "lupa-password.h" // F04
-#include "help.h" // F05
-#include "tambah-dokter.h" // F10
+#include "load.h" 
+#include "login.h" 
+#include "register.h" 
+#include "logout.h" 
+#include "lupa-password.h" 
+#include "help.h" 
+#include "tambah-dokter.h" 
 #include "exit.h"
-#include "save.h" //D04
-#include "lihat-antrian.h" // F09/D02
-#include "diagnosis.h"     // F11
-#include "ngobatin.h"      // F12
+#include "save.h" 
+#include "lihat-antrian.h" 
+#include "diagnosis.h"    
+#include "ngobatin.h"     
 #include "daftar-checkup.h"
 #include "antrian-saya.h"
-#include "lihatuser.h" // F07
+#include "lihat-user.h"
 #include "cari-user.h"
 #include "ascii-art.h"
-
-
-
 
 #endif

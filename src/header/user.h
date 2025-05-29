@@ -10,13 +10,14 @@
 #define MAX_ROLE_LENGTH 20
 #define MAX_RIWAYAT_LENGTH 100
 
+// Tipe data bentukan Inventory
 typedef struct 
 {
     Queue* arr;
     int actualCapacity;
 }Inventory;
 
-// Definisi struktur User
+// Tipe data bentukan User
 typedef struct {
     int id;
     char username[MAX_USERNAME_LENGTH];
@@ -44,24 +45,25 @@ typedef struct {
     int capacity;  // Kapasitas dari ListDin
 } ListDin;
 
+/* Membentuk ListDin kosong */ 
 void createListDin(ListDin* l, int initialCapacity);
+
+/* Memperluas kapasitas ListDin */ 
 void expandListDin(ListDin* l);
+
+/* Membebaskan memori untuk ListDin */
 void deallocateListDin(ListDin* l);
 
-/* Memuat data pengguna dari file dan mengalokasikannya*/
+/* Memuat data pengguna dari file dan mengalokasikannya */
 void loadUsers(const char* filename, ListDin* users, int* userCount, int* capacity, Set* usernameSet);
 
-/* Melakukan print terhadap List Dinamik saat ini sesuai banyak user*/
-void printUsers(ListDin* users, int userCount);
+/* Mencari User berdasarkan ID */
+User* findUserById(ListDin* users, int id);
 
-/* Menyimpan data user ke file eksternal */
-void saveUsersToCSV(ListDin* users, const char* folderName);
-
-// char *findNameById(ListDin* users, int id);
-
+/* Melakukan print pada isi obat yang telah dikonsumsi pasien */ 
 void printPerutPasien(User u);
 
-int inventoryLength(Inventory *arr);
-
+/* Melakukan print terhadap List Dinamik saat ini sesuai banyak user */
+void printUsers(ListDin* users, int userCount);
 
 #endif

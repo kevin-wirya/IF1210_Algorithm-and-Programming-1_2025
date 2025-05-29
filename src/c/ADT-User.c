@@ -27,13 +27,11 @@ void deallocateListDin(ListDin* l) {
 
 /* Memuat data pengguna dari file dan mengalokasikannya*/
 void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, Set* usernameSet) {
-
     FILE* fuser = fopen(path, "r");
-
 
     // Pesan kesalahan yang ditampilkan jika file tidak ada
     if (!fuser) {
-        exit(EXIT_FAILURE);
+        printf("File %s tidak ditemukan.\n", path);
     }
 
     *userCount = 0;
@@ -45,14 +43,12 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
     while (fgets(line, sizeof(line), fuser)) {
          // Cek dan expand kapasitas jika perlu
         if (*userCount >= *capacity) {
-            *capacity *= 2; // Capacity diperbesar 2 kali lipat
-            users->buffer = realloc(users->buffer, sizeof(User) * (*capacity));
+            expandListDin(users);
         }
 
         char fields[20][MAX_FIELD_LENGTH];
         parseline(line, fields, 20);
         
-
         User user;
         user.id = atoi(fields[0]);
         strcpy(user.username, fields[1]);
@@ -72,10 +68,8 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
 
         users->buffer[*userCount] = user;
         addToSet(usernameSet, user.username);
-        (*userCount)++;
-        
+        (*userCount)++; 
     }
-
 
     fclose(fuser);
     users->nEff = *userCount;
@@ -104,15 +98,15 @@ void printUsers(ListDin* users, int userCount) {
        }
 }
 
-// char *findNameById(ListDin* users, int id){
-//     for (int i = 0; i < users->nEff; i++)
-//     {
-//         if((*users).buffer[i].id == id){
-//             return (*users).buffer[i].username;
-//         }
-//     }
-//     return ("NAME_NOT_FOUND\n");
-// }
+/* Mencari lokasi User berdasarkan ID pada ListDIn.buffer */
+User *findUserById(ListDin* users, int id) {
+    for (int i = 0; i < users->nEff; i++) {
+        if (users->buffer[i].id == id) {
+            return &users->buffer[i]; 
+        }
+    }
+    return NULL; 
+}
 
 void printPerutPasien(User u) {
     printf("Isi perut pasien ID %d (dari atas):\n", u.id);

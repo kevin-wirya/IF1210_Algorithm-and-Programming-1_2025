@@ -33,15 +33,7 @@ int extractNumbers(char* line, int* output_array, int max_output) {
     return count;
 }
 
-User *findUserById(ListDin* users, int id) {
-    for (int i = 0; i < users->nEff; i++) {
-        if (users->buffer[i].id == id) {
-            return &users->buffer[i]; 
-        }
-    }
-    return NULL; 
-}
-
+// Melakukan load khusus untuk config
 void loadConfig(const char* filename, Denah* denah, ListDin* users) {
     FILE* file = fopen(filename, "r");
     if (!file) {
