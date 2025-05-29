@@ -34,25 +34,27 @@ void lihatSemuaAntrian(Denah *peta, ListDin *users, User* currentuser){
     
 }
 
-void toCharacter(int row, int col, char *ruang ){
-    int rem = row % 26;
-    row -= rem;
-    char huruf = ('A' + rem);
-    while (row >0)
-    {
-        int amount = row /26;
-        if (amount > 26)
-        {
-            amount = 26;
-        }
-        huruf = 'A'+amount-1;
-        strncat(ruang,&huruf,1);
-        row -= amount * 26;
+void toCharacter(int row, int col, char *ruang) {
+    ruang[0] = '\0';  // Reset string ruang agar tidak terjadi concat dari pemanggilan sebelumnya
+
+    // Konversi row ke huruf: A, B, ..., Z, AA, AB, ...
+    char huruf[10];
+    int tempRow = row;
+    int i = 0;
+
+    while (tempRow >= 0) {
+        huruf[i++] = 'A' + (tempRow % 26);
+        tempRow = tempRow / 26 - 1;
     }
-    huruf = ('A' + rem);
-    strncat(ruang, &huruf, 1 );
-    char huruf2[14];
-    sprintf(huruf2,"%d",col+1);
-    int len = strlen(huruf2);
-    strncat(ruang, huruf2, len );
+
+    // Balik string huruf karena kita simpan dari belakang
+    for (int j = i - 1; j >= 0; j--) {
+        strncat(ruang, &huruf[j], 1);
+    }
+
+    // Tambahkan angka dari kolom
+    char angka[12];
+    sprintf(angka, "%d", col + 1);
+    strcat(ruang, angka);
 }
+
