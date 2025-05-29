@@ -53,6 +53,11 @@ void Diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, Use
         printf("Pasien sudah terdiagnosis, silahkan obati pasien terlebih dahulu sebelum melanjutkan ke pasien berikutnya\n");
         return;
     }
+    if (peta->status_pasien[idUsertemp-1] == 2)
+    {
+        printf("Pasien sedang melakukan pengobatan, pasien harus sudah sembuh dari penyakit sebelumnya\n");
+        return;
+    }
     if (idUsertemp > peta->maxIDpasien)
     {
         peta->maxIDpasien = idUser; // untuk membantu proses realokasi memori, agar tidak menghapus data pasien yang sudah ada
