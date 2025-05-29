@@ -29,7 +29,7 @@ void Diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, Use
     }
     if (banyakPasienDiRuangan(*peta,row-1,col-1) == 0)
     {
-        printf("Ruangan kosong, Tidak ada pasien untuk di diagnosa\n");
+        printf("Tidak ada pasien untuk diperiksa!\n");
         return;
     }
     
@@ -50,12 +50,12 @@ void Diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, Use
     }
     if (peta->status_pasien[idUsertemp-1] == 1)
     {
-        printf("Pasien sudah terdiagnosis, silahkan obati pasien terlebih dahulu sebelum melanjutkan ke pasien berikutnya\n");
+        printf("Pasien sudah terdiagnosis, silahkan obati pasien terlebih dahulu sebelum melanjutkan ke pasien berikutnya.\n");
         return;
     }
     if (peta->status_pasien[idUsertemp-1] == 2)
     {
-        printf("Pasien sedang melakukan pengobatan, pasien harus sudah sembuh dari penyakit sebelumnya\n");
+        printf("Pasien sedang melakukan pengobatan, pasien harus sudah sembuh dari penyakit sebelumnya.\n");
         Node *temporary =peta->dalam_ruangan[row-1][col-1].head;
         peta->dalam_ruangan[row-1][col-1].head = peta->dalam_ruangan[row-1][col-1].head->next; // pasien dikeluarkan dari antrian karena telah diobati
         free(temporary);
@@ -70,13 +70,13 @@ void Diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, Use
     {
         if (checkAllDependencies(idUser, i, *list_penyakit, users) == 1)
         {
-            printf("Pasien %s terdiagnosis dengan penyakit %s\n",users->buffer[idUser].username, list_penyakit->buffer[i].nama_penyakit);
+            printf("%s terdiagnosis penyakit %s.\n",users->buffer[idUser].username, list_penyakit->buffer[i].nama_penyakit);
             strcpy(users->buffer[idUser].riwayat_penyakit, list_penyakit->buffer[i].nama_penyakit);
             peta->status_pasien[idUsertemp-1] = 1; // ubah status pasien menjadi sudah di diagnosis
             return;
         }
     }
-    printf("Pasien %s tidak terdiagnosis dengan penyakit apapun pada database\n",users->buffer[idUser].username);
+    printf("%s tidak terdiagnosis penyakit apapun!\n",users->buffer[idUser].username);
     Node *temporary =peta->dalam_ruangan[row-1][col-1].head;
     peta->dalam_ruangan[row-1][col-1].head = peta->dalam_ruangan[row-1][col-1].head->next; // pasien dikeluarkan dari antrian karena telah diobati
     free(temporary);
