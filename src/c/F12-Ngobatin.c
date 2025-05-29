@@ -12,6 +12,7 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
         printf("Pengobatan hanya bisa dilakukan oleh dokter!\n");
         return;
     }
+    
     int row = -1,col = -1;
     for (int i = 0; i<peta->rows; ++i){ //Menunjukkan daftar dokter yang tersedia, termasuk yang dalam ruangannya udah penuh
         for (int j = 0; j<peta->cols; ++j){
@@ -26,6 +27,11 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
             break;
         }
     }
+    if (banyakPasienDiRuangan(*peta,row-1,col-1) == 0)
+    {
+        printf("Ruangan kosong, Tidak ada pasien untuk diobati\n");
+        return;
+    }
     int idPenyakit;
     int idUsertemp = peta->dalam_ruangan[row-1][col-1].head->value; // ID ASLI
     int idUser; // INDEX PADA BUFFER
@@ -34,6 +40,7 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
         if (users->buffer[i].id == idUsertemp)
         {
             idUser = i;
+            break;
         }
         
     }
@@ -52,16 +59,18 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
     {
         peta->maxIDpasien = idUser; // untuk membantu proses realokasi memori, agar tidak menghapus data pasien yang sudah ada
     }
-
+    printf("Dokter sedang mengobati pasien %s!\n",users->buffer[idUser].username);;
     for (int i = 1; i <= list_penyakit.nEff; i++)
     {
         if (strcmp(list_penyakit.buffer[i].nama_penyakit, users->buffer[idUser].riwayat_penyakit ) == 0)
         {
             idPenyakit = i;
+            printf("Pasien memiliki penyakit %s",list_penyakit.buffer[i].nama_penyakit);
+            printf("Obat yang harus diberikan:\n");
             break;
         }
     }
-
+    int counter = 1;
     for (int i = 0; i < list_obat.nEff; i++)
     {
         if (list_obat.buffer[i].penyakit_id == idPenyakit)
@@ -73,24 +82,9 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
                 expandInventory(&peta->inv,idUser);
             }
             InsertHead(peta->inv.arr[idUsertemp-1].head,node);
-            printf("Memberikan obat %s\n",namaobat.buffer[idObat-1].nama_obat);
-            printf("Urutan minum : %d\n", list_obat.buffer[i].urutan_minum);
-            printf("Kepada %s\n", users->buffer[idUser].username);
+            printf("%d. %s\n",counter,namaobat.buffer[idObat-1].nama_obat);
+            counter++;
         }
     }
-
-    peta->status_pasien[idUsertemp-1] = 2; // status pasien menjadi sedang melalui pengobatan
-    Node *temporary =peta->dalam_ruangan[row-1][col-1].head;
-    peta->dalam_ruangan[row-1][col-1].head = peta->dalam_ruangan[row-1][col-1].head->next;
-    free(temporary);
-    // Pasien sudah diobati sehingga dikeluarkan dari queue dalam ruangan
-
-    if (lengthQueue(&peta->antrian_ruangan[row-1][col-1])!= 0) // penambahan pasien dalam ruangan dari antrian luar
-    {
-        int val = peta->antrian_ruangan[row-1][col-1].head->value;
-        peta->antrian_ruangan[row-1][col-1].head = peta->antrian_ruangan[row-1][col-1].head->next;
-        enqueue(&peta->dalam_ruangan[row-1][col-1], val);
-    }
-    
 }
 
