@@ -15,7 +15,7 @@ typedef struct {
     int maxrow,maxcol;
     int maxIDpasien;
     int capacitystatuspasien;
-}Denah;
+} Denah;
 
 void createDenah(Denah *peta);
 
@@ -24,8 +24,6 @@ void lihatDenah(Denah *peta);
 int banyakPasienDiRuangan(Denah peta, int rows, int cols);
 
 void idDoktertoRuangan(int id_dokter, Denah peta, int *row, int *col);
-
-
 
 void lihatRuangan(Denah *peta, char* tofind, ListDin users);
 

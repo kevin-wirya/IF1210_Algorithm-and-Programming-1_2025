@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void saveDataToCSV(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_penyakit, ListStatObatPenyakit* list_obat_penyakit);
+void saveData(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_penyakit, ListStatObatPenyakit* list_obat_penyakit, Denah* denah_rumah_sakit);
 
 #endif

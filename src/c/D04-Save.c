@@ -1,14 +1,6 @@
 #include "common.h"
 
-#include "common.h"
-#include <stdio.h>
-#include <sys/stat.h>
-
-#include "common.h"
-#include <stdio.h>
-#include <sys/stat.h>
-
-void saveDataToCSV(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_penyakit, ListStatObatPenyakit* list_obat_penyakit) {
+void saveData(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_penyakit, ListStatObatPenyakit* list_obat_penyakit, Denah* denah_rumah_sakit) {
     char folder_name[100];
     printf("Masukkan nama folder: ");
     scanf("%s", folder_name);
@@ -128,6 +120,97 @@ void saveDataToCSV(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* li
     }
 
     fclose(obatPenyakitFile);
+
+    // ================================================ SAVE CONFIG ======================================================
+    char configFilePath[300];
+    sprintf(configFilePath, "%s/config.txt", path);
+    FILE* configFile = fopen(configFilePath, "w");
+    if (configFile == NULL) {
+        perror("fopen");
+        printf("Gagal membuat file config.txt\n");
+        return;
+    }
+
+    // rows, cols denah_rumah_sakit
+    fprintf(configFile, "%d %d\n", denah_rumah_sakit->rows, denah_rumah_sakit->cols);
+
+    // kapasitas_ruangan, antrian
+    fprintf(configFile, "%d %d\n", denah_rumah_sakit->kapasitas_ruangan, denah_rumah_sakit->kapasitas_antrian);
+
+    // Status ruangan, pasien dalam ruangan dan antrian
+    for (int i = 0; i < denah_rumah_sakit->rows; i++) {
+        for (int j = 0; j < denah_rumah_sakit->cols; j++) {
+            fprintf(configFile, "%d", denah_rumah_sakit->status_ruangan[i][j]);
+
+            if(denah_rumah_sakit->status_ruangan[i][j] != 0 && banyakPasienDiRuangan(*denah_rumah_sakit, i, j) == 0) {
+                fprintf(configFile, " 0");
+            } 
+
+            // Pasien dalam ruangan
+            Node* currentNode = denah_rumah_sakit->dalam_ruangan[i][j].head;
+            while (currentNode != NULL) {
+                fprintf(configFile, " %d", currentNode->value);
+                currentNode = currentNode->next;
+            }
+
+            // Pasien antrian ruangan
+            currentNode = denah_rumah_sakit->antrian_ruangan[i][j].head;
+            while (currentNode != NULL) {
+                fprintf(configFile, " %d", currentNode->value);
+                currentNode = currentNode->next;
+            }
+            fprintf(configFile, "\n");
+        }
+    }
+
+    // Banyak pasien yang punya obat di inventory
+    int pasienPunyaObat = 0;
+    for (int i = 0; i < users->nEff; i++) {
+        if (users->buffer[i].inventory.arr != NULL) {
+            int lenInv = inventoryLength(&users->buffer[i].inventory);
+            if (lenInv > 0) {
+                pasienPunyaObat++;
+            }
+        }
+    }
+    fprintf(configFile, "%d\n", pasienPunyaObat);
+
+    // Pasien dengan inventory terisi
+    for (int i = 0; i < users->nEff; i++) {
+        if (users->buffer[i].inventory.arr == NULL) continue;
+        int len = inventoryLength(&users->buffer[i].inventory);
+        if (len > 0) {
+            fprintf(configFile, "%d", users->buffer[i].id);
+            for (int j = 0; j < len; j++) {
+                int obat_id = getInventoryPasien(&users->buffer[i].inventory, j);
+                fprintf(configFile, " %d", obat_id);
+            }
+            fprintf(configFile, "\n");
+        }
+    }
+
+    // Banyak pasien yang telah minum obat
+    int pasienPunyaPerut = 0;
+    for (int i = 0; i < users->nEff; i++) {
+        if (users->buffer[i].perut.top > 0) {
+            pasienPunyaPerut++;
+        }
+    }
+    fprintf(configFile, "%d\n", pasienPunyaPerut);
+
+    // Pasien yang sudah minum obat
+    for (int i = 0; i < users->nEff; i++) {
+        if (users->buffer[i].perut.top <= 0) continue;
+
+        fprintf(configFile, "%d", users->buffer[i].id);
+        // Print isi perut User dari bawah ke atas
+        for (int j = 0; j <= users->buffer[i].perut.top; j++) {
+            fprintf(configFile, " %d", users->buffer[i].perut.arr[j]);
+        }
+        fprintf(configFile, "\n");
+    }
+
+    fclose(configFile);
 
     // End process
     printf("Berhasil menyimpan data di folder %s!\n", path);

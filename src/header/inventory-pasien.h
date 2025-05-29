@@ -17,4 +17,7 @@ int inventoryLength(Inventory *arr);
 /* Melakukan print pada isi Inventory */
 void printInventory(User u);
 
+// Ambil obat dari queue inventory pasien
+int getInventoryPasien(Inventory *inv, int idx);
+
 #endif
