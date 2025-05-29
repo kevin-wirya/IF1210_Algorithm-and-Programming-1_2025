@@ -51,7 +51,7 @@ void Ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListS
     }
     if (peta->status_pasien[idUsertemp-1] != 1)
     {
-        printf("Pasien belum di diagnosa, silahkan diagnosa pasien terlebih dahulu sebelum melakukan pengobatan\n");
+        printf("Pasien tidak memiliki penyakit dan belum di diagnosis\n");
         return;
     }
 
