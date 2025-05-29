@@ -77,6 +77,14 @@ int loadFolder(int argc,
     printf("Loading...\n");
     char namafile[512];
 
+    printf("Building rooms and walls...\n");
+    strcpy(namafile, "config.txt");
+    if (loadFile(folder, namafile, "config", denah_rumah_sakit, users, user_count, capacity, usernameSet, obatList, penyakitList, obatPenyakitList) < 0) {
+        fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
+        printf("Usage: ./main <<nama folder>>\n");
+        return EXIT_FAILURE;
+    }
+
     printf("Cleaning ER...\n");
     strcpy(namafile, "user.csv");
     if (loadFile(folder, namafile, "user", denah_rumah_sakit, users, user_count, capacity, usernameSet, obatList, penyakitList, obatPenyakitList) < 0) {
@@ -104,15 +112,6 @@ int loadFolder(int argc,
     printf("Saving lives...\n");
     strcpy(namafile, "obat_penyakit.csv");
     if (loadFile(folder, namafile, "obat_penyakit", denah_rumah_sakit, users, user_count, capacity, usernameSet, obatList, penyakitList, obatPenyakitList) < 0) {
-        fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
-        printf("Usage: ./main <<nama folder>>\n");
-        return EXIT_FAILURE;
-    }
-
-    
-    printf("Bangun Rumah Sakit...\n");
-    strcpy(namafile, "config.txt");
-    if (loadFile(folder, namafile, "config", denah_rumah_sakit, users, user_count, capacity, usernameSet, obatList, penyakitList, obatPenyakitList) < 0) {
         fprintf(stderr, "Load gagal. Pastikan folder '%s' dan file '%s' ada.\n", folder, namafile);
         printf("Usage: ./main <<nama folder>>\n");
         return EXIT_FAILURE;

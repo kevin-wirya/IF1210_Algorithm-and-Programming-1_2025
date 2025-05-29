@@ -70,3 +70,14 @@ void printQueue(Queue q){
 int findQueuePosition(Queue q, int value){ // mulai dari angka 0, jika tidak ditemukan -1
     return FindIndex(q.head, value);
 }
+
+void clearQueue(Queue *q) {
+    Node *cur = q->head;
+    while (cur != NULL) {
+        Node *temp = cur;
+        cur = cur->next;
+        free(temp);
+    }
+    q->head = NULL;
+    q->tail = NULL; 
+}

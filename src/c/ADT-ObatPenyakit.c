@@ -6,9 +6,6 @@ void loadObatPenyakit(const char* path, ListStatObatPenyakit* obatPenyakitList) 
         printf("Gagal membuka file %s\n", path);
         return;
     }
-    else{
-        printf("Berhasil\n");
-    }
 
     char line[256];
     obatPenyakitList->nEff = 0;

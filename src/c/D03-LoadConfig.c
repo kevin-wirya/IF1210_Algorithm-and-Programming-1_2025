@@ -4,28 +4,25 @@ static int extractNumbersFromString(char* line, int* outputArray, int maxOutput)
     int count = 0;
     int i = 0;
     while (line[i] != '\0' && count < maxOutput) {
-        // Skip leading spaces
         while (line[i] == ' ' || line[i] == '\t') {
             i++;
         }
-        // If end of line, break
+
         if (line[i] == '\0') {
             break;
         }
 
-        // Find the end of the current number
         int start_num = i;
         while (line[i] != ' ' && line[i] != '\t' && line[i] != '\0') {
             i++;
         }
-        // Null-terminate the number string for atoi
-        char temp_char = line[i]; // Save character at current position
-        line[i] = '\0'; // Temporarily null-terminate
+        char temp_char = line[i]; 
+        line[i] = '\0'; 
 
         outputArray[count] = atoi(&line[start_num]);
         count++;
 
-        line[i] = temp_char; // Restore the character
+        line[i] = temp_char; 
     }
     return count;
 }
@@ -33,79 +30,87 @@ static int extractNumbersFromString(char* line, int* outputArray, int maxOutput)
 User *findUserById(ListDin* users, int id) {
     for (int i = 0; i < users->nEff; i++) {
         if (users->buffer[i].id == id) {
-            return &users->buffer[i]; // Mengembalikan pointer ke User jika ditemukan
+            return &users->buffer[i]; 
         }
     }
-    return NULL; // Mengembalikan NULL jika user tidak ditemukan
+    return NULL; 
 }
 
-void loadConfig(const char* filename, Denah* denah_rumah_sakit, ListDin* users) {
+void loadConfig(const char* filename, Denah* denah, ListDin* users) {
     FILE* file = fopen(filename, "r");
+    if (!file) {
+        printf("Gagal membuka file %s\n", filename);
+        return;
+    }
 
-    char line[MAX_LINE_LENGTH];
+    char line[256];
     int lineNum = 0;
-    int extracted_numbers[50]; // Array untuk menyimpan angka yang diekstrak dari baris
-    int num_extracted_numbers;
 
-    while (fgets(line, sizeof(line), file) != NULL) {
+    while (fgets(line, sizeof(line), file)) {
         lineNum++;
-        line[strcspn(line, "\n")] = '\0';
-        if (strlen(line) == 0) { 
+        line[strcspn(line, "\n")] = 0; // Hilangkan newline
+        if (strlen(line) == 0) continue; // Skip line kosong
+
+        if (lineNum == 1) {
+            int temp[2];
+            extractNumbersFromString(line, temp, 2);
+            denah->rows = temp[0];
+            denah->cols = temp[1];
             continue;
         }
 
-        num_extracted_numbers = extractNumbersFromString(line, extracted_numbers, MAX_FIELDS_PER_LINE);
-        printf("%d\n",lineNum);
-        if (lineNum == 1) { 
-            if (num_extracted_numbers >= 2) {
-                denah_rumah_sakit->rows = extracted_numbers[0]; // Rows [cite: 352]
-                denah_rumah_sakit->cols = extracted_numbers[1]; // Cols [cite: 352]
+        if (lineNum == 2) {
+            int temp[2];
+            extractNumbersFromString(line, temp, 2);
+            denah->kapasitas_ruangan = temp[0];
+            denah->kapasitas_antrian = temp[1];
+            continue;
+        }
+
+        int ruangan_idx = lineNum - 3;
+        if (ruangan_idx >= denah->rows * denah->cols) break;
+
+        int row = ruangan_idx / denah->cols;
+        int col = ruangan_idx % denah->cols;
+
+        int angka[20];
+        int count = extractNumbersFromString(line, angka, 20);
+
+        clearQueue(&denah->dalam_ruangan[row][col]);
+        clearQueue(&denah->antrian_ruangan[row][col]);
+
+        if (count == 0) {
+            denah->status_ruangan[row][col] = 0;
+            continue;
+        }
+
+        int id_dokter = angka[0];
+        denah->status_ruangan[row][col] = id_dokter;
+
+        // Jika dokter tidak ada, pasien juga tidak ada
+        if (id_dokter == 0) {
+            continue;
+        }
+
+        // Jika pasien kosong (misal angka[1] == 0), jangan enqueue pasien
+        if (count == 2 && angka[1] == 0) {
+            continue;
+        }
+
+        for (int i = 1; i < count; i++) {
+            if (angka[i] > 0) {
+                if (i <= denah->kapasitas_ruangan) {
+                    enqueue(&denah->dalam_ruangan[row][col], angka[i]);
+                } else {
+                    enqueue(&denah->antrian_ruangan[row][col], angka[i]);
+                }
             }
         }
-        else if (lineNum == 2){
-             if (num_extracted_numbers >= 2) {
-                denah_rumah_sakit->kapasitas_ruangan = extracted_numbers[0]; 
-                denah_rumah_sakit->kapasitas_antrian = extracted_numbers[1]; 
-            }
-        }
-          else if (lineNum >= 3 && lineNum <= denah_rumah_sakit->rows * denah_rumah_sakit->cols + 2) { // Baris ketiga hingga kedelapan: state antrian ruangan [cite: 354]
-            int ruangan_idx = lineNum - 3;
+    }
 
-            if (ruangan_idx < denah_rumah_sakit->rows * denah_rumah_sakit->cols) { // Pastikan indeks valid
-                int id_dokter = extracted_numbers[0]; // ID Dokter [cite: 355]
-                denah_rumah_sakit->status_ruangan[ruangan_idx / denah_rumah_sakit->rows][ruangan_idx % denah_rumah_sakit->cols] = id_dokter; // Perbaikan: Gunakan 'denah_rumah_sakit'
-            }
-        }
-//                 int current_num_idx = 1; // Indeks untuk angka yang sudah diekstrak
-
-//                 // Pasien di dalam ruangan [cite: 355]
-//                 if (num_extracted_numbers > current_num_idx) {
-//                     int num_pasien_in_room = extracted_numbers[current_num_idx];
-//                     current_num_idx++;
-
-//                     for (int i = 0; i < num_pasien_in_room; i++) {
-//                         if (num_extracted_numbers > current_num_idx) {
-//                             // PERBAIKAN: Enqueue ke 'dalam_ruangan'
-//                             enqueue(&denah_rumah_sakit->dalam_ruangan[ruangan_idx / denah_rumah_sakit->cols][ruangan_idx % denah_rumah_sakit->cols], extracted_numbers[current_num_idx]); // ID pasien di dalam ruangan [cite: 355]
-//                             current_num_idx++;
-//                         }
-//                     }
-//                 }
-
-//                 // Pasien di antrian luar ruangan [cite: 356]
-//                 if (num_extracted_numbers > current_num_idx) {
-//                     int num_pasien_antrian_luar = extracted_numbers[current_num_idx]; // Jumlah pasien antrian luar
-//                     current_num_idx++;
-
-//                     for (int i = 0; i < num_pasien_antrian_luar; i++) {
-//                         if (num_extracted_numbers > current_num_idx) {
-//                             // PERBAIKAN: Tetap enqueue ke 'antrian_ruangan' (ini sudah benar untuk antrian luar)
-//                             enqueue(&denah_rumah_sakit->antrian_ruangan[ruangan_idx / denah_rumah_sakit->cols][ruangan_idx % denah_rumah_sakit->cols], extracted_numbers[current_num_idx]); // ID pasien antrian luar [cite: 356]
-//                             current_num_idx++;
-//                         }
-//                     }
-            
-             
-        }
     fclose(file);
 }
+
+
+
+

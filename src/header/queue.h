@@ -33,4 +33,6 @@ void printQueue(Queue q);
 // mulai dari angka 1, jika tidak ditemukan -1
 int findQueuePosition(Queue q, int value);
 
+void clearQueue(Queue *q);
+
 #endif

@@ -34,6 +34,11 @@ int main(int argc, char *argv[]){
     alokasi_pasien.keytype = STRING;
     alokasi_pasien.valuetype = STRING;
     createMap(&alokasi_pasien,denah_rumah_sakit.maxrow * denah_rumah_sakit.cols);
+
+    system("clear"); // Clear terminal screen
+
+    printASCIIArt("file/rsnimon.txt");
+    
     // // Load folder
     if (loadFolder(argc, argv, &denah_rumah_sakit, &list_users, &user_count, &capacity, &username_set, &list_obat, &list_penyakit, &list_obat_penyakit) == EXIT_FAILURE){
         return 0;
@@ -41,8 +46,7 @@ int main(int argc, char *argv[]){
 
     // Comman yang diberikan user
     char actions[MAX_ACTION_LENGTH];
-
-    printQueue(denah_rumah_sakit.antrian_ruangan[0][0]);
+    
     while (1) {
         printf(">>> ");
         scanf("%s", actions);
@@ -90,10 +94,10 @@ int main(int argc, char *argv[]){
             printPenyakit(&list_penyakit);
         } else if (strcmp(actions, "PRINT_OBAT_PENYAKIT") == 0){
             printObatPenyakit(&list_obat_penyakit);
-        } else if (strcmp(actions, "DAFTAR_CHECKUP") == 0){
-            if (current_user!=NULL){
-                checkup(denah_rumah_sakit, &list_users, current_user);
-            }
+        // } else if (strcmp(actions, "DAFTAR_CHECKUP") == 0){
+        //     if (current_user!=NULL){
+        //         checkup(denah_rumah_sakit, &list_users, current_user);
+        //     }
         } else if (strcmp(actions, "ANTRIAN") == 0){
             if (current_user!=NULL){
                 antrianPasien(denah_rumah_sakit, *current_user, list_users);
