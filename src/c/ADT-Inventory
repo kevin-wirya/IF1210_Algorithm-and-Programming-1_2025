@@ -1,0 +1,21 @@
+#ifndef INVENTORY_H
+#define INVENTORY_H
+
+#define MAX_OBAT 100
+#define MAX_NAMA 100
+
+typedef struct {
+    char nama[MAX_NAMA];
+} Obat;
+
+typedef struct {
+    Obat list[MAX_OBAT];
+    int jumlah;
+} Inventory;
+
+void initInventory(Inventory *inv);
+void tambahObat(Inventory *inv, char *nama);
+void hapusObat(Inventory *inv, int idx);
+void tampilkanInventory(const Inventory *inv);
+
+#endif
