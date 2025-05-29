@@ -85,3 +85,25 @@ void printInventory(User u) {
         }
     }
 }
+
+// Ambil obat dari queue inventory pasien
+int getInventoryPasien(Inventory *inv, int idx) {
+    if (inv == NULL || inv->arr == NULL) return -1;
+
+    Queue *q = &inv->arr[0];  // ambil queue pasien (asumsi index 0)
+
+    Node *current = q->head;
+    int pos = 0;
+
+    while (current != NULL) {
+        if (pos == idx) {
+            return current->value;
+        }
+        current = current->next;
+        pos++;
+    }
+
+    // idx di luar panjang queue
+    return -1;
+}
+

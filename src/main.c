@@ -98,7 +98,7 @@ int main(int argc, char *argv[]){
             antrianPasien(denah_rumah_sakit, list_users, &current_user);
         } else if (strcmp(actions, "EXIT") == 0) {
             // F16 - Exit [All]
-            exitProgram(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
+            exitProgram(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit, &denah_rumah_sakit);
         } 
         
 
@@ -107,7 +107,7 @@ int main(int argc, char *argv[]){
         // D01, D02, D03 sudah diimplementasikan di atas
         else if (strcmp(actions, "SAVE") == 0){
             // D04 - Save [All]
-            saveDataToCSV(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit);
+            saveData(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit, &denah_rumah_sakit);
         
         
 
