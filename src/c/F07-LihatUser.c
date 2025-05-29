@@ -43,7 +43,7 @@ void lihatUser(ListDin *users, User *current_user) {
     printHeaderUser();
     for (int i = 0; i < users->nEff; i++) {
         if (temp[i].id == 0) continue;
-        printf("%d  | %-8s | %-8s | %s\n", 
+        printf("%-4d  | %-20s | %-8s | %s\n", 
                temp[i].id, 
                temp[i].username, 
                temp[i].role, 

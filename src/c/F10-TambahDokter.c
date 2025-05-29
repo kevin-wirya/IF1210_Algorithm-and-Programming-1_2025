@@ -138,15 +138,14 @@ void assignDokter(Denah* peta, ListDin* users, Map *alokasiDokter, User* current
     }
 }
 
-int findIdByName(ListDin* users, char* tofind){
-    for (int i = 0; i < users->nEff; i++)
-    {
-        if(strcmp((*users).buffer[i].username,tofind) == 0){
-            return (*users).buffer[i].id;
+int findIdByName(ListDin* users, char* name) {
+    for (int i = 0; i < users->nEff; i++) {
+        if (strcmp(users->buffer[i].username, name) == 0) {
+            return i;
         }
     }
-    printf("USER TIDAK DITEMUKAN.\n");
-    return 0;
+    return -1;  // Tidak ditemukan
 }
+
 
 

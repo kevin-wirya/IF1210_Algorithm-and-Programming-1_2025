@@ -1,33 +1,36 @@
 #include "common.h"
 
+// Header cetak data user dan pasien
 void printHeaderUser() {
-    printf("ID | Nama     | Role     | Penyakit\n");
-    printf("-------------------------------------\n");
+    printf("ID    | Nama                 | Role     | Penyakit\n");
+    printf("-----------------------------------------------------------\n");
 }
 
 void printUser(User u) {
-    printf("%-2d | %-8s | %-8s | %s\n", u.id, u.username, u.role, u.riwayat_penyakit);
+    printf("%-5d | %-20s | %-8s | %s\n", u.id, u.username, u.role, u.riwayat_penyakit);
 }
 
 void printHeaderPasien() {
-    printf("ID | Nama     | Penyakit\n");
-    printf("-------------------------\n");
+    printf("ID    | Nama                 | Penyakit\n");
+    printf("-----------------------------------------------------------\n");
 }
 
 void printPasien(User u) {
-    printf("%-2d | %-8s | %s\n", u.id, u.username, u.riwayat_penyakit);
+    printf("%-5d | %-20s | %s\n", u.id, u.username, u.riwayat_penyakit);
 }
+
+// Cek akses khusus Manager
 int OnlyManager(User* current_user) {
     if (current_user == NULL || strcmp(current_user->role, "manager") != 0) {
         printf("Fitur ini hanya bisa diakses oleh Manager!\n");
-        return 0;  // bukan manager
+        return 0;
     }
-    return 1;  // manager
+    return 1;
 }
 
-
+// Binary search berdasarkan ID
 int binarySearchID(User* arr, int n, int id) {
-    int l = 0, r = n-1;
+    int l = 0, r = n - 1;
     while (l <= r) {
         int m = (l + r) / 2;
         if (arr[m].id == id) return m;
@@ -37,23 +40,24 @@ int binarySearchID(User* arr, int n, int id) {
     return -1;
 }
 
+// Sort pengguna
 void sortUsers(User* arr, int n, int byID, int asc) {
-    for (int i = 0; i < n-1; i++) {
-        for (int j = 0; j < n-i-1; j++) {
-            int cmp = byID ? (arr[j].id - arr[j+1].id) : strcmp(arr[j].username, arr[j+1].username);
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            int cmp = byID ? (arr[j].id - arr[j + 1].id) : strcmp(arr[j].username, arr[j + 1].username);
             if ((asc && cmp > 0) || (!asc && cmp < 0)) {
                 User tmp = arr[j];
-                arr[j] = arr[j+1];
-                arr[j+1] = tmp;
+                arr[j] = arr[j + 1];
+                arr[j + 1] = tmp;
             }
         }
     }
 }
 
+// Cari user umum (semua role)
 void cariUser(ListDin* users, User* currentUser) {
-    if (!OnlyManager(currentUser)) {
-        return;  
-    }
+    if (!OnlyManager(currentUser)) return;
+
     printf("Cari berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     int pilihan;
     scanf("%d", &pilihan);
@@ -73,9 +77,9 @@ void cariUser(ListDin* users, User* currentUser) {
     } else if (pilihan == 2) {
         char nama[50];
         printf("\n>>> Masukkan nama user: ");
-        scanf("%s", nama);
+        scanf(" %[^\n]s", nama);
         int id = findIdByName(users, nama);
-        if (id == 0 && strcmp(users->buffer[0].username, nama) != 0) {
+        if (id == -1) {
             printf("\nTidak ditemukan pengguna dengan nama %s!\n", nama);
         } else {
             printf("\nMenampilkan pengguna dengan nama %s...\n", nama);
@@ -87,10 +91,9 @@ void cariUser(ListDin* users, User* currentUser) {
     }
 }
 
+// Cari dokter
 void cariDokter(ListDin* users, User* currentUser) {
-    if (!OnlyManager(currentUser)) {
-        return;  
-    }
+    if (!OnlyManager(currentUser)) return;
 
     printf("Cari berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     int pilihan;
@@ -100,21 +103,21 @@ void cariDokter(ListDin* users, User* currentUser) {
         int id;
         printf("\n>>> Masukkan nomor ID dokter: ");
         scanf("%d", &id);
-        if (id >= users->nEff || strcmp(users->buffer[id].role, "dokter") != 0) {
+        int idx = binarySearchID(users->buffer, users->nEff, id);
+        if (idx == -1 || strcmp(users->buffer[idx].role, "dokter") != 0) {
             printf("\nDokter dengan ID %d tidak ditemukan!\n", id);
         } else {
             printf("\nMenampilkan dokter dengan ID %d...\n", id);
             printf("ID | Nama     \n");
             printf("---------------\n");
-            printf("%-2d | %-8s\n", users->buffer[id].id, users->buffer[id].username);
+            printf("%-2d | %-8s\n", users->buffer[idx].id, users->buffer[idx].username);
         }
     } else if (pilihan == 2) {
         char nama[50];
         printf("\n>>> Masukkan nama dokter: ");
-        scanf("%s", nama);
+        scanf(" %[^\n]s", nama);
         int id = findIdByName(users, nama);
-        if ((id == 0 && strcmp(users->buffer[0].username, nama) != 0) ||
-            strcmp(users->buffer[id].role, "dokter") != 0) {
+        if (id == -1 || strcmp(users->buffer[id].role, "dokter") != 0) {
             printf("\nDokter bernama %s tidak ditemukan!\n", nama);
         } else {
             printf("\nMenampilkan dokter dengan nama %s...\n", nama);
@@ -127,16 +130,15 @@ void cariDokter(ListDin* users, User* currentUser) {
     }
 }
 
+// Cari pasien
 void cariPasien(ListDin* users, User* currentUser) {
-    if (!OnlyManager(currentUser)) {
-        return;  
-    }
+    if (!OnlyManager(currentUser)) return;
 
     printf("Cari berdasarkan?\n1. ID\n2. Nama\n3. Penyakit\n>>> Pilihan: ");
     int pilihan;
     scanf("%d", &pilihan);
 
-     if (pilihan == 1) {
+    if (pilihan == 1) {
         int id;
         printf("\n>>> Masukkan nomor ID pasien: ");
         scanf("%d", &id);
@@ -148,14 +150,12 @@ void cariPasien(ListDin* users, User* currentUser) {
             printHeaderPasien();
             printPasien(users->buffer[idx]);
         }
-
     } else if (pilihan == 2) {
         char nama[50];
         printf("\n>>> Masukkan nama pasien: ");
-        scanf("%s", nama);
+        scanf(" %[^\n]s", nama);
         int id = findIdByName(users, nama);
-        if ((id == 0 && strcmp(users->buffer[0].username, nama) != 0) ||
-            strcmp(users->buffer[id].role, "pasien") != 0) {
+        if (id == -1 || strcmp(users->buffer[id].role, "pasien") != 0) {
             printf("Tidak ditemukan pasien dengan nama %s!\n", nama);
         } else {
             printf("\nMenampilkan pasien dengan nama %s...\n", nama);
@@ -165,10 +165,12 @@ void cariPasien(ListDin* users, User* currentUser) {
     } else if (pilihan == 3) {
         char penyakit[50];
         printf("\n>>> Masukkan nama penyakit: ");
-        scanf("%s", penyakit);
+        scanf(" %[^\n]s", penyakit);
 
-        User hasil[users->nEff];
+        // Alokasi dinamis jika data besar
+        User* hasil = malloc(users->nEff * sizeof(User));
         int jumlah = 0;
+
         for (int i = 0; i < users->nEff; i++) {
             if (strcmp(users->buffer[i].role, "pasien") == 0 &&
                 strcmp(users->buffer[i].riwayat_penyakit, penyakit) == 0) {
@@ -178,6 +180,7 @@ void cariPasien(ListDin* users, User* currentUser) {
 
         if (jumlah == 0) {
             printf("Tidak ditemukan pasien dengan penyakit %s!\n", penyakit);
+            free(hasil);
             return;
         }
 
@@ -190,14 +193,16 @@ void cariPasien(ListDin* users, User* currentUser) {
         sortUsers(hasil, jumlah, (byID == 1), (asc == 1));
 
         printf("\nMenampilkan pasien dengan penyakit %s dengan %s terurut %s...\n",
-            penyakit,
-            (byID == 1 ? "ID" : "Nama"),
-            (asc == 1 ? "ASC" : "DESC"));
+               penyakit,
+               (byID == 1 ? "ID" : "Nama"),
+               (asc == 1 ? "ASC" : "DESC"));
 
         printHeaderPasien();
         for (int i = 0; i < jumlah; i++) {
             printPasien(hasil[i]);
         }
+
+        free(hasil);
     } else {
         printf("Pilihan tidak valid.\n");
     }
