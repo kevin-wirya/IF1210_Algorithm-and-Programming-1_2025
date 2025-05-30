@@ -164,23 +164,18 @@ void printPerutPasien(User current_user, ListStatObat list_obat) {
     }
 }
 
-
-// Cetak isi stack dari top ke bawah, tapi skip yang 0
 void bersihkanPerut(Stack *perut) {
     Stack temp;
-    initStack(&temp);  // reset stack sementara
+    initStack(&temp); 
 
-    // Salin semua elemen != 0 ke stack sementara
     for (int i = 0; i <= perut->top; i++) {
         if (perut->arr[i] != 0) {
             push(&temp, perut->arr[i]);
         }
     }
 
-    // Reset stack asli
     initStack(perut);
 
-    // Salin kembali dari temp ke perut
     for (int i = 0; i <= temp.top; i++) {
         push(perut, temp.arr[i]);
     }

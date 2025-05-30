@@ -1,6 +1,16 @@
 #include "common.h"
 
 void minumObat(User* current_user, ListStatObat list_obat) {
+    if (current_user == NULL) {
+        printf("Kamu harus login terlebih dahulu.\n");
+        return;
+    }
+
+    if(strcmp(current_user->role, "pasien") != 0) {
+        printf("Hey, kamu bukan pasien!\n");
+        return;
+    }
+
     if (current_user->inventory.arr == NULL || current_user->inventory.actualCapacity == 0) {
         printf("Kamu tidak memiliki obat.\n");
         return;
