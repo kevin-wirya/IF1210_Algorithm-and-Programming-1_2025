@@ -35,8 +35,8 @@ void createDenah(Denah *peta){
         for (int j = 0; j < peta->cols; j++)
         {
             peta->status_ruangan[i][j] = 0;
-            initqueue(&peta->antrian_ruangan[i][j]);
-            initqueue(&peta->dalam_ruangan[i][j]);
+            initQueue(&peta->antrian_ruangan[i][j]);
+            initQueue(&peta->dalam_ruangan[i][j]);
         }
     }
     createInventory(&peta->inv);
@@ -534,8 +534,8 @@ void resizePeta(Denah *peta,int x, int y ,int z){
         for (int j = peta->cols; j < y; j++)
         {
             peta->status_ruangan[i][j]= 0;
-            initqueue(&peta->antrian_ruangan[i][j]);
-            initqueue(&peta->dalam_ruangan[i][j]);
+            initQueue(&peta->antrian_ruangan[i][j]);
+            initQueue(&peta->dalam_ruangan[i][j]);
         }
         
     }

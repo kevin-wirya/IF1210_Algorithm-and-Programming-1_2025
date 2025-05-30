@@ -66,6 +66,14 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
         user.kadar_kolesterol = atoi(fields[13]);
         user.trombosit = atoi(fields[14]);
 
+        user.inventory.actualCapacity = 1;   
+        user.inventory.arr = malloc(sizeof(Queue) * user.inventory.actualCapacity);
+        for (int i = 0; i < user.inventory.actualCapacity; i++) {
+            initQueue(&user.inventory.arr[i]);
+        }
+
+        initStack(&user.perut); 
+
         users->buffer[*userCount] = user;
         addToSet(usernameSet, user.username);
         (*userCount)++; 

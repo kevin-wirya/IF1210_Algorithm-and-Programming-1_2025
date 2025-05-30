@@ -131,7 +131,7 @@ void loadConfig(const char* filename, Denah* denah, ListDin* users) {
             }
 
             u->inventory.actualCapacity = 1; // satu antrean
-            initqueue(&u->inventory.arr[0]);
+            initQueue(&u->inventory.arr[0]);
 
             // Masukkan semua obat ke queue pasien tersebut
             for (int j = 1; j < count; j++) {

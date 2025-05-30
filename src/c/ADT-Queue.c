@@ -1,6 +1,6 @@
 #include "common.h"
 
-void initqueue(Queue *q){
+void initQueue(Queue *q){
     q->tail = NULL;
     q->head = NULL;
 }

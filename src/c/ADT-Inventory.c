@@ -10,7 +10,7 @@ void createInventory(Inventory *inv){
     
     for (int i = 0; i < 100; i++)
     {
-        initqueue(&inv->arr[i]);  // gunakan indeks i
+        initQueue(&inv->arr[i]);  // gunakan indeks i
     }
     inv->actualCapacity = 100;
 }
