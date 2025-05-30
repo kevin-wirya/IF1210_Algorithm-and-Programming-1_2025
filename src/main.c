@@ -89,8 +89,11 @@ int main(int argc, char *argv[]){
             // F11 - Diagnosis [Dokter]
             diagnosis(&denah_rumah_sakit,&list_users,&list_penyakit,&current_user);
         }else if (strcmp(actions, "NGOBATIN") == 0) {
-            // F12 - NGobatin [Dokter]
+            // F12 - Ngobatin [Dokter]
             ngobatin(&denah_rumah_sakit,&list_users,list_obat_penyakit,list_penyakit,list_obat,&current_user);
+        } else if (strcmp(actions, "PULANG") == 0){
+            // F13 - Pulang [Pasien]
+            pulang(&denah_rumah_sakit, &list_users, list_obat_penyakit, list_penyakit, list_obat, &current_user);
         } else if (strcmp(actions, "DAFTAR_CHECKUP") == 0){
             // F14 - Daftar Checkup [Pasien]
             checkup(&denah_rumah_sakit, &list_users, current_user);

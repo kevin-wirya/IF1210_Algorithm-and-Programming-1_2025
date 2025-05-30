@@ -3,4 +3,9 @@ obat_id;nama_obat
 2;Vitamin C
 3;Remdesivir
 4;Lisinopril
+<<<<<<< HEAD
 5;Metformin
+=======
+5;Metformin
+6;Obat Cacing
+>>>>>>> bc0e1a12c3d5826fc9f08ed0f2c88b74cd09a810

@@ -27,13 +27,13 @@ User* idDoktertoUser(ListDin list_user, int id){
 }
 
 void antrianPasien(Denah peta, ListDin list_user, User** current_user) {
-    if (*current_user == NULL) {
-        printf("Anda belum login!\n");
+    if (current_user == NULL) {
+        printf("Kamu harus login terlebih dahulu.\n");
         return;
     }
 
-    if (strcmp((*current_user)->role, "pasien") != 0) {
-        printf("Anda bukan Pasien, %s!\n", (*current_user)->username);
+    if(strcmp((**current_user).role, "pasien") != 0) {
+        printf("Hey, kamu bukan pasien!\n");
         return;
     }
 

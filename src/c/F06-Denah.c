@@ -347,7 +347,9 @@ void ubahDenah(Denah *peta, User* currentuser){
         {
             if (peta->status_ruangan[i][j] != 0 &&(j > col-1 || i > row-1))
             {
-                printf("Tidak dapat mengubah ukuran denah. Ruangan %c%d masih ditempati. Silakan pindahkan dokter terlebih dahulu.\n",((char)i+65),j+1);
+                char ruang[50];
+                toCharacter(i+1,j+1,ruang);
+                printf("Tidak dapat mengubah ukuran denah. Ruangan %s masih ditempati. Silakan pindahkan dokter terlebih dahulu.\n",ruang);
                 return;
             }
         }

@@ -27,7 +27,7 @@ void minumPenawar(User* current_user, ListStatObat list_obat) {
         printf("Obat tidak dikenali! Mengeluarkan dari perut dan mengembalikan ke inventory.\n");
     } else {
         char* nama_obat = list_obat.buffer[idx_obat].nama_obat;
-        printf("%s keluar dan kembali ke inventory!\n", nama_obat);
+        printf("Obat keluar dan kembali ke inventory!Obat: %s\n", nama_obat);
     }
 
     enqueue(&current_user->inventory.arr[0], id_obat);
