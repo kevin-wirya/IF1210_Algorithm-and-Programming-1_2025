@@ -25,7 +25,7 @@ void push(Stack *stack, int val){
 }
 
 //Menambahkan val di posisi paling atas stack
-int pop (Stack *stack){
+int pop(Stack *stack){
     if (isEmptyStack(stack))
     {
         printf("Stack Kosong\n");

@@ -46,10 +46,26 @@ void dequeue(Queue* q){
         Node *temp = q->head;
         q->head = q->head->next;
         free(temp);
-    }
-    
-    
+    }  
 }
+
+int dequeue2(Queue* q) {
+    if (q->head == NULL) {
+        // Queue kosong
+        return -1; // Bisa juga pakai nilai khusus lain yang menandakan kosong
+    }
+
+    Node* temp = q->head;
+    int val = temp->value;
+    q->head = q->head->next;
+    if (q->head == NULL) {
+        // Jika antrian jadi kosong, reset tail juga
+        q->tail = NULL;
+    }
+    free(temp);
+    return val;
+}
+
 // mengeluarkan sebuah elemen dari posisi paling depan
 int headQueue(Queue* q){
     if (isEmptyQueue(q))

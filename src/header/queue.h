@@ -21,10 +21,12 @@ void enqueue(Queue* q, int value);
 
 int lengthQueue( Queue* q);
 
-// memasukkan sebuah elemen dari posisi paling belakang
 void dequeue(Queue* q);
 
-// mengeluarkan sebuah elemen dari posisi paling depan
+// Mengeluarkan elemen posisi paling depan
+int dequeue2(Queue* q);
+
+// mengeluarkan sebuah elemen dari posisi paling depan lalu mereturn valuenya
 int headQueue(Queue* q);
 
 // mengembalikan elemen pada posisi paling depan queue
