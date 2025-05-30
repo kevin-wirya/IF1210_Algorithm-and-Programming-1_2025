@@ -127,6 +127,15 @@ void daftarDataCheckup(ListDin *User, int id) {
 }
 
 void checkup(Denah peta, ListDin *users, User *current_user) {
+    if (current_user == NULL) {
+        printf("Kamu harus login terlebih dahulu.\n");
+        return;
+    }
+
+    if(strcmp(current_user->role, "pasien") != 0) {
+        printf("Hey, kamu bukan pasien!\n");
+        return;
+    }
     int queue_capacity = 3;
     int roww = -1, coll = -1;
 
