@@ -200,6 +200,8 @@ void saveData(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_pe
 
     // Pasien yang sudah minum obat
     for (int i = 0; i < users->nEff; i++) {
+        bersihkanPerut(&users->buffer[i].perut);
+
         if (users->buffer[i].perut.top <= 0) continue;
 
         fprintf(configFile, "%d", users->buffer[i].id);

@@ -8,12 +8,13 @@ void initqueue(Queue *q){
 boolean isEmptyQueue( Queue *q){
     return q->head == NULL;
 }
+
 // mengembalikan 1 jika queue kosong
 boolean isFullQueue(Queue *q){ // gabisa penuh awowkkwkwk
     return FALSE;
 }
-// mengembalikan 1 jika queue penuh
 
+// mengembalikan 1 jika queue penuh
 void enqueue(Queue* q, int value){
     Node *newnode = CreateNewNode(value);
     if (isEmptyQueue(q))
@@ -27,9 +28,6 @@ void enqueue(Queue* q, int value){
     
 }
 // memasukkan sebuah elemen dari posisi paling belakang
-
-
-
 int lengthQueue(Queue *q){
     return CountAll(q->head);
 }

@@ -24,7 +24,6 @@ int main(int argc, char *argv[]){
     Denah denah_rumah_sakit;
     createDenah(&denah_rumah_sakit);
 
-
     system("clear"); // Clear terminal
     printASCIIArt("file/rsnimon.txt");
     // D03 - Load
@@ -59,10 +58,6 @@ int main(int argc, char *argv[]){
             printf("Masukkan Kode Ruangan yang ingin dilihat\n");
             scanf("%s", actions);
             lihatRuangan(&denah_rumah_sakit, actions, list_users);
-        }else if (strcmp(actions, "DIAGNOSIS") == 0) {
-            Diagnosis(&denah_rumah_sakit,&list_users,&list_penyakit,&current_user);
-        }else if (strcmp(actions, "NGOBATIN") == 0) {
-            Ngobatin(&denah_rumah_sakit,&list_users,list_obat_penyakit,list_penyakit,list_obat,&current_user);
         } else if (strcmp(actions, "LIHAT_USER") == 0) {
             // F07 - Lihat User, Lihat User (ID, Nama, Role, dan Penyakit) [Manajer]
             lihatUser(&list_users, current_user);
@@ -90,6 +85,12 @@ int main(int argc, char *argv[]){
         } else if (strcmp(actions, "ASSIGN_DOKTER") == 0) {
             // F10 - Tambah Dokter, Assign Dokter [Manajer]
             assignDokter(&denah_rumah_sakit, &list_users, current_user);
+        }else if (strcmp(actions, "DIAGNOSIS") == 0) {
+            // F11 - Diagnosis [Dokter]
+            diagnosis(&denah_rumah_sakit,&list_users,&list_penyakit,&current_user);
+        }else if (strcmp(actions, "NGOBATIN") == 0) {
+            // F12 - NGobatin [Dokter]
+            ngobatin(&denah_rumah_sakit,&list_users,list_obat_penyakit,list_penyakit,list_obat,&current_user);
         } else if (strcmp(actions, "DAFTAR_CHECKUP") == 0){
             // F14 - Daftar Checkup [Pasien]
             checkup(denah_rumah_sakit, &list_users, current_user);
@@ -98,10 +99,10 @@ int main(int argc, char *argv[]){
             antrianPasien(denah_rumah_sakit, list_users, &current_user);
         } else if (strcmp(actions, "MINUM_OBAT") == 0){
             // F16 - Minum Obat [Pasien]
-            minumObat(&list_users, &list_obat);
+            minumObat(current_user, list_obat);
         } else if (strcmp(actions, "PENAWAR") == 0){
             // F17 - Minum Penawar [Pasien]
-            minumPenawar(&list_users, &list_obat);
+            minumPenawar(current_user, list_obat);
         } else if (strcmp(actions, "EXIT") == 0) {
             // F16 - Exit [All]
             exitProgram(&list_users, &list_obat, &list_penyakit, &list_obat_penyakit, &denah_rumah_sakit);
@@ -140,8 +141,11 @@ int main(int argc, char *argv[]){
             printPenyakit(&list_penyakit);
         } else if (strcmp(actions, "PRINT_OBAT_PENYAKIT") == 0){
             printObatPenyakit(&list_obat_penyakit);
-        } 
-        
+        } else if (strcmp(actions, "PRINT_PERUT") == 0){
+            printPerutPasien(*current_user);
+        } else if (strcmp(actions, "PRINT_INVENTORY") == 0) {
+            printInventory(current_user, list_obat);
+        }
         
 
         // Input command dari pengguna program tidak tersedia

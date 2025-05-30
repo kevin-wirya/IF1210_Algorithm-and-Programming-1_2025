@@ -127,18 +127,19 @@ char* findNameById(ListDin *users, int id) {
     return NULL;
 }
 
-void printPerutPasien(User u) {
-    printf("Isi perut pasien ID %d (dari atas):\n", u.id);
+// Melakukn print pada isi perut pasien
+void printPerutPasien(User current_user) {
+    printf("Isi perut pasien ID %d (dari atas):\n", current_user.id);
 
-    if (isEmptyStack(&u.perut)) {
+    if (isEmptyStack(&current_user.perut)) {
         printf("  Isi perut kosong.\n");
         return;
     }
 
     // Cek apakah semua isi stack adalah 0
     boolean kosong = TRUE;
-    for (int i = 0; i <= u.perut.top; i++) {
-        if (u.perut.arr[i] != 0) {
+    for (int i = 0; i <= current_user.perut.top; i++) {
+        if (current_user.perut.arr[i] != 0) {
             kosong = FALSE;
             break;
         }
@@ -149,11 +150,38 @@ void printPerutPasien(User u) {
         return;
     }
 
-    // Cetak isi stack seperti biasa
-    for (int i = u.perut.top; i >= 0; i--) {
-        printf("  %d\n", u.perut.arr[i]);
+    // Kalau ada isi valid, cetak dari atas ke bawah
+    for (int i = current_user.perut.top; i >= 0; i--) {
+        if (current_user.perut.arr[i] != 0) {
+            printf("  %d\n", current_user.perut.arr[i]);
+        }
     }
 }
+
+
+// Cetak isi stack dari top ke bawah, tapi skip yang 0
+void bersihkanPerut(Stack *perut) {
+    Stack temp;
+    initStack(&temp);  // reset stack sementara
+
+    // Salin semua elemen != 0 ke stack sementara
+    for (int i = 0; i <= perut->top; i++) {
+        if (perut->arr[i] != 0) {
+            push(&temp, perut->arr[i]);
+        }
+    }
+
+    // Reset stack asli
+    initStack(perut);
+
+    // Salin kembali dari temp ke perut
+    for (int i = 0; i <= temp.top; i++) {
+        push(perut, temp.arr[i]);
+    }
+}
+
+
+
 
 
 

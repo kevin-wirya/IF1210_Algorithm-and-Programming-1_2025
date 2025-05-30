@@ -20,4 +20,6 @@ void loadObat(const char* filename, ListStatObat* list_obat);
 
 void printObat(ListStatObat* obatList);
 
+int searchObatByID(ListStatObat list, int id);
+
 #endif

@@ -66,7 +66,7 @@ void registerPasien(ListDin* users, int* userCount, int* capacity, Set* username
     createInventory(&newUser.inventory);
 
     // Inisialisasi stack perut kosong
-    initstack(&newUser.perut);
+    initStack(&newUser.perut);
 
     users->buffer[*userCount] = newUser;
     (*userCount)++;

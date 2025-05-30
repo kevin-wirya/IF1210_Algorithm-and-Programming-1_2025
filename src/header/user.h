@@ -67,4 +67,6 @@ void printPerutPasien(User u);
 /* Melakukan print terhadap List Dinamik saat ini sesuai banyak user */
 void printUsers(ListDin* users, int userCount);
 
+/* Bersihkan isi perut pasien */
+void bersihkanPerut(Stack *perut);
 #endif
