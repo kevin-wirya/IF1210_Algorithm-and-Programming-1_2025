@@ -128,8 +128,8 @@ char* findNameById(ListDin *users, int id) {
 }
 
 // Melakukn print pada isi perut pasien
-void printPerutPasien(User current_user) {
-    printf("Isi perut pasien ID %d (dari atas):\n", current_user.id);
+void printPerutPasien(User current_user, ListStatObat list_obat) {
+    printf("Isi perut pasien ID %d (dari paling baru diminum):\n", current_user.id);
 
     if (isEmptyStack(&current_user.perut)) {
         printf("  Isi perut kosong.\n");
@@ -152,8 +152,14 @@ void printPerutPasien(User current_user) {
 
     // Kalau ada isi valid, cetak dari atas ke bawah
     for (int i = current_user.perut.top; i >= 0; i--) {
-        if (current_user.perut.arr[i] != 0) {
-            printf("  %d\n", current_user.perut.arr[i]);
+        int id = current_user.perut.arr[i];
+        if (id != 0) {
+            int idx = searchObatByID(list_obat, id);
+            if (idx != -1) {
+                printf("  ID: %d, Nama: %s\n", id, list_obat.buffer[idx].nama_obat);
+            } else {
+                printf("  ID: %d, Nama: Tidak ditemukan di daftar obat\n", id);
+            }
         }
     }
 }

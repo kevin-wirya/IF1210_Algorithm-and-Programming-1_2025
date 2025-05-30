@@ -62,7 +62,7 @@ User* findUserById(ListDin* users, int id);
 char* findNameById(ListDin *users, int id);
 
 /* Melakukan print pada isi obat yang telah dikonsumsi pasien */ 
-void printPerutPasien(User u);
+void printPerutPasien(User u, ListStatObat list_obat);
 
 /* Melakukan print terhadap List Dinamik saat ini sesuai banyak user */
 void printUsers(ListDin* users, int userCount);
