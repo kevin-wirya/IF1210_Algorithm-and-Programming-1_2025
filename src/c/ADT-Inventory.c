@@ -62,6 +62,11 @@ void removeFromInventory(Inventory *inv, int index){
 
 // Melakukan print untuk isi inventory pasien
 void printInventory(User* current_user, ListStatObat list_obat) {
+    if(strcmp(current_user->role, "pasien") != 0) {
+        printf("Hanya pasien yang dapat melihat inventory. Kamu bukan pasien!\n");
+        return;
+    }
+    
     if (current_user->inventory.arr == NULL || current_user->inventory.actualCapacity == 0) {
         printf("Inventory kosong.\n");
         return;

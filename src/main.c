@@ -93,7 +93,7 @@ int main(int argc, char *argv[]){
             ngobatin(&denah_rumah_sakit,&list_users,list_obat_penyakit,list_penyakit,list_obat,&current_user);
         } else if (strcmp(actions, "DAFTAR_CHECKUP") == 0){
             // F14 - Daftar Checkup [Pasien]
-            checkup(denah_rumah_sakit, &list_users, current_user);
+            checkup(&denah_rumah_sakit, &list_users, current_user);
         } else if (strcmp(actions, "ANTRIAN") == 0){
             // F15 - Antrian Saya! [Pasien]
             antrianPasien(denah_rumah_sakit, list_users, &current_user);
