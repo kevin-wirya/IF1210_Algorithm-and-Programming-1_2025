@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-void minumObat(ListDin *users, ListStatObat* list_obat);
+void minumObat(User *cur_user, ListStatObat lso);
 
 #endif
