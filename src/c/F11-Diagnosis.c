@@ -63,7 +63,7 @@ void diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, Use
     }
     if (idUsertemp > peta->maxIDpasien)
     {
-        peta->maxIDpasien = idUser; // untuk membantu proses realokasi memori, agar tidak menghapus data pasien yang sudah ada
+        peta->maxIDpasien = idUsertemp; // untuk membantu proses realokasi memori, agar tidak menghapus data pasien yang sudah ada
     }
     
     for (int i = 1; i <= list_penyakit->nEff; i++)
