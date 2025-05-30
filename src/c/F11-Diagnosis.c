@@ -56,9 +56,6 @@ void diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, Use
     if (peta->status_pasien[idUsertemp-1] == 2)
     {
         printf("Pasien sedang melakukan pengobatan, pasien harus sudah sembuh dari penyakit sebelumnya.\n");
-        Node *temporary =peta->dalam_ruangan[row-1][col-1].head;
-        peta->dalam_ruangan[row-1][col-1].head = peta->dalam_ruangan[row-1][col-1].head->next; // pasien dikeluarkan dari antrian karena telah diobati
-        free(temporary);
         return;
     }
     if (idUsertemp > peta->maxIDpasien)
