@@ -3,9 +3,4 @@ obat_id;penyakit_id;urutan_minum
 2;1;2
 3;2;1
 4;3;1
-<<<<<<< HEAD
 5;4;1
-=======
-5;4;1
-6;2;2
->>>>>>> bc0e1a12c3d5826fc9f08ed0f2c88b74cd09a810
