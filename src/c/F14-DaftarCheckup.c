@@ -27,9 +27,9 @@ void daftarDataCheckup(ListDin *User, int id) {
     while (1) {
         printf("Tekanan Darah (sistol/diastol, contoh 120 80): ");
         if (scanf(" %d %d", &tekanan_darah_sistolik, &tekanan_darah_diastolik) != 2
-            || tekanan_darah_sistolik < 0 || tekanan_darah_diastolik < 0
+            || tekanan_darah_sistolik < 1 || tekanan_darah_diastolik < 1
             || tekanan_darah_sistolik > 200 || tekanan_darah_diastolik > 200) {
-            printf("Tekanan darah harus berupa angka positif dan di antara 0 hingga 200.\n");
+            printf("Tekanan darah harus berupa angka positif dan di antara 1 hingga 200.\n");
             while(getchar() != '\n'); 
         } else {
             break;
@@ -39,8 +39,8 @@ void daftarDataCheckup(ListDin *User, int id) {
     // Detak Jantung
     while (1) {
         printf("Detak Jantung (bpm): ");
-        if (scanf(" %d", &detak_jantung) != 1 || detak_jantung < 0 || detak_jantung > 220) {
-            printf("Detak jantung harus berupa angka positif dan di antara 0 hingga 220 bpm.\n");
+        if (scanf(" %d", &detak_jantung) != 1 || detak_jantung < 1 || detak_jantung > 220) {
+            printf("Detak jantung harus berupa angka positif dan di antara 1 hingga 220 bpm.\n");
             while(getchar() != '\n');
         } else {
             break;
@@ -50,8 +50,8 @@ void daftarDataCheckup(ListDin *User, int id) {
     // Saturasi Oksigen
     while (1) {
         printf("Saturasi Oksigen (%%): ");
-        if (scanf(" %f", &saturasi_oksigen) != 1 || saturasi_oksigen < 0.0 || saturasi_oksigen > 100.0) {
-            printf("Saturasi oksigen harus berupa angka positif dan di antara 0.0 hingga 100.0.\n");
+        if (scanf(" %f", &saturasi_oksigen) != 1 || saturasi_oksigen < 1.0 || saturasi_oksigen > 100.0) {
+            printf("Saturasi oksigen harus berupa angka positif dan di antara 1.0 hingga 100.0.\n");
             while(getchar() != '\n');
         } else {
             break;
@@ -61,8 +61,8 @@ void daftarDataCheckup(ListDin *User, int id) {
     // Kadar Gula Darah
     while (1) {
         printf("Kadar Gula Darah (mg/dL): ");
-        if (scanf(" %d", &kadar_gula_darah) != 1 || kadar_gula_darah < 0 || kadar_gula_darah > 1000) {
-            printf("Kadar gula darah harus berupa angka positif dan di antara 0 hingga 1000 mg/dL.\n");
+        if (scanf(" %d", &kadar_gula_darah) != 1 || kadar_gula_darah < 1 || kadar_gula_darah > 1000) {
+            printf("Kadar gula darah harus berupa angka positif dan di antara 1 hingga 1000 mg/dL.\n");
             while(getchar() != '\n');
         } else {
             break;
