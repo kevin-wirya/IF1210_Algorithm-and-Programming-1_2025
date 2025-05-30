@@ -45,5 +45,5 @@ void minumObat(User* current_user, ListStatObat list_obat) {
 
     char* nama_obat = list_obat.buffer[idx_obat].nama_obat;
 
-    printf("Obat %s berhasil diminum!\n", nama_obat);
+    printf("Obat berhasil diminum! obat: %s\n", nama_obat);
 }

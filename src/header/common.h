@@ -46,4 +46,5 @@
 #include "ascii-art.h"
 #include "minum-obat.h"
 #include "minum-penawar.h"
+#include "pulang.h"
 #endif
