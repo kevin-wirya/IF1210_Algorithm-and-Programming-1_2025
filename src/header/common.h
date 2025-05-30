@@ -44,5 +44,6 @@
 #include "lihat-user.h"
 #include "cari-user.h"
 #include "ascii-art.h"
-
+#include "minum-obat.h"
+#include "minum-penawar.h"
 #endif

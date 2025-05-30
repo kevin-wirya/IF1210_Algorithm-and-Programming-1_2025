@@ -3,6 +3,7 @@
 
 #include "common.h"
 
-void minumObat(User *cur_user, ListStatObat lso);
+/* Pasien Meminum obat */
+void minumObat(User *current_user, ListStatObat list_obat);
 
 #endif

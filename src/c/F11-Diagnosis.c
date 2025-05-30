@@ -1,6 +1,6 @@
 #include "common.h"
 
-void Diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, User** currentuser){
+void diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, User** currentuser){
     if ((*currentuser) == NULL)
     {
         printf("Login terlebih dahulu!\n");

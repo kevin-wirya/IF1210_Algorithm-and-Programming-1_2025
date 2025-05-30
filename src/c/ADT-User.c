@@ -66,6 +66,14 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
         user.kadar_kolesterol = atoi(fields[13]);
         user.trombosit = atoi(fields[14]);
 
+        user.inventory.actualCapacity = 1;   
+        user.inventory.arr = malloc(sizeof(Queue) * user.inventory.actualCapacity);
+        for (int i = 0; i < user.inventory.actualCapacity; i++) {
+            initQueue(&user.inventory.arr[i]);
+        }
+
+        initStack(&user.perut); 
+
         users->buffer[*userCount] = user;
         addToSet(usernameSet, user.username);
         (*userCount)++; 
@@ -127,18 +135,19 @@ char* findNameById(ListDin *users, int id) {
     return NULL;
 }
 
-void printPerutPasien(User u) {
-    printf("Isi perut pasien ID %d (dari atas):\n", u.id);
+// Melakukn print pada isi perut pasien
+void printPerutPasien(User current_user, ListStatObat list_obat) {
+    printf("Isi perut pasien ID %d (dari paling baru diminum):\n", current_user.id);
 
-    if (isEmptyStack(&u.perut)) {
+    if (isEmptyStack(&current_user.perut)) {
         printf("  Isi perut kosong.\n");
         return;
     }
 
     // Cek apakah semua isi stack adalah 0
     boolean kosong = TRUE;
-    for (int i = 0; i <= u.perut.top; i++) {
-        if (u.perut.arr[i] != 0) {
+    for (int i = 0; i <= current_user.perut.top; i++) {
+        if (current_user.perut.arr[i] != 0) {
             kosong = FALSE;
             break;
         }
@@ -149,11 +158,39 @@ void printPerutPasien(User u) {
         return;
     }
 
-    // Cetak isi stack seperti biasa
-    for (int i = u.perut.top; i >= 0; i--) {
-        printf("  %d\n", u.perut.arr[i]);
+    // Kalau ada isi valid, cetak dari atas ke bawah
+    for (int i = current_user.perut.top; i >= 0; i--) {
+        int id = current_user.perut.arr[i];
+        if (id != 0) {
+            int idx = searchObatByID(list_obat, id);
+            if (idx != -1) {
+                printf("  ID: %d, Nama: %s\n", id, list_obat.buffer[idx].nama_obat);
+            } else {
+                printf("  ID: %d, Nama: Tidak ditemukan di daftar obat\n", id);
+            }
+        }
     }
 }
+
+void bersihkanPerut(Stack *perut) {
+    Stack temp;
+    initStack(&temp); 
+
+    for (int i = 0; i <= perut->top; i++) {
+        if (perut->arr[i] != 0) {
+            push(&temp, perut->arr[i]);
+        }
+    }
+
+    initStack(perut);
+
+    for (int i = 0; i <= temp.top; i++) {
+        push(perut, temp.arr[i]);
+    }
+}
+
+
+
 
 
 

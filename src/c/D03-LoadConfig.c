@@ -123,28 +123,19 @@ void loadConfig(const char* filename, Denah* denah, ListDin* users) {
                 continue;
             }
 
-            // Clear inventory lama
+            // Clear inventory lama jika perlu
             if (u->inventory.arr != NULL) {
-                for (int k = 0; k < u->inventory.actualCapacity; k++) {
-                    clearQueue(&u->inventory.arr[k]);
-                }
-                free(u->inventory.arr); 
-                u->inventory.arr = NULL;
-                u->inventory.actualCapacity = 0;
+                clearQueue(&u->inventory.arr[0]);
+            } else {
+                u->inventory.arr = malloc(sizeof(Queue)); // hanya satu queue per pasien
             }
 
-            // Alloc inventory baru
-            u->inventory.arr = malloc((count - 1) * sizeof(Queue));
-            if (u->inventory.arr == NULL) {
-                printf("Gagal alokasi memori inventory untuk user %d\n", id_pasien);
-                continue;
-            }
-            u->inventory.actualCapacity = count - 1;
+            u->inventory.actualCapacity = 1; // satu antrean
+            initQueue(&u->inventory.arr[0]);
 
-            // Isi inventory
+            // Masukkan semua obat ke queue pasien tersebut
             for (int j = 1; j < count; j++) {
-                initqueue(&u->inventory.arr[j - 1]);
-                enqueue(&u->inventory.arr[j - 1], data[j]);
+                enqueue(&u->inventory.arr[0], data[j]);
             }
         }
     }
@@ -169,7 +160,7 @@ void loadConfig(const char* filename, Denah* denah, ListDin* users) {
                 continue;
             }
 
-            initstack(&u->perut);
+            initStack(&u->perut);
 
             // Push dari data[1] sampai data[count - 1]
             for (int j = 1; j < count; j++) {

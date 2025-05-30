@@ -2,7 +2,7 @@
 #define NGOBATIN_H
 #include "common.h"
 
-void Ngobatin(Denah *peta,
+void ngobatin(Denah *peta,
 ListDin* users, 
 ListStatObatPenyakit list_obat, 
 ListStatPenyakit list_penyakit,

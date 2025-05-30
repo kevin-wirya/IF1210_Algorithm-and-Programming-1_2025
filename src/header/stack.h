@@ -9,7 +9,7 @@ typedef struct {
 } Stack;  
 
 // inisialisasi stack
-void initstack(Stack *stack);
+void initStack(Stack *stack);
 
 // mengembalikan 1 apabila stack kosong
 boolean isEmptyStack(Stack *stack);

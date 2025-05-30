@@ -41,3 +41,13 @@ void printObat(ListStatObat* obatList) {
     }
 }
 
+/* Mencari suatu obat pada ListStatObat berdasarkan id */
+int searchObatByID(ListStatObat list, int id) {
+    for (int i = 0; i < list.nEff; i++) {
+        if (list.buffer[i].obat_id == id) {
+            return i; 
+        }
+    }
+    return -1;
+}
+

@@ -1,16 +1,19 @@
 #include "common.h"
 
-void initstack(Stack *stack){
+// Menginisialisasi stack
+void initStack(Stack *stack){
     stack->top = -1;
 }
-
+// Mengecek apakah stack kosong
 boolean isEmptyStack(Stack *stack){
     return stack->top == -1;
 }
+
 // mengembalikan 1 apabila stack kosong
 boolean isFullStack(Stack *stack){
     return stack->top == MAX_SIZE -1;
 }
+
 // Mengembalikan 1 (true) apabila stack penuh
 void push(Stack *stack, int val){
     if (isFullStack(stack))
@@ -20,6 +23,7 @@ void push(Stack *stack, int val){
     }
     stack->arr[++stack->top] = val;
 }
+
 //Menambahkan val di posisi paling atas stack
 int pop (Stack *stack){
     if (isEmptyStack(stack))
@@ -41,6 +45,8 @@ int peekStack(Stack *stack){
     
     return stack->arr[stack->top];
 }
+
+// Melakukan print pada stack
 void printStack(Stack s){
     for (int i = s.top; i > -1; i--)
     {
@@ -54,4 +60,3 @@ void printStack(Stack s){
     }
     
 }
-// Mengembalikan nilai paling atas pada stack

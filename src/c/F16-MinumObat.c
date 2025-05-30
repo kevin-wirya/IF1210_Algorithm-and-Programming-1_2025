@@ -1,41 +1,49 @@
-#include "../header/common.h"
+#include "common.h"
 
-void minumObat(User *cur_user, ListStatObat list_obat){
-	while (cur_user->inventory.actualCapacity > 0) {
-		printf("========== DAFTAR OBAT ==========\n");
-		printInventory(*cur_user);
+void minumObat(User* current_user, ListStatObat list_obat) {
+    if (current_user == NULL) {
+        printf("Kamu harus login terlebih dahulu.\n");
+        return;
+    }
 
-		// Mengambil input nomor obat untuk diminum
-		int choice;
-		printf("\n\n>>> Pilih obat untuk diminum: ");
-		scanf("%d", &choice);
+    if(strcmp(current_user->role, "pasien") != 0) {
+        printf("Hey, kamu bukan pasien!\n");
+        return;
+    }
 
-		// Looping jika input nomor obat salah
-		while (choice > cur_user->inventory.actualCapacity || choice <= 0){
-			printf("\n\nPilihan nomor tidak tersedia!\n\n");
-			printf("Pilih obat untuk diminum: ");
-			scanf("%d", &choice);
-		}	
+    if (current_user->inventory.arr == NULL || current_user->inventory.actualCapacity == 0) {
+        printf("Kamu tidak memiliki obat.\n");
+        return;
+    }
 
-		// Mencari dan mengambil id obat dari inventory
-		for (int i = 0; i < choice - 1; i++) {
-			Node temp = *cur_user->inventory.arr->head;
-			dequeue(cur_user->inventory.arr);
-			enqueue(cur_user->inventory.arr, temp.value);
-		}
-		int cur_id = cur_user->inventory.arr->head->value;
-		dequeue(cur_user->inventory.arr);
+    Queue* inv = &current_user->inventory.arr[0];
 
-		// Mencari nama obat untuk diprint
-		push(&cur_user->perut, cur_id);
-		for(int i = 0; i < lso.nEff; i++){
-			if(list_obat.buffer[i].obat_id == cur_id){
-				printf("GULPPP... %s berhasil diminum!!", list_obat.buffer[i].nama_obat);
-			}
-		}
-	} 
+    if (inv->head == NULL) {
+        printf("Kamu tidak memiliki obat.\n");
+        return;
+    }
 
-	// Jika tidak ada obat yang perlu diminum lagi
-	printf("========== DAFTAR OBAT ==========\n");
-	printf("- Tidak ada -");
+    printInventory(current_user, list_obat);
+
+    printf("Masukkan ID obat yang ingin diminum: ");
+    int id;
+    scanf("%d", &id);
+
+    int idx_obat = searchObatByID(list_obat, id);
+    if (idx_obat == -1) {
+        printf("Obat dengan ID %d tidak ditemukan di daftar obat.\n", id);
+        return;
+    }
+
+    if (!deleteInventoryByID(inv, id)) {
+        printf("Obat dengan ID %d tidak ditemukan di inventory kamu.\n", id);
+        return;
+    }
+
+    // Asumsikan Stack perut push int id obat
+    push(&current_user->perut, id);
+
+    char* nama_obat = list_obat.buffer[idx_obat].nama_obat;
+
+    printf("Obat %s berhasil diminum!\n", nama_obat);
 }

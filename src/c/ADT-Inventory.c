@@ -10,7 +10,7 @@ void createInventory(Inventory *inv){
     
     for (int i = 0; i < 100; i++)
     {
-        initqueue(&inv->arr[i]);  // gunakan indeks i
+        initQueue(&inv->arr[i]);  // gunakan indeks i
     }
     inv->actualCapacity = 100;
 }
@@ -61,37 +61,41 @@ void removeFromInventory(Inventory *inv, int index){
 }
 
 // Melakukan print untuk isi inventory pasien
-void printInventory(User u) {
-    printf("Inventory pasien ID %d:\n", u.id);
+void printInventory(User* current_user, ListStatObat list_obat) {
+    if (current_user->inventory.arr == NULL || current_user->inventory.actualCapacity == 0) {
+        printf("Inventory kosong.\n");
+        return;
+    }
+    
+    Queue* q = &current_user->inventory.arr[0];  // ambil pointer ke queue
+    Node* curr = q->head;
 
-    if (u.inventory.arr == NULL || u.inventory.actualCapacity == 0) {
-        printf("  Inventory kosong.\n");
+    if (curr == NULL) {
+        printf("Inventory kosong.\n");
         return;
     }
 
-    for (int i = 0; i < u.inventory.actualCapacity; i++) {
-        printf("  Obat ke-%d: ", i + 1);
-
-        Queue q = u.inventory.arr[i];
-        if (q.head == NULL) {
-            printf("Kosong\n");
+    int count = 1;
+    printf("Isi inventory kamu:\n");
+    while (curr != NULL) {
+        int id = curr->value;
+        int idx = searchObatByID(list_obat, id);
+        if (idx != -1) {
+            printf("%d. ID: %d, Nama: %s\n", count, id, list_obat.buffer[idx].nama_obat);
         } else {
-            Node* curr = q.head;
-            while (curr != NULL) {
-                printf("%d ", curr->value);
-                curr = curr->next;
-            }
-            printf("\n");
+            printf("%d. ID: %d, Nama: Tidak ditemukan di daftar obat\n", count, id);
         }
+        count++;
+        curr = curr->next;
     }
 }
+
 
 // Ambil obat dari queue inventory pasien
 int getInventoryPasien(Inventory *inv, int idx) {
     if (inv == NULL || inv->arr == NULL) return -1;
 
-    Queue *q = &inv->arr[0];  // ambil queue pasien (asumsi index 0)
-
+    Queue *q = &inv->arr[0];
     Node *current = q->head;
     int pos = 0;
 
@@ -102,8 +106,31 @@ int getInventoryPasien(Inventory *inv, int idx) {
         current = current->next;
         pos++;
     }
-
-    // idx di luar panjang queue
     return -1;
 }
+
+
+// Menghapus suatu obat pada Inventory berdasarkan ID
+boolean  deleteInventoryByID(Queue* q, int id) {
+    Node* curr = q->head;
+    Node* prev = NULL;
+
+    while (curr != NULL) {
+        if (curr->value == id) {
+            if (prev == NULL) {
+                q->head = curr->next;
+                if (q->head == NULL) q->tail = NULL;
+            } else {
+                prev->next = curr->next;
+                if (curr == q->tail) q->tail = prev;
+            }
+            free(curr);
+            return TRUE;
+        }
+        prev = curr;
+        curr = curr->next;
+    }
+    return FALSE; // Tidak ditemukan
+}
+
 

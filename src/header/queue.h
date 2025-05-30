@@ -8,7 +8,7 @@ typedef struct {
     Node* tail;    
 } Queue;  
 
-void initqueue(Queue *q);
+void initQueue(Queue *q);
 
 //inisialisasi queue
 boolean isEmptyQueue( Queue *q);
