@@ -38,6 +38,10 @@ void saveData(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_pe
 
     for (int i = 0; i < users->nEff; i++) {
         User u = users->buffer[i];
+        if (u.id == 0) {
+            continue; 
+        }
+
         if(strcmp(u.role, "pasien") == 0) {
             fprintf(userFile, "%d;%s;%s;%s;%s;%.1f;%d;%d;%d;%.1f;%d;%.1f;%d;%d;%d\n",
             u.id, u.username, u.password, u.role, u.riwayat_penyakit, u.suhu_tubuh, u.tekanan_darah_sistolik,
@@ -86,6 +90,10 @@ void saveData(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_pe
 
     for (int i = 0; i < list_penyakit->nEff; i++) {
         Penyakit p = list_penyakit->buffer[i];
+        if (p.id == 0) {
+            continue;
+        }
+
         fprintf(penyakitFile, "%d;%s;%.2f;%.2f;%d;%d;%d;%d;%d;%d;%.2f;%.2f;%d;%d;%.2f;%.2f;%d;%d;%d;%d;%d;%d\n",
             p.id, p.nama_penyakit, p.suhu_tubuh_min, p.suhu_tubuh_max,
             p.tekanan_darah_sistolik_min, p.tekanan_darah_sistolik_max,
@@ -164,16 +172,16 @@ void saveData(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_pe
     }
 
     // Banyak pasien yang punya obat di inventory
-    int pasienPunyaObat = 0;
+    int pasien_dengan_obat = 0;
     for (int i = 0; i < users->nEff; i++) {
         if (users->buffer[i].inventory.arr != NULL) {
             int lenInv = inventoryLength(&users->buffer[i].inventory);
             if (lenInv > 0) {
-                pasienPunyaObat++;
+                pasien_dengan_obat++;
             }
         }
     }
-    fprintf(configFile, "%d\n", pasienPunyaObat);
+    fprintf(configFile, "%d\n", pasien_dengan_obat);
 
     // Pasien dengan inventory terisi
     for (int i = 0; i < users->nEff; i++) {
@@ -190,19 +198,19 @@ void saveData(ListDin* users, ListStatObat* list_obat, ListStatPenyakit* list_pe
     }
 
     // Banyak pasien yang telah minum obat
-    int pasienPunyaPerut = 0;
+    int pasien_dengan_perut_terisi = 0;
     for (int i = 0; i < users->nEff; i++) {
-        if (users->buffer[i].perut.top > 0) {
-            pasienPunyaPerut++;
+        if (users->buffer[i].perut.top >= 0) {
+            pasien_dengan_perut_terisi++;
         }
     }
-    fprintf(configFile, "%d\n", pasienPunyaPerut);
+    fprintf(configFile, "%d\n", pasien_dengan_perut_terisi);
 
     // Pasien yang sudah minum obat
     for (int i = 0; i < users->nEff; i++) {
         bersihkanPerut(&users->buffer[i].perut);
 
-        if (users->buffer[i].perut.top <= 0) continue;
+        if (users->buffer[i].perut.top < 0) continue;
 
         fprintf(configFile, "%d", users->buffer[i].id);
         // Print isi perut User dari bawah ke atas

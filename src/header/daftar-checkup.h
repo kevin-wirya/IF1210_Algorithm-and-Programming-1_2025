@@ -7,6 +7,6 @@
 void daftarDataCheckup(ListDin *User, int id);
 
 /* Melakukan validasi dan alokasi User setelah mengisikan data */
-void checkup(Denah peta, ListDin *users, User *current_user);
+void checkup(Denah* peta, ListDin *users, User *current_user);
 
 #endif

@@ -73,7 +73,7 @@ void lihatPasien(ListDin *users, User *current_user) {
     sortUser(temp, count, by, order);
     printHeaderPasien();
     for (int i = 0; i < count; i++) {
-        printf("%d  | %-8s | %s\n", temp[i].id, temp[i].username, temp[i].riwayat_penyakit);
+        printf("%-4d  | %-20s | %s\n", temp[i].id, temp[i].username, temp[i].riwayat_penyakit);
     }
 
     free(temp);
@@ -95,10 +95,10 @@ void lihatDokter(ListDin *users, User *current_user) {
         }
     }
     sortUser(temp, count, by, order);
-    printf("ID | Nama\n");
-    printf("-------------\n");
+    printf("ID   | Nama              \n");
+    printf("---------------------------n");
     for (int i = 0; i < count; i++) {
-        printf("%d  | %s\n", temp[i].id, temp[i].username);
+        printf("%-4d  | %-20s\n", temp[i].id, temp[i].username);
     }
 
     free(temp);

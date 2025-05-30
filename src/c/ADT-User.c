@@ -135,12 +135,25 @@ char* findNameById(ListDin *users, int id) {
     return NULL;
 }
 
+/* Mencari indeks dari suatu User pada ListDin berdasarkan Id */
+int indexOfId(ListDin users, int id) {
+    for (int i = 0; i < users.nEff; i++) {
+        if (users.buffer[i].id == id) return i;
+    }
+    return -1; // tidak ditemukan
+}
+
 // Melakukn print pada isi perut pasien
 void printPerutPasien(User current_user, ListStatObat list_obat) {
+    if(strcmp(current_user.role, "pasien") != 0) {
+        printf("Hanya pasien yang dapat melihat isi perut. Kamu bukan pasien!\n");
+        return;
+    }   
+
     printf("Isi perut pasien ID %d (dari paling baru diminum):\n", current_user.id);
 
     if (isEmptyStack(&current_user.perut)) {
-        printf("  Isi perut kosong.\n");
+        printf("Isi perut kosong.\n");
         return;
     }
 

@@ -6,7 +6,7 @@ void minumObat(User* current_user, ListStatObat list_obat) {
         return;
     }
 
-    if(strcmp(current_user->role, "pasien") != 0) {
+    if (strcmp(current_user->role, "pasien") != 0) {
         printf("Hey, kamu bukan pasien!\n");
         return;
     }
@@ -23,27 +23,63 @@ void minumObat(User* current_user, ListStatObat list_obat) {
         return;
     }
 
-    printInventory(current_user, list_obat);
+    // Menampilkan daftar obat
+    printf("\n============ DAFTAR OBAT ============\n");
 
-    printf("Masukkan ID obat yang ingin diminum: ");
-    int id;
-    scanf("%d", &id);
+    Node* node = inv->head;
+    int count = 1;
+    while (node != NULL) {
+        int idx_obat = searchObatByID(list_obat, node->value);
+        if (idx_obat != -1) {
+            printf("%d. %s\n", count, list_obat.buffer[idx_obat].nama_obat);
+        } else {
+            printf("%d. <Obat tidak dikenal>\n", count);
+        }
+        count++;
+        node = node->next;
+    }
 
-    int idx_obat = searchObatByID(list_obat, id);
-    if (idx_obat == -1) {
-        printf("Obat dengan ID %d tidak ditemukan di daftar obat.\n", id);
+    if (count == 1) {
+        printf("Tidak ada obat di inventory.\n");
         return;
     }
 
-    if (!deleteInventoryByID(inv, id)) {
-        printf("Obat dengan ID %d tidak ditemukan di inventory kamu.\n", id);
+    printf("\nPilih obat untuk diminum: ");
+    int pilihan;
+    scanf("%d", &pilihan);
+
+    if (pilihan <= 0 || pilihan >= count) {
+        printf("\nPilihan nomor tidak tersedia!\n");
         return;
     }
 
-    // Asumsikan Stack perut push int id obat
-    push(&current_user->perut, id);
+    // Ambil obat ke-pilihan dari queue
+    Node* prev = NULL;
+    node = inv->head;
+    for (int i = 1; i < pilihan; i++) {
+        prev = node;
+        node = node->next;
+    }
 
-    char* nama_obat = list_obat.buffer[idx_obat].nama_obat;
+    int id_obat = node->value;
+    int idx_obat = searchObatByID(list_obat, id_obat);
+    char* nama_obat = (idx_obat != -1) ? list_obat.buffer[idx_obat].nama_obat : "<Obat tidak dikenal>";
 
-    printf("Obat berhasil diminum! obat: %s\n", nama_obat);
+    // Hapus node dari queue
+    if (prev == NULL) {
+        // Obat ada di head
+        dequeue(inv);
+    } else {
+        prev->next = node->next;
+        if (node == inv->tail) {
+            inv->tail = prev;
+        }
+        free(node);
+    }
+
+    // Masukkan ke stack perut
+    push(&current_user->perut, id_obat);
+
+    printf("\nGLEKGLEKGLEK... %s berhasil diminum!!!\n", nama_obat);
 }
+
