@@ -50,7 +50,7 @@ void registerPasien(ListDin* users, int* userCount, int* capacity, Set* username
     strcpy(newUser.role, "pasien");
 
     // Data medis diinisialisasi menjadi 0
-    strcpy(newUser.riwayat_penyakit, "-");
+    strcpy(newUser.riwayat_penyakit, "");
     newUser.suhu_tubuh = 0.0;
     newUser.tekanan_darah_sistolik = 0;
     newUser.tekanan_darah_diastolik = 0;

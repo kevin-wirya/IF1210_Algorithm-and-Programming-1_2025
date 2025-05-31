@@ -53,7 +53,7 @@ void resetUserData(User* user) {
     }
 
     // Data medis diinisialisasi menjadi 0
-    strcpy(user->riwayat_penyakit, "-");
+    strcpy(user->riwayat_penyakit, "");
     user->suhu_tubuh = 0.0;
     user->tekanan_darah_sistolik = 0;
     user->tekanan_darah_diastolik = 0;
