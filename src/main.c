@@ -131,19 +131,18 @@ int main(int argc, char *argv[]){
         } else if (strcmp(actions, "PINDAH_DOKTER") == 0) {
             // B02 - Denah Dinamis, Pindahkan Dokter [Manajer]
             pindahDokter(&denah_rumah_sakit, current_user);
-        } 
         
         
         
         // Fitur Tambahan untuk Pengecekan
-        else if (strcmp(actions, "PRINT_USER") == 0){
-            printUsers(&list_users, user_count);
-        } else if (strcmp(actions, "PRINT_OBAT") == 0){
-            printObat(&list_obat);
-        } else if (strcmp(actions, "PRINT_PENYAKIT") == 0){
-            printPenyakit(&list_penyakit);
-        } else if (strcmp(actions, "PRINT_OBAT_PENYAKIT") == 0){
-            printObatPenyakit(&list_obat_penyakit);
+        // } else if (strcmp(actions, "PRINT_USER") == 0){
+        //     printUsers(&list_users, user_count);
+        // } else if (strcmp(actions, "PRINT_OBAT") == 0){
+        //     printObat(&list_obat);
+        // } else if (strcmp(actions, "PRINT_PENYAKIT") == 0){
+        //     printPenyakit(&list_penyakit);
+        // } else if (strcmp(actions, "PRINT_OBAT_PENYAKIT") == 0){
+        //     printObatPenyakit(&list_obat_penyakit);
         } else if (strcmp(actions, "CEK_PERUT") == 0){
             printPerutPasien(*current_user, list_obat);
         } else if (strcmp(actions, "CEK_INVENTORY") == 0) {
