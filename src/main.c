@@ -46,7 +46,7 @@ int main(int argc, char *argv[]){
             logout(&current_user); 
         } else if (strcmp(actions, "LUPA_PASSWORD") == 0) {
             // F04 - Lupa Password [All]
-            lupaPassword(list_users, user_count); 
+            lupaPassword(list_users, user_count, &current_user); 
         } else if (strcmp(actions, "HELP") == 0) {
             // F05 - Help [All]
             help(&current_user); 

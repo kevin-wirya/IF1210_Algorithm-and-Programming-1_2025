@@ -7,6 +7,6 @@
 void runLengthEncoding(char username[], char **hasil);
 
 /* Lupa password */
-int lupaPassword(ListDin users, int userCount);
+int lupaPassword(ListDin users, int userCount, User** current_user);
    
 #endif
