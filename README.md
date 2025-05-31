@@ -49,7 +49,7 @@ Rumah Sakit Nimons adalah program manajemen rumah sakit berbasis bahasa C, yang 
    ```
    ./main <<nama_folder>>  
    ```
-   Jika kamu baru pertama kali mengunduh kode program ini, jalankan menggunakan perintah
+   Jika kamu baru pertama kali mengunduh kode program ini, jalankan menggunakan perintah 
    ```
    ./main def
    ```
