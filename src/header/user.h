@@ -64,8 +64,14 @@ User* findUserById(ListDin* users, int id);
 /* Mencari nama User melalui ID */
 char* findNameById(ListDin *users, int id);
 
+/* Mencari ID berdasarkan nama */
+int findIdByName(ListDin* users, char* name);
+
 /* Mencari indeks dari suatu User pada ListDin berdasarkan Id */
-int indexOfId(ListDin users, int id);
+int findIndexById(ListDin users, int id);
+
+/* Mencari indeks berdasarkan nama */
+int findIndexByName(ListDin* users, char* name);
 
 /* Melakukan print pada isi obat yang telah dikonsumsi pasien */ 
 void printPerutPasien(User u, ListStatObat list_obat);

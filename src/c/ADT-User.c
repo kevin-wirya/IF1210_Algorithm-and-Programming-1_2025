@@ -168,12 +168,32 @@ char* findNameById(ListDin *users, int id) {
     return NULL;
 }
 
+/* Mencari ID berdasarkan nama */
+int findIdByName(ListDin* users, char* name) {
+    for (int i = 0; i < users->nEff; i++) {
+        if (strcmp(users->buffer[i].username, name) == 0) {
+            return users->buffer[i].id;
+        }
+    }
+    return -1;  // Tidak ditemukan
+}
+
 /* Mencari indeks dari suatu User pada ListDin berdasarkan Id */
-int indexOfId(ListDin users, int id) {
+int findIndexById(ListDin users, int id) {
     for (int i = 0; i < users.nEff; i++) {
         if (users.buffer[i].id == id) return i;
     }
     return -1; // tidak ditemukan
+}
+
+/* Mencari indeks berdasarkan nama */
+int findIndexByName(ListDin* users, char* name) {
+    for (int i = 0; i < users->nEff; i++) {
+        if (strcmp(users->buffer[i].username, name) == 0) {
+            return i;  // indeks
+        }
+    }
+    return -1;
 }
 
 // Melakukn print pada isi perut pasien

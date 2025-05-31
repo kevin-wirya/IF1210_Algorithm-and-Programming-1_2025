@@ -6,6 +6,4 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
 
 void assignDokter(Denah* peta, ListDin* users, User* currentuser);
 
-int findIdByName(ListDin* users, char* tofind);
-
 #endif

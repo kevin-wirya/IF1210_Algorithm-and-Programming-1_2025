@@ -105,6 +105,7 @@ void cariUser(ListDin* users, User* currentUser) {
         }
     } else {
         printf("Pilihan tidak valid.\n");
+        return;
     }
 }
 
@@ -149,6 +150,7 @@ void cariDokter(ListDin* users, User* currentUser) {
         }
     } else {
         printf("Pilihan tidak valid.\n");
+        return;
     }
 }
 
@@ -211,6 +213,7 @@ void cariPasien(ListDin* users, User* currentUser) {
         }
     } else {
         printf("Pilihan tidak valid.\n");
+        return;
     }
 }
 

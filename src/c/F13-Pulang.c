@@ -127,7 +127,7 @@ void pulangDok(Denah* peta, ListDin* users, ListStatObatPenyakit list_obat, List
     printf("Selamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
 
     // Reset data pasien seperti baru daftar
-    resetUserData(&users->buffer[indexOfId(*users, pasien_id)]);
+    resetUserData(&users->buffer[findIndexById(*users, pasien_id)]);
 
     // Keluarkan pasien dari dalam_ruangan
     Node* temp = ruang->head;

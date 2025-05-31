@@ -114,7 +114,7 @@ void daftarDataCheckup(ListDin *User, int id) {
     }
 
     // Simpan ke User
-    int idx = indexOfId(*User, id);
+    int idx = findIndexById(*User, id);
     if (idx == -1) {
         printf("User ID %d tidak ditemukan di buffer!\n", id);
         return;
