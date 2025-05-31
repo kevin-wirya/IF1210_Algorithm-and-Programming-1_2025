@@ -69,7 +69,10 @@ void cariUser(ListDin* users, User* currentUser) {
 
     printf("Cari berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     int pilihan;
-    scanf("%d", &pilihan);
+    while (scanf("%d", &pilihan) != 1 || pilihan < 1 || pilihan > 2) {
+        printf("Input tidak valid! Masukkan angka 1 atau 2!\n>>> Pilihan: ");
+        while (getchar() != '\n');  // Bersihkan input buffer
+    }
 
     if (pilihan == 1) {
         // Salin dan urutkan secara lokal berdasarkan ID
@@ -116,6 +119,10 @@ void cariDokter(ListDin* users, User* currentUser) {
     printf("Cari berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     int pilihan;
     scanf("%d", &pilihan);
+    while (scanf("%d", &pilihan) != 1 || pilihan < 1 || pilihan > 2) {
+        printf("Input tidak valid! Masukkan angka 1 atau 2!\n>>> Pilihan: ");
+        while (getchar() != '\n');  // Bersihkan input buffer
+    }
 
     if (pilihan == 1) {
         int n = users->nEff;
@@ -161,6 +168,10 @@ void cariPasien(ListDin* users, User* currentUser) {
     printf("Cari berdasarkan?\n1. ID\n2. Nama\n3. Penyakit\n>>> Pilihan: ");
     int pilihan;
     scanf("%d", &pilihan);
+    while (scanf("%d", &pilihan) != 1 || pilihan < 1 || pilihan > 3) {
+        printf("Input tidak valid! Masukkan angka antara 1 s.d. 3!\n>>> Pilihan: ");
+        while (getchar() != '\n');  // Bersihkan input buffer
+    }
 
     if (pilihan == 1) {
         int n = users->nEff;
