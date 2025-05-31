@@ -83,6 +83,39 @@ void loadUsers(const char* path, ListDin* users, int* userCount, int* capacity, 
     users->nEff = *userCount;
 }
 
+
+/* Melakukan reset pada data User */
+void resetUserData(User* user) {
+    if (user == NULL) return;
+
+    // Reset riwayat penyakit
+    strcpy(user->riwayat_penyakit, "");
+
+    // Reset stack perut
+    while (!isEmptyStack(&user->perut)) {
+        pop(&user->perut);
+    }
+
+    // Data medis diinisialisasi menjadi 0
+    strcpy(user->riwayat_penyakit, "");
+    user->suhu_tubuh = 0.0;
+    user->tekanan_darah_sistolik = 0;
+    user->tekanan_darah_diastolik = 0;
+    user->detak_jantung = 0;
+    user->saturasi_oksigen = 0.0;
+    user->kadar_gula_darah = 0;
+    user->berat_badan = 0.0;
+    user->tinggi_badan = 0;
+    user->kadar_kolesterol = 0;
+    user->trombosit = 0;
+
+    // Inisialisasi inventory kosong
+    createInventory(&user->inventory);
+
+    // Inisialisasi stack perut kosong
+    initStack(&user->perut);
+}
+
 /* Melakukan print terhadap List Dinamik saat ini sesuai banyak user*/
 void printUsers(ListDin* users, int userCount) {
     for (int i = 1; i < userCount; i++) {

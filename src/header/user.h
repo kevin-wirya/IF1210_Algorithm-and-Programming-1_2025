@@ -55,6 +55,9 @@ void deallocateListDin(ListDin* l);
 /* Memuat data pengguna dari file dan mengalokasikannya */
 void loadUsers(const char* filename, ListDin* users, int* userCount, int* capacity, Set* usernameSet);
 
+/* Melakukan reset pada data User */
+void resetUserData(User* user);
+
 /* Mencari User berdasarkan ID */
 User* findUserById(ListDin* users, int id);
 

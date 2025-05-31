@@ -17,14 +17,25 @@ boolean isEmptyStack(Stack *stack);
 // Mengembalikan 1 (true) apabila stack penuh
 boolean isFullStack(Stack *stack);
 
+// Membandingkan banyak elemen dari dua buah stack
+boolean isEqualSizeStack(Stack s1, Stack s2);
+
+// Membandingkan dua stack dari bawah ke atas
+boolean compareStacksBottomToTop(Stack s1, Stack s2);
 // Menambahkan val di posisi paling atas stack
 void push(Stack *stack, int val);
 
 // Menghapus (pop) nilai paling atas dan mengembalikannya
-int pop (Stack *stack);
+int pop(Stack *stack);
 
 // Mengembalikan nilai paling atas pada stack
 int peekStack(Stack *stack);
+
+// Menyalin stack
+Stack copyStack(Stack sumber);
+
+// Membalikkan stack
+Stack reverseStack(Stack s);
 
 // Melakukan print pada stack
 void printStack(Stack s);
