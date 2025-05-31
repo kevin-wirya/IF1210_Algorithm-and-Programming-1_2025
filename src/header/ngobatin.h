@@ -2,12 +2,8 @@
 #define NGOBATIN_H
 #include "common.h"
 
-void ngobatin(Denah *peta,
-ListDin* users, 
-ListStatObatPenyakit list_obat, 
-ListStatPenyakit list_penyakit,
-ListStatObat namaobat, 
-User** currentuser);
+/* Melakukan pengobatan pada pasien */
+void ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat, ListStatPenyakit list_penyakit, ListStatObat namaobat, User** currentuser);
 
 
 #endif
