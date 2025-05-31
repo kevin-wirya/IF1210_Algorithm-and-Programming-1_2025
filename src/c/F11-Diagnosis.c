@@ -27,6 +27,12 @@ void diagnosis(Denah *peta, ListDin* users, ListStatPenyakit *list_penyakit, Use
             break;
         }
     }
+
+    if (row == -1 || col == -1) {
+        printf("Dok, kamu belum berada di ruangan manapun! Silakan masuk ke ruangan terlebih dahulu.\n");
+        return;
+    }
+
     if (banyakPasienDiRuangan(*peta,row-1,col-1) == 0)
     {
         printf("Tidak ada pasien untuk diperiksa!\n");
