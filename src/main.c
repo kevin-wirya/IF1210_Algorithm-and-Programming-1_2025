@@ -144,9 +144,9 @@ int main(int argc, char *argv[]){
             printPenyakit(&list_penyakit);
         } else if (strcmp(actions, "PRINT_OBAT_PENYAKIT") == 0){
             printObatPenyakit(&list_obat_penyakit);
-        } else if (strcmp(actions, "PRINT_PERUT") == 0){
+        } else if (strcmp(actions, "CEK_PERUT") == 0){
             printPerutPasien(*current_user, list_obat);
-        } else if (strcmp(actions, "PRINT_INVENTORY") == 0) {
+        } else if (strcmp(actions, "CEK_INVENTORY") == 0) {
             printInventory(current_user, list_obat);
         }
         
