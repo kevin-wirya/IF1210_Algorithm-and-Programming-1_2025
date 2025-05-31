@@ -1,6 +1,6 @@
 # Rumah Sakit Nimons
 
-![Nimons Kuning](file/nimons_kuning.png)
+![Nimons Kuning](src/file/nimons_kuning.png)
 
 ## 🤓Deskripsi Proyek
 Rumah Sakit Nimons adalah program manajemen rumah sakit berbasis bahasa C, yang mensimulasikan pengelolaan rumah sakit khusus untuk para Nimons unyu, tetapi menyebalkan. Program ini dikembangkan secara modular dan memanfaatkan berbagai ADT (Abstract Data Type).
