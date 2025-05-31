@@ -12,6 +12,9 @@ static int maxid(ListDin *users){
     return lastmax;
 }
 
+/* Validasi bahwa username hanya huruf kapital dan hurufkecil */
+#include "boolean.h" // jika kamu pakai tipe boolean dari ADT sendiri
+
 /* Registrasi pasien */
 void registerPasien(ListDin* users, int* userCount, int* capacity, Set* usernameSet, User** current_user) {
     if(*current_user != NULL){
@@ -25,7 +28,11 @@ void registerPasien(ListDin* users, int* userCount, int* capacity, Set* username
     printf("Username: ");
     scanf("%s", username);
 
-    // Pengecekan apakah user sudah ada
+    if (!isAlphabetOnly(username)) {
+        printf("Registrasi gagal! Username hanya boleh terdiri dari huruf besar dan kecil.\n");
+        return;
+    }
+
     if (isInSet(usernameSet, username)) {
         printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username);
         return;

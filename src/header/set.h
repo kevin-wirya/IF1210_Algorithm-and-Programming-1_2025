@@ -24,4 +24,7 @@ boolean addToSet(Set *set, const char *str);
 /* Mengecek apakah elemen telah berada dalam set */
 boolean isInSet(const Set *set, const char *str);
 
+/* Mengecek apakah kombinasi semua karakter adalah huruf kapital atau huruf kecil */
+boolean isAlphabetOnly(const char *str);
+
 #endif
