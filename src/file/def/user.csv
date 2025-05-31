@@ -4,6 +4,7 @@ id;username;password;role;riwayat_penyakit;suhu_tubuh;tekanan_darah_sistolik;tek
 12;cacako;pass1212;dokter;;;;;;;;;;;
 13;kroket;pass1313;dokter;;;;;;;;;;;
 15;risol;pass1515;dokter;;;;;;;;;;;
+16;risoles;pass1515;dokter;;;;;;;;;;;
 88;zeru;pass77;manager;;;;;;;;;;;
 1;stewart;pass11;pasien;;36.1;92;77;66;93.7;127;52.4;177;193;328
 7;tuart;paturrt;pasien;;36.1;92;77;66;93.7;127;52.4;177;193;328

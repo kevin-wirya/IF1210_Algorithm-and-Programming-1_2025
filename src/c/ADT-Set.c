@@ -58,3 +58,16 @@ boolean isInSet(const Set *set, const char *str) {
     }
     return FALSE;
 }
+
+/* Mengecek apakah kombinasi semua karakter adalah huruf kapital atau huruf kecil */
+boolean isAlphabetOnly(const char *str) {
+    int i = 0;
+    while (str[i] != '\0') {
+        char c = str[i];
+        if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) {
+            return FALSE;
+        }
+        i++;
+    }
+    return TRUE;
+}

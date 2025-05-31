@@ -28,9 +28,16 @@ void enqueue(Queue* q, int value){
     
 }
 // memasukkan sebuah elemen dari posisi paling belakang
-int lengthQueue(Queue *q){
-    return CountAll(q->head);
+int lengthQueue(Queue* q) {
+    int count = 0;
+    Node* current = q->head;
+    while (current != NULL) {
+        count++;
+        current = current->next;
+    }
+    return count;
 }
+
 void dequeue(Queue* q){
     if (isEmptyQueue(q))
     {

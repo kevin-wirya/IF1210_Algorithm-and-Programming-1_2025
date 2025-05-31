@@ -1,77 +1,5 @@
 #include "common.h"
 
-boolean idObatToNamaObat(ListStatObat list_obat, int id, char *nama_obat){
-    for (int i = 0; i < MAX_OBAT; ++i) {
-        if (list_obat.buffer[i].obat_id == id){
-            strcpy(nama_obat, list_obat.buffer[i].nama_obat);
-            return TRUE;
-        }
-    }
-    return FALSE;
-}
-
-boolean isStackObatBenar(Stack perut, Stack obat_benar, int panjang_stack){
-    for (int i = 0; i<panjang_stack; ++i){
-        if (pop(&perut) != pop(&obat_benar)){
-            return FALSE;
-        }
-    }
-    return TRUE;
-};
-
-boolean isEqualSizeStack(Stack perut, Stack obat_benar){
-    int cntperut = 0, cntbenar = 0;
-    while(!isEmptyStack(&perut)){
-        pop(&perut);
-        cntperut++;
-    }
-    while(!isEmptyStack(&obat_benar)){
-        pop(&obat_benar);
-        cntbenar++;
-    }
-    return (cntperut == cntbenar);
-}
-
-Stack copyStack(Stack sumber){
-    Stack s;
-    initStack(&s);
-    while (!isEmptyStack(&sumber)){
-        push(&s, pop(&sumber));
-    }
-    return s;
-}
-
-void resetUserData(User* user) {
-    if (user == NULL) return;
-
-    // Reset riwayat penyakit
-    strcpy(user->riwayat_penyakit, "");
-
-    // Reset stack perut
-    while (!isEmptyStack(&user->perut)) {
-        pop(&user->perut);
-    }
-
-    // Data medis diinisialisasi menjadi 0
-    strcpy(user->riwayat_penyakit, "-");
-    user->suhu_tubuh = 0.0;
-    user->tekanan_darah_sistolik = 0;
-    user->tekanan_darah_diastolik = 0;
-    user->detak_jantung = 0;
-    user->saturasi_oksigen = 0.0;
-    user->kadar_gula_darah = 0;
-    user->berat_badan = 0.0;
-    user->tinggi_badan = 0;
-    user->kadar_kolesterol = 0;
-    user->trombosit = 0;
-
-    // Inisialisasi inventory kosong
-    createInventory(&user->inventory);
-
-    // Inisialisasi stack perut kosong
-    initStack(&user->perut);
-}
-
 void pulangDok(Denah* peta, ListDin* users, ListStatObatPenyakit list_obat, ListStatPenyakit list_penyakit, ListStatObat namaobat, User** pasien) {
     if (pasien == NULL || *pasien == NULL) {
         printf("Kamu harus login terlebih dahulu.\n");
@@ -160,17 +88,8 @@ void pulangDok(Denah* peta, ListDin* users, ListStatObatPenyakit list_obat, List
         push(&urutan_obat_benar, listObatPasien[i].obat_id);
     }
 
-    // Copy stack perut pasien untuk validasi
-    Stack perut_copy = copyStack((**pasien).perut);
-
     // Cek urutan obat yang diminum
-    boolean urutan_benar = TRUE;
-    for (int i = 0; i < cnt; i++) {
-        if (pop(&perut_copy) != pop(&urutan_obat_benar)) {
-            urutan_benar = FALSE;
-            break;
-        }
-    }
+    boolean urutan_benar = compareStacksBottomToTop((**pasien).perut, urutan_obat_benar);
 
     if (!urutan_benar) {
         printf("Maaf, tapi kamu masih belum bisa pulang!\n\n");
@@ -208,7 +127,7 @@ void pulangDok(Denah* peta, ListDin* users, ListStatObatPenyakit list_obat, List
     printf("Selamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
 
     // Reset data pasien seperti baru daftar
-    resetUserData(&users->buffer[indexOfId(*users, pasien_id)]);
+    resetUserData(&users->buffer[findIndexById(*users, pasien_id)]);
 
     // Keluarkan pasien dari dalam_ruangan
     Node* temp = ruang->head;

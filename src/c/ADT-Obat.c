@@ -51,3 +51,14 @@ int searchObatByID(ListStatObat list, int id) {
     return -1;
 }
 
+/* Mengeluarkan nama_obat sesuai id yang dimasukkan  */
+boolean idObatToNamaObat(ListStatObat list_obat, int id, char *nama_obat){
+    for (int i = 0; i < MAX_OBAT; ++i) {
+        if (list_obat.buffer[i].obat_id == id){
+            strcpy(nama_obat, list_obat.buffer[i].nama_obat);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+

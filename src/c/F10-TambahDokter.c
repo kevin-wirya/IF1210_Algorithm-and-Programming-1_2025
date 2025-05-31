@@ -72,91 +72,98 @@ void tambahDokter(ListDin* users, int *userCount, int* capacity, Set *usernameSe
     users->nEff = *userCount;
 }
 
-void assignDokter(Denah* peta, ListDin* users, User* currentuser){
-
+/* Melakukan assign dokter ke ruangan baru */
+void assignDokter(Denah* peta, ListDin* users, User* currentuser) {
     char username[50];
     char ruangan[50];
     char ruangan2[50];
     int row = 0, col = 0;
-    int assigned = -1;
-        if (currentuser == NULL)
-    {
+    int idxDokter;
+    int idDokter;
+    int assigned = 0;
+    int oldRow = -1, oldCol = -1;
+
+    if (currentuser == NULL) {
         printf("Login terlebih dahulu!\n");
         return;
     }
 
-    if (strcmp(currentuser->role, "manager") != 0 )
-    {
+    if (strcmp(currentuser->role, "manager") != 0) {
         printf("Assign dokter hanya bisa dilakukan oleh manager!\n");
         return;
     }
 
     printf("Username: ");
-    scanf("%s",username);
-    int idDokter = findIdByName(users,username);
-    if (!idDokter)
-    {
-        printf("Tidak ada dokter atas name %s.\n",username);
+    scanf("%s", username);
+
+    idxDokter = findIndexByName(users, username);
+
+    if (idxDokter == -1) {
+        printf("Tidak ada dokter atas nama %s.\n", username);
         return;
     }
-    if (strcmp((*users).buffer[idDokter].role, "dokter") != 0)
-    {
-        printf("%s Bukanlah seorang dokter.\n",username);
+
+    if (strcmp(users->buffer[idxDokter].role, "dokter") != 0) {
+        printf("%s bukanlah seorang dokter.\n", username);
         return;
     }
-    
-    printf("Ruangan: \n");
-    scanf("%s",ruangan);
-    ToInteger(&row,&col,ruangan);
-    while(row > peta->rows || col > peta->cols)
-    {
-        printf("Ruangan berada di luar ukuran denah\n");
-        printf("Masukkan lagi kode ruangan\n");
-        scanf("%s", ruangan);
-        ToInteger(&row,&col,ruangan);
-    }
-    for (int i = 0; i<peta->rows; ++i){ //Menunjukkan daftar dokter yang tersedia, termasuk yang dalam ruangannya udah penuh
-        for (int j = 0; j<peta->cols; ++j){
-            if (peta->status_ruangan[i][j] == idDokter){
+
+    idDokter = users->buffer[idxDokter].id;
+
+    for (int i = 0; i < peta->rows; i++) {
+        for (int j = 0; j < peta->cols; j++) {
+            if (peta->status_ruangan[i][j] == idDokter) {
                 assigned = 1;
-                toCharacter(i,j,ruangan2);
+                oldRow = i;
+                oldCol = j;
+                toCharacter(i, j, ruangan2);
                 break;
             }
         }
-        if (assigned == 1)
-        {
-            break;
+        if (assigned) break;
+    }
+
+    if (assigned) {
+        int totalPasien = lengthQueue(&peta->dalam_ruangan[oldRow][oldCol]) + lengthQueue(&peta->antrian_ruangan[oldRow][oldCol]);
+        if (totalPasien > 0) {
+            printf("Dokter %s sudah diassign ke ruangan %s dan masih memiliki pasien.\n", username, ruangan2);
+            printf("Tidak dapat memindahkan dokter sebelum semua pasien keluar dari ruangan.\n");
+            return;
+        } else {
+            peta->status_ruangan[oldRow][oldCol] = 0;
         }
     }
-    if (assigned != -1)
-    {
-        printf("Dokter %s sudah diassign ke ruangan %s\n",username,ruangan2);
+
+    printf("Ruangan: ");
+    scanf("%s", ruangan);
+    ToInteger(&row, &col, ruangan);
+    while (row > peta->rows || col > peta->cols || row < 1 || col < 1) {
+        printf("Ruangan berada di luar ukuran denah!\n");
+        printf("Masukkan lagi kode ruangan: ");
+        scanf("%s", ruangan);
+        ToInteger(&row, &col, ruangan);
     }
-    
-    if (peta->status_ruangan[row-1][col-1] != 0)
-    {
-        int id = peta->status_ruangan[row-1][col-1];
-        printf("Dokter %s sudah menempati ruangan %s\n",(*users).buffer[id].username,ruangan);
-        printf("Silahkan cari ruangan lain untuk dokter %s\n", username);
-        printf("Silahkan mulai ulang proses ASSIGN_DOKTER\n");
-        assignDokter(peta,users, currentuser);
+
+    if (peta->status_ruangan[row - 1][col - 1] != 0) {
+        int id = peta->status_ruangan[row - 1][col - 1];
+        int idx = findIndexById(*users, id);
+        if (idx != -1) {
+            printf("Ruangan %s sudah ditempati oleh dokter %s.\n", ruangan, users->buffer[idx].username);
+        } else {
+            printf("Ruangan %s sudah ditempati oleh dokter ID %d.\n", ruangan, id);
+        }
+        printf("Silakan cari ruangan lain untuk dokter %s.\n", username);
         return;
     }
-    if(assigned == -1){
-        peta->status_ruangan[row-1][col-1] = idDokter;
-        printf("Dokter %s berhasil diassign ke ruangan %s\n",username,ruangan);
-        return;
-    }
+
+    // Assign dokter ke ruangan baru
+    peta->status_ruangan[row - 1][col - 1] = idDokter;
+    printf("Dokter %s berhasil diassign ke ruangan %s.\n", username, ruangan);
 }
 
-int findIdByName(ListDin* users, char* name) {
-    for (int i = 0; i < users->nEff; i++) {
-        if (strcmp(users->buffer[i].username, name) == 0) {
-            return i;
-        }
-    }
-    return -1;  // Tidak ditemukan
-}
+
+
+
 
 
 

@@ -19,8 +19,10 @@ boolean isFullQueue(Queue *q);
 // mengembalikan 1 jika queue penuh
 void enqueue(Queue* q, int value);
 
-int lengthQueue( Queue* q);
+// menambahkan elemen ke antrian
+int lengthQueue(Queue* q);
 
+// Menghitung panjang queue
 void dequeue(Queue* q);
 
 // Mengeluarkan elemen posisi paling depan

@@ -22,4 +22,6 @@ void printObat(ListStatObat* obatList);
 
 int searchObatByID(ListStatObat list, int id);
 
+boolean idObatToNamaObat(ListStatObat list_obat, int id, char *nama_obat);
+
 #endif

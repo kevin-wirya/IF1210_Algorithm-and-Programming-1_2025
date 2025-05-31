@@ -30,10 +30,15 @@ void runLengthEncoding(char username[], char **hasil){
     (*hasil)[lastidx] = '\0';
 }
 
-int lupaPassword(ListDin users, int userCount) {
+int lupaPassword(ListDin users, int userCount, User** current_user) {
     char username[MAX_USERNAME_LENGTH];
     char kodeUnik[MAX_USERNAME_LENGTH];
     char passwordBaru[MAX_PASSWORD_LENGTH];
+
+    if(*current_user == NULL){
+        printf("Hey! Jangan bobol sistem kami. Login terlebih dahulu, donk!\n");
+        return 0;
+    }
 
     printf("Masukkan username: ");
     scanf("%s", username);

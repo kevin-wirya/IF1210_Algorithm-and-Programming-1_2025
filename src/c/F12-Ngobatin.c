@@ -1,5 +1,6 @@
 #include "common.h"
 
+/* Melakukan pengobatan pada pasien paling depan dalam ruangan dan memberikannya obat yang harus diminum */
 void ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat,
               ListStatPenyakit list_penyakit, ListStatObat namaobat, User** currentuser) {
     if ((*currentuser) == NULL) {
@@ -24,7 +25,12 @@ void ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat,
         if (row != -1) break;
     }
 
-    if (row == -1 || banyakPasienDiRuangan(*peta, row, col) == 0) {
+    if (row == -1 || col == -1) {
+        printf("Dok, kamu belum berada di ruangan manapun! Silakan masuk ke ruangan terlebih dahulu.\n");
+        return;
+    }
+
+    if (banyakPasienDiRuangan(*peta, row, col) == 0) {
         printf("Ruangan kosong. Tidak ada pasien untuk diobati\n");
         return;
     }
