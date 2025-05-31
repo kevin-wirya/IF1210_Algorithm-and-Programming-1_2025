@@ -1,5 +1,9 @@
-# Nama Proyek
-Rumah Sakit Nimons
+# Rumah Sakit Nimons
+
+![Nimons Kuning](file/gambar_nimons.png)
+
+## 🤓Deskripsi Proyek
+Rumah Sakit Nimons adalah program manajemen rumah sakit berbasis bahasa C, yang mensimulasikan pengelolaan rumah sakit khusus untuk para Nimons unyu, tetapi menyebalkan. Program ini dikembangkan secara modular dan memanfaatkan berbagai ADT (Abstract Data Type).
 
 ## ⚙️ Fitur
 - F01 - Login
@@ -8,8 +12,20 @@ Rumah Sakit Nimons
 - F04 - Lupa Password
 - F05 - Menu & Help
 - F06 - Denah Rumah Sakit
+- F07 - Lihat User
+- F08 - Cari User
+- F09 - Lihat Antrian
 - F10 - Tambah Dokter
+- F11 - Diagnosis
+- F12 - Ngobatin
+- F13 - Aku boleh pulang ga, dok 🥹 ?
+- F14 - Daftar Check-Up
+- F15 - Antrian Saya!
+- F16 - Minum Obat
+- F17 - Minum Penawar
 - F18 - Exit
+- D01 - Denah Rumah Sakit
+- D02 - Lihat Antrian
 - D03 - Load
 - D04 - Save
 
@@ -32,4 +48,8 @@ Rumah Sakit Nimons
 4. Jalankan main.c  
    ```
    ./main <<nama_folder>>  
+   ```
+   Jika kamu baru pertama kali mengunduh kode program ini, jalankan menggunakan perintah
+   ```
+   ./main def
    ```
