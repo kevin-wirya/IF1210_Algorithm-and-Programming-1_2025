@@ -1,21 +1,5 @@
 #include "common.h"
 
-
-int cariUserDiQueueRS(Denah peta, User current_user, int *row, int *col){
-    int temp = -1;
-    for (int i = 0; i<peta.rows; ++i){
-        for (int j = 0; j<peta.cols; ++j){
-            temp = findQueuePosition(peta.antrian_ruangan[i][j], current_user.id);
-            if (temp!= -1){
-                *row = i;
-                *col = j;
-                return temp;
-            }
-        }
-    }
-    return -1;
-}
-
 User* idDoktertoUser(ListDin list_user, int id){
     for (int i = 1; i< list_user.nEff; ++i){
         if (list_user.buffer[i].id == id){
