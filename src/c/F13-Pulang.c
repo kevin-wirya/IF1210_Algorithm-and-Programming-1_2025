@@ -19,10 +19,16 @@ void pulangDok(Denah* peta, ListDin* users, ListStatObatPenyakit list_obat, List
     for (int i = 0; i < peta->rows && foundRow == -1; i++) {
         for (int j = 0; j < peta->cols; j++) {
             Queue* ruang = &peta->dalam_ruangan[i][j];
-            if (!isEmptyQueue(ruang) && ruang->head->value == pasien_id) {
-                foundRow = i;
-                foundCol = j;
-                break;
+            while(!isEmptyQueue(ruang) && ruang->head != NULL){
+                if (ruang->head->value == pasien_id){
+                    foundRow = i;
+                    foundCol = j;
+                    break;
+                }
+                else{
+                    dequeue(ruang);
+                }
+                
             }
         }
     }
@@ -76,8 +82,12 @@ void pulangDok(Denah* peta, ListDin* users, ListStatObatPenyakit list_obat, List
     }
 
     // Cek apakah pasien sudah minum semua obat
-    if (!(**pasien).perut.top + 1 == cnt) {
+    if ((**pasien).perut.top + 1 < cnt) {
         printf("Masih ada obat yang belum kamu habiskan, minum semuanya dulu yukk!\n");
+        return;
+    }
+    else if((**pasien).perut.top + 1 > cnt){
+        printf("Anda meminum terlalu banyak obat, silahkan konsultasi kepada dokter terlebih dahulu.\n");
         return;
     }
 

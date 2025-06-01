@@ -82,6 +82,7 @@ void ngobatin(Denah *peta, ListDin* users, ListStatObatPenyakit list_obat,
     // Ambil pointer ke inventory pasien (Queue pertama)
     Queue* inv = &pasien->inventory.arr[0];
     clearQueue(inv); // Kosongkan dulu inventory-nya
+    printQueue(*pasien->inventory.arr);
 
     // Cari semua obat untuk penyakit ini
     ObatPenyakit listObatPasien[100];
