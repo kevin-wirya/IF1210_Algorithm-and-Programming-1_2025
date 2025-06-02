@@ -1,10 +1,5 @@
 # include "common.h"
 
-void clearScreen() {
-    // ANSI escape code untuk clear layar dan pindah ke kiri atas
-    printf("\x1b[2J\x1b[H");
-}
-
 void applyColor(const char *tag) {
     if (strcmp(tag, "<red>") == 0) printf("\x1b[31m");
     else if (strcmp(tag, "<yellow>") == 0) printf("\x1b[33m");
